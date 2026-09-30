@@ -778,6 +778,69 @@ const NewsScreen = () => {
       </Modal>
 
       {/* =========================================================
+          MODAL 2: IN-APP ARTICLE READER MODAL (Read details in app)
+         ========================================================= */}
+      <Modal visible={!!readerArticle} transparent animationType="slide" onRequestClose={() => setReaderArticle(null)}>
+        <View style={[styles.modalOverlay, { backgroundColor: colors.overlay }]}>
+          <View style={[styles.readerModalContent, { backgroundColor: colors.card }]}>
+            <View style={styles.modalHeader}>
+              <Text style={[styles.sourceBadge, { backgroundColor: colors.border, color: colors.text }]}>
+                {readerArticle?.source?.name}
+              </Text>
+              <Pressable onPress={() => setReaderArticle(null)}>
+                <Ionicons name="close" size={24} color={colors.text} />
+              </Pressable>
+            </View>
+
+            <ScrollView style={styles.readerScroll}>
+              {readerArticle?.urlToImage ? (
+                <Image
+                  source={{ uri: readerArticle.urlToImage }}
+                  style={styles.readerImage}
+                  resizeMode="cover"
+                />
+              ) : null}
+
+              <Text style={[styles.readerTitle, { color: colors.text }]}>
+                {sanitizeText(readerArticle?.title || "")}
+              </Text>
+
+              <Text style={[styles.readerPubDate, { color: colors.secondary }]}>
+                📅 Published: {formatNewsDate(readerArticle?.publishedAt || "")}
+              </Text>
+
+              <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+              <Text style={[styles.readerDescription, { color: colors.text }]}>
+                {sanitizeText(readerArticle?.description || "")}
+              </Text>
+            </ScrollView>
+
+            {/* Action Bar */}
+            <View style={styles.readerActions}>
+              <TouchableOpacity
+                style={[styles.actionBtn, { backgroundColor: colors.border }]}
+                onPress={() => setShowSummarizationOptions(true)}
+              >
+                <Ionicons name="sparkles" size={16} color={colors.text} />
+                <Text style={[styles.actionBtnText, { color: colors.text }]}>AI Summarize</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.actionBtn, { backgroundColor: colors.primary }]}
+                onPress={() => {
+                  if (readerArticle?.url) Linking.openURL(readerArticle.url);
+                }}
+              >
+                <Ionicons name="open-outline" size={16} color={colors.background} />
+                <Text style={[styles.actionBtnText, { color: colors.background }]}>Original Paper Web</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* =========================================================
           MODAL 3: SUMMARIZER OPTIONS MODAL
          ========================================================= */}
       <Modal visible={showSummarizationOptions} transparent animationType="fade">
