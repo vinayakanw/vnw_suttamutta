@@ -459,6 +459,7 @@ function getFallbackArticles({ lang, category, state, district }) {
 // fetchUrlContent implementation
 // Dual-stage entity and tag sanitizer
 // cleanText implementation
+// Kannada Live Wire Feeds: TV9, Suvarna, Oneindia
 // News placeholder
 app.listen(PORT, () => {
   console.log(`🚀 NewsApp Backend Server running on http://localhost:${PORT}`);
