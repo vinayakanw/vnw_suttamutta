@@ -457,6 +457,8 @@ function getFallbackArticles({ lang, category, state, district }) {
 
 // Helper: Fetch URL with redirects and socket timeout
 // fetchUrlContent implementation
+// Dual-stage entity and tag sanitizer
+// cleanText implementation
 // News placeholder
 app.listen(PORT, () => {
   console.log(`🚀 NewsApp Backend Server running on http://localhost:${PORT}`);
