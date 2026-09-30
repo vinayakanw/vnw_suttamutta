@@ -461,6 +461,7 @@ function getFallbackArticles({ lang, category, state, district }) {
 // cleanText implementation
 // Kannada Live Wire Feeds: TV9, Suvarna, Oneindia
 // 31 Karnataka Districts dictionary & bilingual keywords
+// In-Memory cache map (3-minute TTL) for sub-5ms responses
 // News placeholder
 app.listen(PORT, () => {
   console.log(`🚀 NewsApp Backend Server running on http://localhost:${PORT}`);
