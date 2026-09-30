@@ -635,8 +635,8 @@ const NewsScreen = () => {
           data={headlines}
           keyExtractor={(item, index) => item.url + index}
           contentContainerStyle={{ paddingBottom: 40 }}
-          
-          
+          refreshing={loading}
+          onRefresh={() => fetchLiveNews()}
           ListEmptyComponent={
             !loading ? (
               <View style={styles.centerContainer}>
