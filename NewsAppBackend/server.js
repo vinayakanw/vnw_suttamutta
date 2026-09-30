@@ -2,7 +2,8 @@ require("dotenv").config();
 const dns = require("dns");
 // Set reliable DNS servers to ensure MongoDB Atlas SRV lookup works across all ISPs
 try {
-  // DNS configuration catch (e) {
+  dns.setServers(["8.8.8.8", "8.8.4.4"]);
+} catch (e) {
   console.log("DNS setServers warning:", e.message);
 }
 
@@ -455,14 +456,328 @@ function getFallbackArticles({ lang, category, state, district }) {
   ];
 }
 
-// Helper: Fetch URL with redirects and socket timeout
-// fetchUrlContent implementation
-// Dual-stage entity and tag sanitizer
-// cleanText implementation
-// Kannada Live Wire Feeds: TV9, Suvarna, Oneindia
-// 31 Karnataka Districts dictionary & bilingual keywords
-// In-Memory cache map (3-minute TTL) for sub-5ms responses
-// News placeholder
+app.get("/api/news", async (req, res) => {
+  const country = req.query.country || "India";
+  const state = req.query.state || "Karnataka";
+  const district = req.query.district || "Bengaluru";
+  const category = (req.query.category || "local").toLowerCase();
+  const lang = (req.query.lang || "en").toLowerCase();
+  const customQuery = req.query.q;
+
+  const cacheKey = `${lang}_${category}_${state}_${district}_${customQuery || ""}`;
+  const now = Date.now();
+  const cachedEntry = newsCache.get(cacheKey);
+
+  // Return instantly from in-memory cache if fresh
+  if (cachedEntry && now - cachedEntry.timestamp < CACHE_TTL_MS && cachedEntry.articles?.length > 0) {
+    return res.json({
+      status: "ok",
+      totalResults: cachedEntry.articles.length,
+      fromCache: true,
+      category,
+      language: lang,
+      location: { country, state, district },
+      articles: cachedEntry.articles,
+    });
+  }
+
+  try {
+    const articles = [];
+
+    // =========================================================
+    // A. KANNADA PAPERS (TV9 Category Feeds, Suvarna News, Oneindia)
+    // =========================================================
+    if (lang === "kn" || category === "kannada") {
+      console.log(`📡 Fetching live KANNADA newspapers for category: "${category}"...`);
+
+      // Determine the dedicated TV9 Category Feed URL
+      let tv9Url = "https://tv9kannada.com/feed";
+      if (category === "technology" || category === "tech") {
+        tv9Url = "https://tv9kannada.com/technology/feed";
+      } else if (category === "sports") {
+        tv9Url = "https://tv9kannada.com/sports/feed";
+      } else if (category === "entertainment" || category === "cinema") {
+        tv9Url = "https://tv9kannada.com/entertainment/feed";
+      } else if (category === "business") {
+        tv9Url = "https://tv9kannada.com/business/feed";
+      } else if (category === "health" || category === "healthcare") {
+        tv9Url = "https://tv9kannada.com/lifestyle/health/feed";
+      } else if (category === "state" || category === "local" || category === "district") {
+        tv9Url = "https://tv9kannada.com/karnataka/feed";
+      }
+
+      const kannadaSources = [
+        {
+          name: "TV9 Kannada (ಟಿವಿ9 ಕನ್ನಡ)",
+          url: tv9Url,
+          isDedicatedCategory: category !== "kannada",
+        },
+        {
+          name: "Suvarna News / Asianet (ಸುವರ್ಣ ನ್ಯೂಸ್)",
+          url: "https://kannada.asianetnews.com/rss",
+          isDedicatedCategory: false,
+        },
+        {
+          name: "Oneindia Kannada (ಒನ್ಇಂಡಿಯಾ)",
+          url: "https://kannada.oneindia.com/rss/kannada-news-fb.xml",
+          isDedicatedCategory: false,
+        },
+      ];
+
+      const districtAliases = (DISTRICT_KANNADA_MAP[district] || [district.toLowerCase()]).map((a) => a.toLowerCase());
+      const catKeywords = KANNADA_CATEGORY_KEYWORDS[category] || [];
+
+      // Fetch all sources concurrently with fast timeout
+      const feedPromises = kannadaSources.map(async (src) => {
+        const raw = await fetchUrlContent(src.url);
+        if (!raw) return [];
+        const items = raw.match(/<item>[\s\S]*?<\/item>/g) || [];
+        const list = [];
+
+        items.slice(0, 30).forEach((itemXml) => {
+          const titleMatch = itemXml.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/);
+          const linkMatch = itemXml.match(/<link>([\s\S]*?)<\/link>/);
+          const pubDateMatch = itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+          const descMatch = itemXml.match(/<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/);
+          const imgUrl = extractImage(itemXml);
+
+          if (titleMatch && linkMatch) {
+            const title = cleanText(titleMatch[1]);
+            const desc = cleanText(descMatch ? descMatch[1] : "");
+            const combined = `${title} ${desc}`.toLowerCase();
+
+            let matches = false;
+            let priority = 2;
+
+            if (customQuery) {
+              matches = combined.includes(customQuery.toLowerCase());
+            } else if (category === "local" || category === "district") {
+              const isExactDistrict = districtAliases.some((alias) => combined.includes(alias));
+              if (isExactDistrict) {
+                matches = true;
+                priority = 1;
+              } else if (combined.includes("ಕರ್ನಾಟಕ") || combined.includes("karnataka") || src.url.includes("karnataka")) {
+                matches = true;
+                priority = 2;
+              }
+            } else if (src.isDedicatedCategory) {
+              // Dedicated category feed is 100% relevant, give it top priority
+              matches = true;
+              priority = 1;
+            } else if (category === "kannada") {
+              matches = true;
+              priority = 1;
+            } else if (catKeywords.length > 0) {
+              matches = catKeywords.some((kw) => combined.includes(kw.toLowerCase()));
+              priority = 1;
+            } else {
+              matches = true;
+              priority = 2;
+            }
+
+            if (matches) {
+              list.push({
+                title,
+                description: desc || title,
+                url: linkMatch[1].trim(),
+                publishedAt: pubDateMatch ? pubDateMatch[1].trim() : new Date().toISOString(),
+                source: { name: src.name },
+                urlToImage: imgUrl || null,
+                language: "kn",
+                priority,
+              });
+            }
+          }
+        });
+        return list;
+      });
+
+      const results = await Promise.all(feedPromises);
+      results.forEach((r) => articles.push(...r));
+
+      // Sort by priority (exact district matches first), then newest publication date
+      articles.sort((a, b) => {
+        if (a.priority !== b.priority) {
+          return a.priority - b.priority;
+        }
+        return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+      });
+
+      if (articles.length > 0) {
+        newsCache.set(cacheKey, { timestamp: now, articles });
+        return res.json({
+          status: "ok",
+          totalResults: articles.length,
+          language: "kn",
+          category,
+          location: { country, state, district },
+          articles,
+        });
+      }
+    }
+
+    // =========================================================
+    // B. ENGLISH REGIONAL & CATEGORY NEWS (Google News Engine)
+    // =========================================================
+    let searchQuery = "";
+
+    if (customQuery) {
+      searchQuery = customQuery;
+    } else if (category === "local" || category === "district") {
+      searchQuery = `${district} ${state} news`;
+    } else if (category === "state") {
+      searchQuery = `${state} news headlines`;
+    } else if (category === "technology" || category === "tech") {
+      searchQuery = `Technology ${country} OR Tech ${state}`;
+    } else if (category === "business") {
+      searchQuery = `Business economy ${country} ${state}`;
+    } else if (category === "sports") {
+      searchQuery = `Sports cricket ${country}`;
+    } else if (category === "entertainment") {
+      searchQuery = `Entertainment cinema ${state} ${country}`;
+    } else if (category === "health" || category === "healthcare") {
+      searchQuery = `Health healthcare medical medicine hospital ${country}`;
+    } else {
+      searchQuery = `${district} ${state} latest news`;
+    }
+
+    const encodedQuery = encodeURIComponent(searchQuery);
+    const googleNewsUrl = `https://news.google.com/rss/search?q=${encodedQuery}&hl=en-IN&gl=IN&ceid=IN:en`;
+
+    const rawData = await fetchUrlContent(googleNewsUrl);
+    const itemMatches = rawData.match(/<item>[\s\S]*?<\/item>/g) || [];
+
+    itemMatches.slice(0, 35).forEach((itemXml) => {
+      const titleMatch = itemXml.match(/<title>([\s\S]*?)<\/title>/);
+      const linkMatch = itemXml.match(/<link>([\s\S]*?)<\/link>/);
+      const pubDateMatch = itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+      const sourceMatch = itemXml.match(/<source[^>]*>([\s\S]*?)<\/source>/);
+      const descMatch = itemXml.match(/<description>([\s\S]*?)<\/description>/);
+      const imgUrl = extractImage(itemXml);
+
+      if (titleMatch && linkMatch) {
+        let title = cleanText(titleMatch[1]);
+        let sourceName = sourceMatch ? cleanText(sourceMatch[1]) : "News";
+
+        if (title.includes(" - ")) {
+          const parts = title.split(" - ");
+          if (parts.length > 1) {
+            sourceName = parts.pop().trim();
+            title = parts.join(" - ").trim();
+          }
+        }
+
+        if (title.length < 12 || ["india", "karnataka", "latest news", "news"].includes(title.toLowerCase().trim())) {
+          return;
+        }
+
+        let description = cleanText(descMatch ? descMatch[1] : "");
+        const isRepeated =
+          !description ||
+          description.length < 35 ||
+          description.toLowerCase().includes(title.toLowerCase().substring(0, 30));
+
+        if (isRepeated) {
+          description = `${title} — Reported live by ${sourceName}. Tap 'Read in App' to view details or visit the original newspaper web page.`;
+        }
+
+        articles.push({
+          title,
+          description,
+          url: linkMatch[1].trim(),
+          publishedAt: pubDateMatch ? pubDateMatch[1].trim() : new Date().toISOString(),
+          source: { name: sourceName },
+          urlToImage: imgUrl || null,
+          language: "en",
+        });
+      }
+    });
+
+    if (articles.length > 0) {
+      newsCache.set(cacheKey, { timestamp: now, articles });
+      return res.json({
+        status: "ok",
+        totalResults: articles.length,
+        query: searchQuery,
+        location: { country, state, district },
+        category,
+        language: "en",
+        articles,
+      });
+    }
+
+    // Fallback if 0 articles returned
+    if (cachedEntry && cachedEntry.articles?.length > 0) {
+      return res.json({
+        status: "ok",
+        totalResults: cachedEntry.articles.length,
+        fromCache: true,
+        articles: cachedEntry.articles,
+      });
+    }
+
+    const fallbacks = getFallbackArticles({ lang, category, state, district });
+    res.json({
+      status: "ok",
+      totalResults: fallbacks.length,
+      fallback: true,
+      articles: fallbacks,
+    });
+  } catch (error) {
+    console.warn("News API resilient recovery:", error.message);
+    if (cachedEntry && cachedEntry.articles?.length > 0) {
+      return res.json({
+        status: "ok",
+        totalResults: cachedEntry.articles.length,
+        fromCache: true,
+        articles: cachedEntry.articles,
+      });
+    }
+    const fallbacks = getFallbackArticles({ lang, category, state, district });
+    res.json({
+      status: "ok",
+      totalResults: fallbacks.length,
+      fallback: true,
+      articles: fallbacks,
+    });
+  }
+});
+
+// -------------------------------------------------------------
+// 4. Summarization Category Tracking (MongoDB Atlas)
+// -------------------------------------------------------------
+app.post("/api/store-summary", async (req, res) => {
+  try {
+    const { email, category } = req.body;
+    if (!email || !category) {
+      return res.status(400).json({ success: false, message: "Email and category are required" });
+    }
+    await UserSummary.create({ email: email.toLowerCase().trim(), category });
+    res.json({ success: true, message: "Category stored in MongoDB Atlas" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Error storing category", error: error.message });
+  }
+});
+
+app.get("/api/last-category/:email", async (req, res) => {
+  try {
+    const { email } = req.params;
+    const lastSummary = await UserSummary.findOne({ email: email.toLowerCase().trim() }).sort({ timestamp: -1 });
+
+    if (!lastSummary) {
+      return res.status(404).json({ success: false, message: "No category found for this user" });
+    }
+
+    res.json({ category: lastSummary.category });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Error fetching category", error: error.message });
+  }
+});
+
+// -------------------------------------------------------------
+// Start Server
+// -------------------------------------------------------------
+const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => {
   console.log(`🚀 NewsApp Backend Server running on http://localhost:${PORT}`);
   console.log(`🌐 Connected to MongoDB Atlas Cluster`);
