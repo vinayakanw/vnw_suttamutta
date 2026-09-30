@@ -226,7 +226,13 @@ app.get("/api/districts", (req, res) => {
   });
 });
 
-// health placeholder
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    uptime: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+    database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  });
 });
 
 // -------------------------------------------------------------
