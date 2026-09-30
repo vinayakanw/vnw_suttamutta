@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 
 const LAN_IP = '192.168.1.145';
+export const PROD_CLOUD_URL = 'https://news-app-18v9.onrender.com/api';
 
 export const getHost = (): string => {
   // 1. Web browser: use window.location.hostname
@@ -34,13 +35,14 @@ export const getHost = (): string => {
   return 'localhost';
 };
 
-export const getBaseApiUrl = () => `http://${getHost()}:5001/api`;
+export const getBaseApiUrl = () => PROD_CLOUD_URL;
 export const getSummarizerUrl = () => `http://${getHost()}:5002`;
 
 // Multiple candidate URLs to guarantee connection across any network/device
 export const getCandidateApiUrls = (): string[] => {
   const primaryHost = getHost();
   const list = [
+    PROD_CLOUD_URL,
     `http://${primaryHost}:5001/api`,
     `http://${LAN_IP}:5001/api`,
     `http://localhost:5001/api`,

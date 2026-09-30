@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.sriya27.NewsApp"
+      "package": "com.sriya27.NewsApp",
+      "usesCleartextTraffic": true
     },
     "web": {
       "bundler": "metro",
