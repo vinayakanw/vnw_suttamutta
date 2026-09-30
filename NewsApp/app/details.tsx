@@ -937,7 +937,12 @@ const NewsScreen = () => {
               <Text style={styles.logoutButtonText}>Logout</Text>
             </TouchableOpacity>
 
-            
+            <View style={styles.menuWatermark}>
+              <Ionicons name="code-slash" size={14} color={colors.primary} />
+              <Text style={[styles.menuWatermarkText, { color: colors.secondary }]}>
+                Developed by <Text style={{ fontWeight: "bold", color: colors.text }}>VNW</Text>
+              </Text>
+            </View>
           </View>
         </Pressable>
       </Modal>
