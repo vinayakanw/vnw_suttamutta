@@ -704,6 +704,80 @@ const NewsScreen = () => {
       ) : null}
 
       {/* =========================================================
+          MODAL 1: CHANGE DISTRICT MODAL (All 31 Karnataka Districts)
+         ========================================================= */}
+      <Modal visible={showLocationModal} transparent animationType="slide" onRequestClose={() => setShowLocationModal(false)}>
+        <View style={[styles.modalOverlay, { backgroundColor: colors.overlay }]}>
+          <View style={[styles.districtModalContent, { backgroundColor: colors.card }]}>
+            <View style={styles.modalHeader}>
+              <View>
+                <Text style={[styles.modalTitle, { color: colors.text }]}>
+                  {lang === "kn" ? "ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ" : "Select Your District"}
+                </Text>
+                <Text style={[styles.modalSubtitle, { color: colors.secondary }]}>
+                  State: {tempState} (Karnataka)
+                </Text>
+              </View>
+              <Pressable onPress={() => setShowLocationModal(false)}>
+                <Ionicons name="close" size={24} color={colors.text} />
+              </Pressable>
+            </View>
+
+            {/* Quick Filter Search for Districts */}
+            <View style={[styles.searchBox, { backgroundColor: colors.background, borderColor: colors.border, marginVertical: 10 }]}>
+              <Ionicons name="search" size={16} color={colors.secondary} />
+              <TextInput
+                style={[styles.searchInput, { color: colors.text }]}
+                placeholder="Search district name..."
+                placeholderTextColor={colors.secondary}
+                value={districtSearch}
+                onChangeText={setDistrictSearch}
+              />
+            </View>
+
+            {/* District List Grid */}
+            <ScrollView style={styles.districtScroll}>
+              <View style={styles.districtList}>
+                {filteredDistricts.map((dist) => {
+                  const isCur = district.toLowerCase() === dist.toLowerCase();
+                  return (
+                    <TouchableOpacity
+                      key={dist}
+                      style={[
+                        styles.districtItem,
+                        {
+                          backgroundColor: isCur ? colors.primary : colors.background,
+                          borderColor: isCur ? colors.primary : colors.border,
+                        },
+                      ]}
+                      onPress={() => handleSaveDistrict(dist, tempState)}
+                    >
+                      <Ionicons
+                        name={isCur ? "checkmark-circle" : "location-outline"}
+                        size={16}
+                        color={isCur ? colors.background : colors.text}
+                      />
+                      <Text
+                        style={[
+                          styles.districtItemText,
+                          {
+                            color: isCur ? colors.background : colors.text,
+                            fontWeight: isCur ? "bold" : "500",
+                          },
+                        ]}
+                      >
+                        {dist}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
+      {/* =========================================================
           MODAL 3: SUMMARIZER OPTIONS MODAL
          ========================================================= */}
       <Modal visible={showSummarizationOptions} transparent animationType="fade">
