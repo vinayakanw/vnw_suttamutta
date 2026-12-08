@@ -41,6 +41,11 @@ const qs = (q: FeedQuery) => {
 
 export const api = {
   feed: (q: FeedQuery) => request<FeedResponse>(`/api/v1/feed?${qs(q)}`),
+  trending: (district: string | null, lang: Lang | 'all', limit = 8) => {
+    const p = new URLSearchParams({ scope: 'state', lang, window: '24h', limit: String(limit) });
+    if (district) p.set('district', district);
+    return request<{ status: string; fetchedAt: string; items: { story: Story; score: number; reasons: string[] }[] }>(`/api/v1/trending?${p.toString()}`, { timeoutMs: 8000 });
+  },
   updates: (q: FeedQuery, since: string) => request<UpdatesResponse>(`/api/v1/feed/updates?${qs({ ...q, limit: undefined, offset: undefined })}&since=${encodeURIComponent(since)}`, { timeoutMs: 8000 }),
   /** Reachability probe used by the connectivity monitor (tiny response, short timeout). */
   ping: () => request<{ status: string }>('/healthz', { timeoutMs: 6000 }),
