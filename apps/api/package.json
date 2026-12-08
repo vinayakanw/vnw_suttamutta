@@ -15,6 +15,6 @@
     "verify:sources": "node ../../scripts/verify-sources.mjs"
   },
   "dependencies": {
-    "mongoose": "^8.12.1"
+    "mongoose": "^9.13.2"
   }
 }
