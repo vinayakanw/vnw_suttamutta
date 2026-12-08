@@ -9,6 +9,7 @@ import { timeAgo } from '../lib/time';
 import { useSettings, useT, useTheme } from '../state/settings';
 import { districtName, getDistrict } from '../data/regions';
 import { font, radius, space } from '../theme/tokens';
+import { StoryCover } from './StoryCover';
 
 /** "Must-know today": the biggest stories of the last 24 hours. One lead with its photo, then compact rows. Just headline, source and time. */
 export const Briefing = memo(function Briefing({ stories, onOpen }: { stories: Story[]; onOpen: (s: Story) => void }) {
@@ -33,7 +34,7 @@ export const Briefing = memo(function Briefing({ stories, onOpen }: { stories: S
       </View>
 
       <Pressable onPress={() => onOpen(lead)} accessibilityRole="button" accessibilityLabel={lead.title} style={styles.lead}>
-        {lead.image && !dataSaver ? <Image source={{ uri: lead.image }} style={styles.leadImg} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+        {lead.image && !dataSaver ? <StoryCover story={lead} style={{ aspectRatio: 1.6, borderRadius: radius.sm }} /> : null}
         <Text style={{ color: c.text, fontSize: 19, lineHeight: 25, fontWeight: '800', marginTop: lead.image && !dataSaver ? 10 : 0, fontFamily: serif(lead) }}>{lead.title}</Text>
         <Text style={{ color: c.textMuted, fontSize: 12.5, marginTop: 5 }}>{lead.source.name} · {timeAgo(lead.publishedAt, language)}</Text>
       </Pressable>
@@ -73,7 +74,6 @@ const styles = StyleSheet.create({
   card: { marginHorizontal: space.lg, marginTop: space.sm, marginBottom: space.md, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, overflow: 'hidden' },
   head: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm },
   lead: { paddingHorizontal: space.lg, paddingBottom: space.md },
-  leadImg: { width: '100%', aspectRatio: 1.9, borderRadius: radius.sm },
   row: { flexDirection: 'row', gap: 12, paddingHorizontal: space.lg, paddingVertical: 12, alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth * 2 },
   thumb: { width: 64, height: 64, borderRadius: radius.sm },
   alert: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: space.lg, marginTop: space.sm, padding: 14, borderRadius: radius.md, backgroundColor: '#B3261E' },

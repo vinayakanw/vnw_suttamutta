@@ -1,4 +1,4 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { Story } from '../types';
 import { label, radius } from '../theme/tokens';
@@ -12,16 +12,33 @@ import { useSettings, useTheme } from '../state/settings';
  */
 export const StoryCover = memo(function StoryCover({ story, style, big = false }: { story: Story; style?: StyleProp<ViewStyle>; big?: boolean }) {
   const [failed, setFailed] = useState(false);
+  const [ratio, setRatio] = useState<number | null>(null);
   const { language, dataSaver } = useSettings();
   const c = useTheme();
   const district = getDistrict(story.geo.districtIds[0]);
   const place = district ? (language === 'kn' ? district.nameKn : district.name) : null;
   const bg = big ? '#141414' : c.surfaceAlt;
 
+  useEffect(() => {
+    setFailed(false);
+    setRatio(null);
+  }, [story.image]);
+
   if (story.image && !failed && !dataSaver) {
     return (
-      <View style={[styles.fill, { backgroundColor: bg }, style]}>
-        <Image source={{ uri: story.image }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
+      <View style={[styles.fill, { backgroundColor: bg }, style, !big && ratio != null && { aspectRatio: ratio }]}>
+        <Image
+          source={{ uri: story.image }}
+          style={big ? styles.bigImg : styles.img}
+          resizeMode={big ? 'cover' : 'contain'}
+          onLoad={(e) => {
+            if (big) return;
+            const src = e.nativeEvent?.source;
+            if (src?.width > 0 && src?.height > 0) setRatio(Math.min(2.2, Math.max(0.75, src.width / src.height)));
+          }}
+          onError={() => setFailed(true)}
+          accessibilityIgnoresInvertColors
+        />
       </View>
     );
   }
@@ -37,5 +54,7 @@ export const StoryCover = memo(function StoryCover({ story, style, big = false }
 
 const styles = StyleSheet.create({
   fill: { overflow: 'hidden', width: '100%' },
+  img: { width: '100%', height: '100%' },
+  bigImg: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
   tag: { position: 'absolute', top: 12, left: 12, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 9, paddingVertical: 5, maxWidth: '80%' },
 });
