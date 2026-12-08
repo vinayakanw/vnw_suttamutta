@@ -9,8 +9,8 @@ export const splashConfig = { enabled: true, speed: 1 };
 const WORD = 'Suttamutta'.split('');
 
 /**
- * Launch animation: the Karnataka flag drifts like cloth behind the "S" emblem, the wordmark reveals letter by letter over a dark
- * newsprint backdrop, a rule draws under it, then the whole screen fades into the app.
+ * Launch animation: the Karnataka flag drifts like cloth behind Kannada editorial lines, the wordmark reveals letter by
+ * letter over a warm newsprint backdrop, a rule draws under it, then the whole screen fades into the app.
  */
 export function AnimatedSplash({ onDone }: { onDone: () => void }) {
   const { language } = useSettings();
@@ -60,9 +60,13 @@ export function AnimatedSplash({ onDone }: { onDone: () => void }) {
           style={[styles.flag, { transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-22, 22] }) }, { scale: 1.24 }] }]}
           resizeMode="cover"
         />
-        <Text style={styles.s}>S</Text>
-        <Text style={styles.flagQuote}>ಸತ್ಯದ ಬೆಳಕು · ಕರುನಾಡಿನ ಶಕ್ತಿ</Text>
-        <Text style={styles.flagSub}>ನಿಮ್ಮೂರ ಧ್ವನಿ, ಹೊಸ ಭರವಸೆ</Text>
+        <View style={styles.flagTop}>
+          <Text style={styles.flagLead}>ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ</Text>
+        </View>
+        <View style={styles.flagBottom}>
+          <Text style={styles.flagQuote}>ಸತ್ಯದ ಬೆಳಕು · ಕರುನಾಡಿನ ಶಕ್ತಿ</Text>
+          <Text style={styles.flagSub}>ನಿಮ್ಮೂರ ಧ್ವನಿ, ಹೊಸ ಭರವಸೆ</Text>
+        </View>
       </Animated.View>
       <View style={styles.word}>
         {WORD.map((ch, i) => (
@@ -82,11 +86,13 @@ const styles = StyleSheet.create({
   root: { backgroundColor: '#120E0A', alignItems: 'center', justifyContent: 'center', zIndex: 1000 },
   backdrop: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
   scrim: { backgroundColor: 'rgba(26, 17, 8, 0.46)' },
-  emblem: { width: '86%', maxWidth: 330, minHeight: 168, paddingVertical: 16, paddingHorizontal: 18, borderRadius: 6, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  emblem: { width: '86%', maxWidth: 330, height: 176, borderRadius: 6, overflow: 'hidden' },
   flag: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
-  s: { color: '#fff', fontSize: 64, fontWeight: '900', fontFamily: 'Georgia', lineHeight: 70, ...SHADOW },
-  flagQuote: { color: '#fff', fontSize: 14.5, fontWeight: '800', textAlign: 'center', marginTop: 6, ...SHADOW },
-  flagSub: { color: 'rgba(255,255,255,0.95)', fontSize: 12.5, fontWeight: '700', textAlign: 'center', marginTop: 3, ...SHADOW },
+  flagTop: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  flagBottom: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  flagLead: { color: '#7A0000', fontSize: 22, fontWeight: '900', textAlign: 'center', textShadowColor: 'rgba(255,255,255,0.45)', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
+  flagQuote: { color: '#fff', fontSize: 14.5, fontWeight: '800', textAlign: 'center', ...SHADOW },
+  flagSub: { color: 'rgba(255,255,255,0.95)', fontSize: 12.5, fontWeight: '700', textAlign: 'center', marginTop: 4, ...SHADOW },
   word: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', marginTop: 26 },
   letter: { color: '#fff', fontSize: 38, fontWeight: '900', fontFamily: 'Georgia', letterSpacing: 0.8, ...SHADOW },
   rule: { width: 120, height: 2.5, backgroundColor: '#FFD426', marginTop: 12 },
