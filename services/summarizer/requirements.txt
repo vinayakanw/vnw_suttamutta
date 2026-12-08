@@ -3,4 +3,4 @@ gunicorn>=22.0
 # Heavy ML dependencies: only needed when actually serving summaries.
 transformers>=4.40
 torch>=2.2
-sentencepiece>=0.2
+sentencepiece>=0.2.3
