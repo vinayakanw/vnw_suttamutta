@@ -1,0 +1,41 @@
+import React, { memo, useState } from 'react';
+import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import type { Story } from '../types';
+import { label, radius } from '../theme/tokens';
+import { getDistrict } from '../data/regions';
+import { categoryLabel } from '../lib/categories';
+import { useSettings, useTheme } from '../state/settings';
+
+/**
+ * A story's visual. The publisher's own photo when we have one; otherwise a flat typographic panel.
+ * We deliberately never attach stock/unrelated photos: a wrong picture on a news story is misinformation.
+ */
+export const StoryCover = memo(function StoryCover({ story, style, big = false }: { story: Story; style?: StyleProp<ViewStyle>; big?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const { language, dataSaver } = useSettings();
+  const c = useTheme();
+  const district = getDistrict(story.geo.districtIds[0]);
+  const place = district ? (language === 'kn' ? district.nameKn : district.name) : null;
+  const bg = big ? '#141414' : c.surfaceAlt;
+
+  if (story.image && !failed && !dataSaver) {
+    return (
+      <View style={[styles.fill, { backgroundColor: bg }, style]}>
+        <Image source={{ uri: story.image }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
+      </View>
+    );
+  }
+  const fg = big ? '#FFFFFF' : c.text;
+  return (
+    <View style={[styles.fill, { backgroundColor: bg }, style]}>
+      <View style={[styles.tag, { borderColor: big ? 'rgba(255,255,255,0.6)' : c.rule }, big && { top: 110 }]}>
+        <Text style={[label, { color: fg, fontSize: 10.5 }]} numberOfLines={1}>{categoryLabel(story.category, language)}{place ? `  ·  ${place}` : ''}</Text>
+      </View>
+    </View>
+  );
+});
+
+const styles = StyleSheet.create({
+  fill: { overflow: 'hidden', width: '100%' },
+  tag: { position: 'absolute', top: 12, left: 12, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 9, paddingVertical: 5, maxWidth: '80%' },
+});

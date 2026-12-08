@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Suttamutta",
+    "slug": "suttamutta",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "suttamutta",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.suttamutta.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#111111"
+      },
+      "package": "com.suttamutta.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#111111"
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "description": "Real-time, hyperlocal, offline-first news for every district of Karnataka.",
+    "primaryColor": "#111111",
+    "extra": {
+      "repoUrl": "https://github.com/vinayakanw/vnw_suttamutta"
+    }
+  }
+}
