@@ -1,18 +1,25 @@
 import React, { memo, useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { Story } from '../types';
-import { label, radius } from '../theme/tokens';
+import { label, radius, sourceColor } from '../theme/tokens';
 import { getDistrict } from '../data/regions';
 import { categoryLabel } from '../lib/categories';
 import { useSettings, useTheme } from '../state/settings';
+import { Gradient } from './Gradient';
+
+const ratioCache = new Map<string, number>();
+function rememberRatio(uri: string, r: number) {
+  if (ratioCache.size >= 300) ratioCache.delete(ratioCache.keys().next().value!);
+  ratioCache.set(uri, r);
+}
 
 /**
- * A story's visual. The publisher's own photo when we have one; otherwise a flat typographic panel.
+ * A story's visual. The publisher's own photo when we have one; otherwise a clean typographic/gradient panel.
  * We deliberately never attach stock/unrelated photos: a wrong picture on a news story is misinformation.
  */
 export const StoryCover = memo(function StoryCover({ story, style, big = false }: { story: Story; style?: StyleProp<ViewStyle>; big?: boolean }) {
   const [failed, setFailed] = useState(false);
-  const [ratio, setRatio] = useState<number | null>(null);
+  const [ratio, setRatio] = useState<number | null>(() => (story.image ? ratioCache.get(story.image) ?? null : null));
   const { language, dataSaver } = useSettings();
   const c = useTheme();
   const district = getDistrict(story.geo.districtIds[0]);
@@ -21,7 +28,7 @@ export const StoryCover = memo(function StoryCover({ story, style, big = false }
 
   useEffect(() => {
     setFailed(false);
-    setRatio(null);
+    setRatio(story.image ? ratioCache.get(story.image) ?? null : null);
   }, [story.image]);
 
   if (story.image && !failed && !dataSaver) {
@@ -32,9 +39,13 @@ export const StoryCover = memo(function StoryCover({ story, style, big = false }
           style={big ? styles.bigImg : styles.img}
           resizeMode={big ? 'cover' : 'contain'}
           onLoad={(e) => {
-            if (big) return;
+            if (big || !story.image) return;
             const src = e.nativeEvent?.source;
-            if (src?.width > 0 && src?.height > 0) setRatio(Math.min(2.2, Math.max(0.75, src.width / src.height)));
+            if (src?.width > 0 && src?.height > 0) {
+              const r = Math.min(2.2, Math.max(0.75, src.width / src.height));
+              rememberRatio(story.image, r);
+              setRatio((prev) => (prev === r ? prev : r));
+            }
           }}
           onError={() => setFailed(true)}
           accessibilityIgnoresInvertColors
@@ -45,6 +56,7 @@ export const StoryCover = memo(function StoryCover({ story, style, big = false }
   const fg = big ? '#FFFFFF' : c.text;
   return (
     <View style={[styles.fill, { backgroundColor: bg }, style]}>
+      {big ? <Gradient from={sourceColor(story.source.name)} to="#111111" /> : null}
       <View style={[styles.tag, { borderColor: big ? 'rgba(255,255,255,0.6)' : c.rule }, big && { top: 110 }]}>
         <Text style={[label, { color: fg, fontSize: 10.5 }]} numberOfLines={1}>{categoryLabel(story.category, language)}{place ? `  ·  ${place}` : ''}</Text>
       </View>
