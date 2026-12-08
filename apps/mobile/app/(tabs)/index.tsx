@@ -97,7 +97,7 @@ export default function HomeScreen() {
           renderItem={({ item, index }) => <StoryCard story={item} lead={index === 0} onOpen={openStory} onSources={setSourcesFor} />}
           ListHeaderComponent={header}
           ListEmptyComponent={empty}
-          refreshControl={<RefreshControl refreshing={feed.refreshing && feed.status !== 'loading'} onRefresh={feed.refresh} tintColor={c.text} colors={[c.text]} />}
+          refreshControl={<RefreshControl refreshing={feed.refreshing && feed.status !== 'loading'} onRefresh={feed.refresh} tintColor={c.brand} colors={[c.brand, c.accent]} progressBackgroundColor={c.surface} />}
           onEndReached={feed.hasMore ? feed.loadMore : undefined}
           onEndReachedThreshold={0.6}
           initialNumToRender={3}
