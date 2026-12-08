@@ -60,7 +60,7 @@ export const ReelCard = memo(function ReelCard({ story, height, active, onOpen, 
         <Rail icon={liked ? 'heart' : 'heart-outline'} label={t('like')} onPress={like} active={liked} tint="#FF4D5E" />
         <Rail icon={saved ? 'bookmark' : 'bookmark-outline'} label={saved ? t('saved') : t('save')} onPress={() => lib.toggleSave(story)} active={saved} tint="#FFFFFF" />
         <Rail icon="share-outline" label={t('share')} onPress={() => shareStory(story)} />
-        <Rail icon="layers-outline" label={String(story.coverage.count)} onPress={() => onSources(story)} active={multi} tint="#FFFFFF" />
+        <Rail icon="layers-outline" label={language === 'kn' ? `${story.coverage.count} ಮೂಲ` : story.coverage.count > 1 ? `${story.coverage.count} sources` : '1 source'} onPress={() => onSources(story)} active={multi} tint="#FFFFFF" />
         {video ? <Rail icon={muted ? 'volume-mute-outline' : 'volume-high-outline'} label={muted ? t('soundOff') : t('soundOn')} onPress={() => setMuted((m) => !m)} /> : null}
       </View>
 
@@ -86,7 +86,7 @@ export const ReelCard = memo(function ReelCard({ story, height, active, onOpen, 
 
 const styles = StyleSheet.create({
   rails: { position: 'absolute', right: 6, bottom: 34, alignItems: 'center', gap: 12 },
-  rail: { alignItems: 'center', width: 56, gap: 2 },
+  rail: { alignItems: 'center', width: 60, gap: 2 },
   railIcon: { width: 42, height: 42, borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.38)', alignItems: 'center', justifyContent: 'center' },
   railLabel: { color: '#fff', fontSize: 10.5, fontWeight: '700' },
   bottom: { position: 'absolute', left: 14, right: 70, bottom: 26 },
