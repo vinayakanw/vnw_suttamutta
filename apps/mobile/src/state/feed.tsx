@@ -38,7 +38,7 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
   const scope: Scope = !district && (wanted === 'district' || wanted === 'nearby') ? 'state' : wanted;
   const lang = filters.lang;
   const key = `${district ?? '-'}|${scope}|${lang}`;
-  const query: FeedQuery = useMemo(() => ({ district, scope, lang, windowHours: 72, sort: 'latest', limit: 50 }), [district, scope, lang]);
+  const query: FeedQuery = useMemo(() => ({ district, scope, lang, windowHours: 72, sort: 'latest', limit: 25 }), [district, scope, lang]);
 
   const [stories, setStories] = useState<Story[]>([]);
   const [pending, setPending] = useState<Story[]>([]);

@@ -38,11 +38,11 @@ export default function HomeScreen() {
   const rings = useRings(openRing);
 
   const dirty = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
-  const setScope = (s: Scope) => update({ scope: s });
-  const showPending = () => { feed.applyPending(); listRef.current?.scrollToOffset({ offset: 0, animated: true }); };
+  const setScope = useCallback((s: Scope) => update({ scope: s }), [update]);
+  const showPending = useCallback(() => { feed.applyPending(); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }, [feed]);
   const place = districtName(getDistrict(district), language);
 
-  const header = (
+  const header = useMemo(() => (
     <View>
       <TopBar onFilters={() => setFilterOpen(true)} filtersActive={dirty} onPickDistrict={() => setDistrictOpen(true)} />
       <LiveBar />
@@ -68,7 +68,7 @@ export default function HomeScreen() {
         </View>
       ) : null}
     </View>
-  );
+  ), [dirty, stories, openStory, rings, c, feed.scope, setScope, district, language, filters, setFilters, resetFilters, t, place]);
 
   const empty = useMemo(() => {
     if (feed.status === 'loading') return <View><SkeletonCard /><SkeletonCard /></View>;
@@ -100,9 +100,10 @@ export default function HomeScreen() {
           refreshControl={<RefreshControl refreshing={feed.refreshing && feed.status !== 'loading'} onRefresh={feed.refresh} tintColor={c.brand} colors={[c.brand, c.accent]} progressBackgroundColor={c.surface} />}
           onEndReached={feed.hasMore ? feed.loadMore : undefined}
           onEndReachedThreshold={0.6}
-          initialNumToRender={3}
-          windowSize={7}
-          removeClippedSubviews
+          initialNumToRender={5}
+          maxToRenderPerBatch={5}
+          updateCellsBatchingPeriod={25}
+          windowSize={5}
           showsVerticalScrollIndicator={false}
           ListFooterComponent={stories.length > 0 && !feed.hasMore ? (
             <Text style={{ color: c.textFaint, textAlign: 'center', paddingVertical: space.xl, fontSize: 13, fontWeight: '600' }}>{t('caughtUp')}</Text>

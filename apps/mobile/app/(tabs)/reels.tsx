@@ -74,8 +74,7 @@ export default function ReelsScreen() {
           getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
           initialNumToRender={2}
           maxToRenderPerBatch={2}
-          windowSize={5}
-          removeClippedSubviews
+          windowSize={3}
           onEndReached={feed.hasMore ? feed.loadMore : undefined}
           onEndReachedThreshold={1.5}
         />
