@@ -44,12 +44,12 @@ export default function HomeScreen() {
 
   const header = (
     <View>
-      <TopBar onFilters={() => setFilterOpen(true)} filtersActive={dirty} />
-      <LiveBar onPickDistrict={() => setDistrictOpen(true)} />
+      <TopBar onFilters={() => setFilterOpen(true)} filtersActive={dirty} onPickDistrict={() => setDistrictOpen(true)} />
+      <LiveBar />
       <AlertBanner stories={stories} onOpen={openStory} />
       <StoriesRail rings={rings} />
       <View style={[styles.tabsWrap, { borderColor: c.border }]}>
-        <ScopeTabs scope={feed.scope} onChange={setScope} hasDistrict={!!district} hint={scopeHint(feed.scope, district, language)} />
+        <ScopeTabs spread scope={feed.scope} onChange={setScope} hasDistrict={!!district} hint={scopeHint(feed.scope, district, language)} />
       </View>
       {!filters.category && feed.scope !== 'india' ? <Briefing stories={stories} onOpen={openStory} /> : null}
       {dirty ? (

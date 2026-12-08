@@ -7,10 +7,9 @@ import { useSettings, useT, useTheme } from '../state/settings';
 import { getDistrict, districtName } from '../data/regions';
 import { timeAgo } from '../lib/time';
 import { dateline } from '../lib/dates';
-import { space, radius } from '../theme/tokens';
+import { space, radius, flag } from '../theme/tokens';
 import type { Scope } from '../types';
 import { IconButton } from './ui';
-import { BrandMark } from './BrandMark';
 
 function PulseDot({ color }: { color: string }) {
   const o = useRef(new Animated.Value(1)).current;
@@ -25,36 +24,43 @@ function PulseDot({ color }: { color: string }) {
   return <Animated.View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color, opacity: o }} />;
 }
 
-/** Top bar: wordmark with the Karnataka-coloured dot, a quiet dateline, and the filters button. */
-export function TopBar({ onFilters, filtersActive }: { onFilters: () => void; filtersActive: boolean }) {
+/** Top bar: constant Kannada masthead, district selector, and filters button in one row. */
+export function TopBar({ onFilters, filtersActive, onPickDistrict }: { onFilters: () => void; filtersActive: boolean; onPickDistrict: () => void }) {
   const c = useTheme();
   const t = useT();
-  const { language } = useSettings();
+  const { district, language } = useSettings();
+  const place = districtName(getDistrict(district), language);
   return (
     <View style={styles.titleRow}>
-      <View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <Text style={[styles.title, { color: c.text }]}>Suttamutta</Text>
-          <View style={{ marginTop: 5 }}><BrandMark width={22} /></View>
+      <View style={styles.brandWrap}>
+        <Text style={[styles.title, { color: c.text }]} numberOfLines={1}>ಸುತ್ತಮುತ್ತ</Text>
+        <View style={styles.brandLine} accessibilityElementsHidden>
+          <View style={{ flex: 1, backgroundColor: flag.yellow }} />
+          <View style={{ flex: 1, backgroundColor: flag.red }} />
         </View>
-        <Text style={{ color: c.textMuted, fontSize: 12, fontWeight: '600', marginTop: 1 }}>{dateline(language)}</Text>
       </View>
-      <IconButton icon="options-outline" label={t('filters')} onPress={onFilters} badge={filtersActive} size={26} />
+      <View style={styles.actions}>
+        <Pressable onPress={onPickDistrict} accessibilityRole="button" accessibilityLabel={place} style={[styles.place, { borderColor: c.border, backgroundColor: c.surface }]}>
+          <Ionicons name="location" size={14} color={c.brand} />
+          <Text style={{ color: c.text, fontWeight: '800', fontSize: 13.5, flexShrink: 1 }} numberOfLines={1}>{place}</Text>
+          <Ionicons name="chevron-down" size={13} color={c.textMuted} />
+        </Pressable>
+        <IconButton icon="options-outline" label={t('filters')} onPress={onFilters} badge={filtersActive} size={24} />
+      </View>
     </View>
   );
 }
 
-/** Location + honest freshness: LIVE (with age), offline (with age of saved data), or back online. */
-export function LiveBar({ onPickDistrict }: { onPickDistrict: () => void }) {
+/** Sub-bar below the header: dateline on the left and live/offline freshness indicator on the right. */
+export function LiveBar() {
   const c = useTheme();
   const t = useT();
-  const { district, language } = useSettings();
+  const { language } = useSettings();
   const { online, justReconnected } = useConnectivity();
   const { lastSyncAt, serverStatus } = useFeed();
   const [, tick] = useState(0);
   useEffect(() => { const id = setInterval(() => tick((n) => n + 1), 30_000); return () => clearInterval(id); }, []);
 
-  const place = districtName(getDistrict(district), language);
   const age = lastSyncAt ? timeAgo(new Date(lastSyncAt).toISOString(), language) : '';
   const degraded = serverStatus === 'stale';
 
@@ -65,14 +71,9 @@ export function LiveBar({ onPickDistrict }: { onPickDistrict: () => void }) {
 
   return (
     <View style={styles.row}>
-      <Pressable onPress={onPickDistrict} accessibilityRole="button" accessibilityLabel={place} style={[styles.place, { borderColor: c.border, backgroundColor: c.surface }]}>
-        <Ionicons name="location" size={15} color={c.brand} />
-        <Text style={{ color: c.text, fontWeight: '800', fontSize: 14 }} numberOfLines={1}>{place}</Text>
-        <Ionicons name="chevron-down" size={14} color={c.textMuted} />
-      </Pressable>
-      <View style={{ flex: 1 }} />
+      <Text style={{ color: c.textMuted, fontSize: 12, fontWeight: '600', flexShrink: 1 }} numberOfLines={1}>{dateline(language)}</Text>
       <View style={styles.live} accessibilityLabel={text} accessibilityLiveRegion="polite">
-        {icon ? <Ionicons name={icon} size={15} color={tone} /> : <PulseDot color={tone} />}
+        {icon ? <Ionicons name={icon} size={14} color={tone} /> : <PulseDot color={tone} />}
         <Text style={{ color: tone, fontSize: 12.5, fontWeight: '800' }}>{text}</Text>
       </View>
     </View>
@@ -96,7 +97,7 @@ export function NewPill({ count, onPress, top = 8 }: { count: number; onPress: (
   );
 }
 
-export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint }: { scope: Scope; onChange: (s: Scope) => void; hasDistrict: boolean; dark?: boolean; hint?: string }) {
+export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint, spread = false }: { scope: Scope; onChange: (s: Scope) => void; hasDistrict: boolean; dark?: boolean; hint?: string; spread?: boolean }) {
   const c = useTheme();
   const t = useT();
   const items: { id: Scope; label: string }[] = [
@@ -105,14 +106,14 @@ export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint }: 
   ];
   return (
     <View>
-      <View style={styles.tabs} accessibilityRole="tablist">
+      <View style={[styles.tabs, spread && styles.tabsSpread]} accessibilityRole="tablist">
         {items.map((i) => {
           const active = scope === i.id;
           const fg = dark ? '#fff' : active ? c.text : c.textFaint;
           return (
-            <Pressable key={i.id} onPress={() => onChange(i.id)} accessibilityRole="tab" accessibilityState={{ selected: active }} style={styles.tab}>
-              <Text style={{ color: fg, fontSize: 14.5, fontWeight: active ? '800' : '600', opacity: dark && !active ? 0.7 : 1 }}>{i.label}</Text>
-              <View style={{ height: 3, borderRadius: 2, marginTop: 4, backgroundColor: active ? (dark ? '#fff' : c.brand) : 'transparent' }} />
+            <Pressable key={i.id} onPress={() => onChange(i.id)} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tab, spread && styles.tabSpread]}>
+              <Text style={{ color: fg, fontSize: 14.5, fontWeight: active ? '800' : '600', opacity: dark && !active ? 0.7 : 1, textAlign: spread ? 'center' : 'left' }} numberOfLines={1}>{i.label}</Text>
+              <View style={{ height: 3, borderRadius: 2, marginTop: 4, width: spread ? '68%' : undefined, backgroundColor: active ? (dark ? '#fff' : c.brand) : 'transparent' }} />
             </Pressable>
           );
         })}
@@ -123,13 +124,18 @@ export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint }: 
 }
 
 const styles = StyleSheet.create({
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingTop: space.sm },
-  title: { fontSize: 28, fontWeight: '900', letterSpacing: -0.9 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg, paddingVertical: space.md, gap: space.md },
-  place: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, maxWidth: 220 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },
+  brandWrap: { alignSelf: 'flex-start', flexShrink: 0 },
+  title: { fontSize: 23, fontWeight: '900' },
+  brandLine: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 3, width: '100%' },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingTop: 6, paddingBottom: space.md, gap: space.sm },
+  place: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, flexShrink: 1, maxWidth: 185 },
   live: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   pillWrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 20 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 11, borderRadius: radius.md, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 6 },
   tabs: { flexDirection: 'row', gap: space.lg, paddingHorizontal: space.lg },
+  tabsSpread: { gap: 0, justifyContent: 'space-between' },
   tab: { paddingTop: 8 },
+  tabSpread: { flex: 1, alignItems: 'center' },
 });
