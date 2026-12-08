@@ -1,0 +1,1533 @@
+{
+  "$schema": "./region.schema.json",
+  "id": "karnataka",
+  "name": "Karnataka",
+  "nameKn": "ಕರ್ನಾಟಕ",
+  "country": "India",
+  "aliases": {
+    "en": [
+      "Karnataka",
+      "Karunadu"
+    ],
+    "kn": [
+      "ಕರ್ನಾಟಕ",
+      "ಕರುನಾಡು"
+    ]
+  },
+  "lastReviewed": "2026-11-19",
+  "notes": "Bengaluru South is the 2025 official name of the former Ramanagara district (notified 23 May 2025). Both names are matched. Contributions that correct or extend towns/aliases are welcome - see docs/regions.md.",
+  "divisions": [
+    {
+      "id": "belagavi",
+      "name": "Belagavi Division",
+      "nameKn": "ಬೆಳಗಾವಿ ವಿಭಾಗ"
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru Division",
+      "nameKn": "ಬೆಂಗಳೂರು ವಿಭಾಗ"
+    },
+    {
+      "id": "mysuru",
+      "name": "Mysuru Division",
+      "nameKn": "ಮೈಸೂರು ವಿಭಾಗ"
+    },
+    {
+      "id": "kalaburagi",
+      "name": "Kalaburagi Division",
+      "nameKn": "ಕಲಬುರಗಿ ವಿಭಾಗ"
+    }
+  ],
+  "districts": [
+    {
+      "id": "belagavi",
+      "name": "Belagavi",
+      "nameKn": "ಬೆಳಗಾವಿ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Belagavi",
+        "nameKn": "ಬೆಳಗಾವಿ"
+      },
+      "aliases": {
+        "en": [
+          "Belagavi",
+          "Belgaum",
+          "Suvarna Soudha",
+          "Suvarna Vidhana Soudha"
+        ],
+        "kn": [
+          "ಬೆಳಗಾವಿ",
+          "ಸುವರ್ಣ ಸೌಧ",
+          "ಸುವರ್ಣ ವಿಧಾನಸೌಧ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Gokak",
+          "nameKn": "ಗೋಕಾಕ"
+        },
+        {
+          "name": "Athani",
+          "nameKn": "ಅಥಣಿ",
+          "ambiguous": true
+        },
+        {
+          "name": "Chikkodi",
+          "nameKn": "ಚಿಕ್ಕೋಡಿ"
+        },
+        {
+          "name": "Chikodi",
+          "nameKn": "ಚಿಕ್ಕೋಡಿ"
+        },
+        {
+          "name": "Nipani",
+          "nameKn": "ನಿಪ್ಪಾಣಿ"
+        },
+        {
+          "name": "Bailhongal",
+          "nameKn": "ಬೈಲಹೊಂಗಲ"
+        },
+        {
+          "name": "Saundatti",
+          "nameKn": "ಸವದತ್ತಿ"
+        },
+        {
+          "name": "Ramdurg",
+          "nameKn": "ರಾಮದುರ್ಗ"
+        },
+        {
+          "name": "Khanapur",
+          "nameKn": "ಖಾನಾಪುರ",
+          "ambiguous": true
+        },
+        {
+          "name": "Hukkeri",
+          "nameKn": "ಹುಕ್ಕೇರಿ"
+        },
+        {
+          "name": "Raibag",
+          "nameKn": "ರಾಯಬಾಗ"
+        },
+        {
+          "name": "Kagwad",
+          "nameKn": "ಕಾಗವಾಡ"
+        },
+        {
+          "name": "Mudalgi",
+          "nameKn": "ಮೂಡಲಗಿ"
+        },
+        {
+          "name": "Kittur",
+          "nameKn": "ಕಿತ್ತೂರು"
+        }
+      ]
+    },
+    {
+      "id": "bagalkote",
+      "name": "Bagalkote",
+      "nameKn": "ಬಾಗಲಕೋಟೆ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Bagalkote",
+        "nameKn": "ಬಾಗಲಕೋಟೆ"
+      },
+      "aliases": {
+        "en": [
+          "Bagalkote",
+          "Bagalkot"
+        ],
+        "kn": [
+          "ಬಾಗಲಕೋಟೆ",
+          "ಬಾಗಲಕೋಟ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Jamkhandi",
+          "nameKn": "ಜಮಖಂಡಿ"
+        },
+        {
+          "name": "Badami",
+          "nameKn": "ಬಾದಾಮಿ"
+        },
+        {
+          "name": "Mudhol",
+          "nameKn": "ಮುಧೋಳ",
+          "ambiguous": true
+        },
+        {
+          "name": "Hungund",
+          "nameKn": "ಹುನಗುಂದ"
+        },
+        {
+          "name": "Ilkal",
+          "nameKn": "ಇಳಕಲ್"
+        },
+        {
+          "name": "Bilagi",
+          "nameKn": "ಬೀಳಗಿ"
+        },
+        {
+          "name": "Guledgudda",
+          "nameKn": "ಗುಳೇದಗುಡ್ಡ"
+        },
+        {
+          "name": "Aihole",
+          "nameKn": "ಐಹೊಳೆ"
+        },
+        {
+          "name": "Pattadakal",
+          "nameKn": "ಪಟ್ಟದಕಲ್ಲು"
+        }
+      ]
+    },
+    {
+      "id": "vijayapura",
+      "name": "Vijayapura",
+      "nameKn": "ವಿಜಯಪುರ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Vijayapura",
+        "nameKn": "ವಿಜಯಪುರ"
+      },
+      "aliases": {
+        "en": [
+          "Vijayapura",
+          "Bijapur",
+          "Gol Gumbaz"
+        ],
+        "kn": [
+          "ವಿಜಯಪುರ",
+          "ಬಿಜಾಪುರ",
+          "ಗೋಳಗುಮ್ಮಟ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Indi",
+          "nameKn": "ಇಂಡಿ",
+          "ambiguous": true
+        },
+        {
+          "name": "Sindgi",
+          "nameKn": "ಸಿಂದಗಿ"
+        },
+        {
+          "name": "Basavana Bagewadi",
+          "nameKn": "ಬಸವನ ಬಾಗೇವಾಡಿ"
+        },
+        {
+          "name": "Muddebihal",
+          "nameKn": "ಮುದ್ದೇಬಿಹಾಳ"
+        },
+        {
+          "name": "Talikoti",
+          "nameKn": "ತಾಳಿಕೋಟೆ"
+        }
+      ]
+    },
+    {
+      "id": "dharwad",
+      "name": "Dharwad",
+      "nameKn": "ಧಾರವಾಡ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Dharwad",
+        "nameKn": "ಧಾರವಾಡ"
+      },
+      "aliases": {
+        "en": [
+          "Dharwad",
+          "Hubballi",
+          "Hubli",
+          "Hubballi-Dharwad",
+          "Hubli-Dharwad"
+        ],
+        "kn": [
+          "ಧಾರವಾಡ",
+          "ಹುಬ್ಬಳ್ಳಿ",
+          "ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Kalghatgi",
+          "nameKn": "ಕಲಘಟಗಿ"
+        },
+        {
+          "name": "Kundgol",
+          "nameKn": "ಕುಂದಗೋಳ"
+        },
+        {
+          "name": "Navalgund",
+          "nameKn": "ನವಲಗುಂದ"
+        },
+        {
+          "name": "Annigeri",
+          "nameKn": "ಅಣ್ಣಿಗೇರಿ"
+        }
+      ]
+    },
+    {
+      "id": "gadag",
+      "name": "Gadag",
+      "nameKn": "ಗದಗ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Gadag",
+        "nameKn": "ಗದಗ"
+      },
+      "aliases": {
+        "en": [
+          "Gadag",
+          "Gadag-Betageri"
+        ],
+        "kn": [
+          "ಗದಗ",
+          "ಗದಗ-ಬೆಟಗೇರಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Mundargi",
+          "nameKn": "ಮುಂಡರಗಿ"
+        },
+        {
+          "name": "Nargund",
+          "nameKn": "ನರಗುಂದ"
+        },
+        {
+          "name": "Shirahatti",
+          "nameKn": "ಶಿರಹಟ್ಟಿ"
+        },
+        {
+          "name": "Lakshmeshwar",
+          "nameKn": "ಲಕ್ಷ್ಮೇಶ್ವರ"
+        },
+        {
+          "name": "Gajendragad",
+          "nameKn": "ಗಜೇಂದ್ರಗಡ"
+        },
+        {
+          "name": "Betageri",
+          "nameKn": "ಬೆಟಗೇರಿ"
+        }
+      ]
+    },
+    {
+      "id": "haveri",
+      "name": "Haveri",
+      "nameKn": "ಹಾವೇರಿ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Haveri",
+        "nameKn": "ಹಾವೇರಿ"
+      },
+      "aliases": {
+        "en": [
+          "Haveri"
+        ],
+        "kn": [
+          "ಹಾವೇರಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Ranebennur",
+          "nameKn": "ರಾಣೆಬೆನ್ನೂರು"
+        },
+        {
+          "name": "Byadgi",
+          "nameKn": "ಬ್ಯಾಡಗಿ"
+        },
+        {
+          "name": "Hirekerur",
+          "nameKn": "ಹಿರೇಕೆರೂರು"
+        },
+        {
+          "name": "Savanur",
+          "nameKn": "ಸವಣೂರು"
+        },
+        {
+          "name": "Shiggaon",
+          "nameKn": "ಶಿಗ್ಗಾವಿ"
+        },
+        {
+          "name": "Hangal",
+          "nameKn": "ಹಾನಗಲ್",
+          "ambiguous": true
+        }
+      ]
+    },
+    {
+      "id": "uttara-kannada",
+      "name": "Uttara Kannada",
+      "nameKn": "ಉತ್ತರ ಕನ್ನಡ",
+      "division": "belagavi",
+      "headquarters": {
+        "name": "Karwar",
+        "nameKn": "ಕಾರವಾರ"
+      },
+      "aliases": {
+        "en": [
+          "Uttara Kannada",
+          "North Canara",
+          "Karwar"
+        ],
+        "kn": [
+          "ಉತ್ತರ ಕನ್ನಡ",
+          "ಕಾರವಾರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Sirsi",
+          "nameKn": "ಶಿರಸಿ"
+        },
+        {
+          "name": "Kumta",
+          "nameKn": "ಕುಮಟಾ"
+        },
+        {
+          "name": "Honnavar",
+          "nameKn": "ಹೊನ್ನಾವರ"
+        },
+        {
+          "name": "Bhatkal",
+          "nameKn": "ಭಟ್ಕಳ"
+        },
+        {
+          "name": "Yellapur",
+          "nameKn": "ಯಲ್ಲಾಪುರ"
+        },
+        {
+          "name": "Dandeli",
+          "nameKn": "ದಾಂಡೇಲಿ"
+        },
+        {
+          "name": "Ankola",
+          "nameKn": "ಅಂಕೋಲಾ"
+        },
+        {
+          "name": "Haliyal",
+          "nameKn": "ಹಳಿಯಾಳ"
+        },
+        {
+          "name": "Siddapur",
+          "nameKn": "ಸಿದ್ದಾಪುರ",
+          "ambiguous": true
+        },
+        {
+          "name": "Mundgod",
+          "nameKn": "ಮುಂಡಗೋಡ"
+        },
+        {
+          "name": "Gokarna",
+          "nameKn": "ಗೋಕರ್ಣ"
+        }
+      ]
+    },
+    {
+      "id": "bengaluru-urban",
+      "name": "Bengaluru Urban",
+      "nameKn": "ಬೆಂಗಳೂರು ನಗರ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Bengaluru",
+        "nameKn": "ಬೆಂಗಳೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Bengaluru Urban",
+          "Bengaluru",
+          "Bangalore",
+          "Bengalooru",
+          "Greater Bengaluru",
+          "BBMP",
+          "BMTC",
+          "Namma Metro"
+        ],
+        "kn": [
+          "ಬೆಂಗಳೂರು ನಗರ",
+          "ಬೆಂಗಳೂರು",
+          "ಬಿಬಿಎಂಪಿ",
+          "ನಮ್ಮ ಮೆಟ್ರೋ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Whitefield",
+          "nameKn": "ವೈಟ್‌ಫೀಲ್ಡ್"
+        },
+        {
+          "name": "Yelahanka",
+          "nameKn": "ಯಲಹಂಕ"
+        },
+        {
+          "name": "Electronic City",
+          "nameKn": "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ"
+        },
+        {
+          "name": "Koramangala",
+          "nameKn": "ಕೋರಮಂಗಲ"
+        },
+        {
+          "name": "Jayanagar",
+          "nameKn": "ಜಯನಗರ"
+        },
+        {
+          "name": "Hebbal",
+          "nameKn": "ಹೆಬ್ಬಾಳ"
+        },
+        {
+          "name": "Indiranagar",
+          "nameKn": "ಇಂದಿರಾನಗರ"
+        }
+      ]
+    },
+    {
+      "id": "bengaluru-rural",
+      "name": "Bengaluru Rural",
+      "nameKn": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Bengaluru",
+        "nameKn": "ಬೆಂಗಳೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Bengaluru Rural"
+        ],
+        "kn": [
+          "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Devanahalli",
+          "nameKn": "ದೇವನಹಳ್ಳಿ"
+        },
+        {
+          "name": "Doddaballapura",
+          "nameKn": "ದೊಡ್ಡಬಳ್ಳಾಪುರ"
+        },
+        {
+          "name": "Hoskote",
+          "nameKn": "ಹೊಸಕೋಟೆ"
+        },
+        {
+          "name": "Nelamangala",
+          "nameKn": "ನೆಲಮಂಗಲ"
+        }
+      ]
+    },
+    {
+      "id": "bengaluru-south",
+      "name": "Bengaluru South",
+      "nameKn": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Ramanagara",
+        "nameKn": "ರಾಮನಗರ"
+      },
+      "aliases": {
+        "en": [
+          "Bengaluru South",
+          "Ramanagara",
+          "Ramanagaram"
+        ],
+        "kn": [
+          "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ",
+          "ರಾಮನಗರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Channapatna",
+          "nameKn": "ಚನ್ನಪಟ್ಟಣ"
+        },
+        {
+          "name": "Kanakapura",
+          "nameKn": "ಕನಕಪುರ"
+        },
+        {
+          "name": "Magadi",
+          "nameKn": "ಮಾಗಡಿ"
+        },
+        {
+          "name": "Harohalli",
+          "nameKn": "ಹಾರೋಹಳ್ಳಿ"
+        }
+      ]
+    },
+    {
+      "id": "kolar",
+      "name": "Kolar",
+      "nameKn": "ಕೋಲಾರ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Kolar",
+        "nameKn": "ಕೋಲಾರ"
+      },
+      "aliases": {
+        "en": [
+          "Kolar",
+          "Kolar Gold Fields"
+        ],
+        "kn": [
+          "ಕೋಲಾರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "KGF",
+          "nameKn": "ಕೆಜಿಎಫ್"
+        },
+        {
+          "name": "Mulbagal",
+          "nameKn": "ಮುಳಬಾಗಿಲು"
+        },
+        {
+          "name": "Malur",
+          "nameKn": "ಮಾಲೂರು"
+        },
+        {
+          "name": "Bangarpet",
+          "nameKn": "ಬಂಗಾರಪೇಟೆ"
+        },
+        {
+          "name": "Srinivaspur",
+          "nameKn": "ಶ್ರೀನಿವಾಸಪುರ",
+          "ambiguous": true
+        }
+      ]
+    },
+    {
+      "id": "chikkaballapura",
+      "name": "Chikkaballapura",
+      "nameKn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Chikkaballapura",
+        "nameKn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ"
+      },
+      "aliases": {
+        "en": [
+          "Chikkaballapura",
+          "Chikkaballapur"
+        ],
+        "kn": [
+          "ಚಿಕ್ಕಬಳ್ಳಾಪುರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Chintamani",
+          "nameKn": "ಚಿಂತಾಮಣಿ"
+        },
+        {
+          "name": "Sidlaghatta",
+          "nameKn": "ಶಿಡ್ಲಘಟ್ಟ"
+        },
+        {
+          "name": "Gauribidanur",
+          "nameKn": "ಗೌರಿಬಿದನೂರು"
+        },
+        {
+          "name": "Bagepalli",
+          "nameKn": "ಬಾಗೇಪಲ್ಲಿ"
+        },
+        {
+          "name": "Nandi Hills",
+          "nameKn": "ನಂದಿ ಬೆಟ್ಟ"
+        }
+      ]
+    },
+    {
+      "id": "tumakuru",
+      "name": "Tumakuru",
+      "nameKn": "ತುಮಕೂರು",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Tumakuru",
+        "nameKn": "ತುಮಕೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Tumakuru",
+          "Tumkur"
+        ],
+        "kn": [
+          "ತುಮಕೂರು"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Tiptur",
+          "nameKn": "ತಿಪಟೂರು"
+        },
+        {
+          "name": "Sira",
+          "nameKn": "ಶಿರಾ",
+          "ambiguous": true
+        },
+        {
+          "name": "Madhugiri",
+          "nameKn": "ಮಧುಗಿರಿ"
+        },
+        {
+          "name": "Kunigal",
+          "nameKn": "ಕುಣಿಗಲ್"
+        },
+        {
+          "name": "Gubbi",
+          "nameKn": "ಗುಬ್ಬಿ",
+          "ambiguous": true
+        },
+        {
+          "name": "Pavagada",
+          "nameKn": "ಪಾವಗಡ"
+        },
+        {
+          "name": "Koratagere",
+          "nameKn": "ಕೊರಟಗೆರೆ"
+        },
+        {
+          "name": "Chikkanayakanahalli",
+          "nameKn": "ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ"
+        },
+        {
+          "name": "Siddaganga",
+          "nameKn": "ಸಿದ್ದಗಂಗಾ"
+        }
+      ]
+    },
+    {
+      "id": "chitradurga",
+      "name": "Chitradurga",
+      "nameKn": "ಚಿತ್ರದುರ್ಗ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Chitradurga",
+        "nameKn": "ಚಿತ್ರದುರ್ಗ"
+      },
+      "aliases": {
+        "en": [
+          "Chitradurga"
+        ],
+        "kn": [
+          "ಚಿತ್ರದುರ್ಗ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Challakere",
+          "nameKn": "ಚಳ್ಳಕೆರೆ"
+        },
+        {
+          "name": "Hiriyur",
+          "nameKn": "ಹಿರಿಯೂರು"
+        },
+        {
+          "name": "Hosadurga",
+          "nameKn": "ಹೊಸದುರ್ಗ"
+        },
+        {
+          "name": "Holalkere",
+          "nameKn": "ಹೊಳಲ್ಕೆರೆ"
+        },
+        {
+          "name": "Molakalmuru",
+          "nameKn": "ಮೊಳಕಾಲ್ಮೂರು"
+        }
+      ]
+    },
+    {
+      "id": "davanagere",
+      "name": "Davanagere",
+      "nameKn": "ದಾವಣಗೆರೆ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Davanagere",
+        "nameKn": "ದಾವಣಗೆರೆ"
+      },
+      "aliases": {
+        "en": [
+          "Davanagere",
+          "Davangere"
+        ],
+        "kn": [
+          "ದಾವಣಗೆರೆ",
+          "ದಾವಣಗೇರೆ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Harihar",
+          "nameKn": "ಹರಿಹರ"
+        },
+        {
+          "name": "Channagiri",
+          "nameKn": "ಚನ್ನಗಿರಿ"
+        },
+        {
+          "name": "Honnali",
+          "nameKn": "ಹೊನ್ನಾಳಿ"
+        },
+        {
+          "name": "Jagalur",
+          "nameKn": "ಜಗಳೂರು"
+        }
+      ]
+    },
+    {
+      "id": "shivamogga",
+      "name": "Shivamogga",
+      "nameKn": "ಶಿವಮೊಗ್ಗ",
+      "division": "bengaluru",
+      "headquarters": {
+        "name": "Shivamogga",
+        "nameKn": "ಶಿವಮೊಗ್ಗ"
+      },
+      "aliases": {
+        "en": [
+          "Shivamogga",
+          "Shimoga"
+        ],
+        "kn": [
+          "ಶಿವಮೊಗ್ಗ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Bhadravati",
+          "nameKn": "ಭದ್ರಾವತಿ"
+        },
+        {
+          "name": "Sagara",
+          "nameKn": "ಸಾಗರ",
+          "ambiguous": true
+        },
+        {
+          "name": "Thirthahalli",
+          "nameKn": "ತೀರ್ಥಹಳ್ಳಿ"
+        },
+        {
+          "name": "Shikaripura",
+          "nameKn": "ಶಿಕಾರಿಪುರ"
+        },
+        {
+          "name": "Sorab",
+          "nameKn": "ಸೊರಬ"
+        },
+        {
+          "name": "Hosanagara",
+          "nameKn": "ಹೊಸನಗರ"
+        },
+        {
+          "name": "Jog Falls",
+          "nameKn": "ಜೋಗ ಜಲಪಾತ"
+        }
+      ]
+    },
+    {
+      "id": "mysuru",
+      "name": "Mysuru",
+      "nameKn": "ಮೈಸೂರು",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Mysuru",
+        "nameKn": "ಮೈಸೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Mysuru",
+          "Mysore",
+          "Mysuru Dasara"
+        ],
+        "kn": [
+          "ಮೈಸೂರು",
+          "ಮೈಸೂರು ದಸರಾ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Nanjangud",
+          "nameKn": "ನಂಜನಗೂಡು"
+        },
+        {
+          "name": "Hunsur",
+          "nameKn": "ಹುಣಸೂರು"
+        },
+        {
+          "name": "T Narasipura",
+          "nameKn": "ಟಿ. ನರಸೀಪುರ"
+        },
+        {
+          "name": "Periyapatna",
+          "nameKn": "ಪಿರಿಯಾಪಟ್ಟಣ"
+        },
+        {
+          "name": "Heggadadevanakote",
+          "nameKn": "ಹೆಗ್ಗಡದೇವನಕೋಟೆ"
+        },
+        {
+          "name": "K R Nagar",
+          "nameKn": "ಕೆ.ಆರ್. ನಗರ"
+        }
+      ]
+    },
+    {
+      "id": "mandya",
+      "name": "Mandya",
+      "nameKn": "ಮಂಡ್ಯ",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Mandya",
+        "nameKn": "ಮಂಡ್ಯ"
+      },
+      "aliases": {
+        "en": [
+          "Mandya"
+        ],
+        "kn": [
+          "ಮಂಡ್ಯ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Maddur",
+          "nameKn": "ಮದ್ದೂರು"
+        },
+        {
+          "name": "Malavalli",
+          "nameKn": "ಮಳವಳ್ಳಿ"
+        },
+        {
+          "name": "Srirangapatna",
+          "nameKn": "ಶ್ರೀರಂಗಪಟ್ಟಣ"
+        },
+        {
+          "name": "Pandavapura",
+          "nameKn": "ಪಾಂಡವಪುರ"
+        },
+        {
+          "name": "Nagamangala",
+          "nameKn": "ನಾಗಮಂಗಲ"
+        },
+        {
+          "name": "KRS",
+          "nameKn": "ಕೆಆರ್‌ಎಸ್"
+        },
+        {
+          "name": "Krishnaraja Sagara",
+          "nameKn": "ಕೃಷ್ಣರಾಜ ಸಾಗರ"
+        }
+      ]
+    },
+    {
+      "id": "chamarajanagar",
+      "name": "Chamarajanagar",
+      "nameKn": "ಚಾಮರಾಜನಗರ",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Chamarajanagar",
+        "nameKn": "ಚಾಮರಾಜನಗರ"
+      },
+      "aliases": {
+        "en": [
+          "Chamarajanagar",
+          "Chamarajanagara"
+        ],
+        "kn": [
+          "ಚಾಮರಾಜನಗರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Kollegal",
+          "nameKn": "ಕೊಳ್ಳೇಗಾಲ"
+        },
+        {
+          "name": "Gundlupet",
+          "nameKn": "ಗುಂಡ್ಲುಪೇಟೆ"
+        },
+        {
+          "name": "Yelandur",
+          "nameKn": "ಯಳಂದೂರು"
+        },
+        {
+          "name": "Hanur",
+          "nameKn": "ಹನೂರು"
+        },
+        {
+          "name": "Male Mahadeshwara Hills",
+          "nameKn": "ಮಲೆ ಮಹದೇಶ್ವರ ಬೆಟ್ಟ"
+        },
+        {
+          "name": "MM Hills",
+          "nameKn": "ಎಂ.ಎಂ. ಹಿಲ್ಸ್"
+        }
+      ]
+    },
+    {
+      "id": "hassan",
+      "name": "Hassan",
+      "nameKn": "ಹಾಸನ",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Hassan",
+        "nameKn": "ಹಾಸನ"
+      },
+      "aliases": {
+        "en": [
+          "Hassan"
+        ],
+        "kn": [
+          "ಹಾಸನ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Arsikere",
+          "nameKn": "ಅರಸೀಕೆರೆ"
+        },
+        {
+          "name": "Belur",
+          "nameKn": "ಬೇಲೂರು",
+          "ambiguous": true
+        },
+        {
+          "name": "Sakleshpur",
+          "nameKn": "ಸಕಲೇಶಪುರ"
+        },
+        {
+          "name": "Channarayapatna",
+          "nameKn": "ಚನ್ನರಾಯಪಟ್ಟಣ"
+        },
+        {
+          "name": "Holenarasipura",
+          "nameKn": "ಹೊಳೆನರಸೀಪುರ"
+        },
+        {
+          "name": "Arkalgud",
+          "nameKn": "ಅರಕಲಗೂಡು"
+        },
+        {
+          "name": "Halebidu",
+          "nameKn": "ಹಳೇಬೀಡು"
+        },
+        {
+          "name": "Shravanabelagola",
+          "nameKn": "ಶ್ರವಣಬೆಳಗೊಳ"
+        }
+      ],
+      "ambiguous": true
+    },
+    {
+      "id": "kodagu",
+      "name": "Kodagu",
+      "nameKn": "ಕೊಡಗು",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Madikeri",
+        "nameKn": "ಮಡಿಕೇರಿ"
+      },
+      "aliases": {
+        "en": [
+          "Kodagu",
+          "Coorg",
+          "Madikeri"
+        ],
+        "kn": [
+          "ಕೊಡಗು",
+          "ಮಡಿಕೇರಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Virajpet",
+          "nameKn": "ವಿರಾಜಪೇಟೆ"
+        },
+        {
+          "name": "Somwarpet",
+          "nameKn": "ಸೋಮವಾರಪೇಟೆ"
+        },
+        {
+          "name": "Kushalnagar",
+          "nameKn": "ಕುಶಾಲನಗರ"
+        },
+        {
+          "name": "Gonikoppal",
+          "nameKn": "ಗೋಣಿಕೊಪ್ಪಲು"
+        },
+        {
+          "name": "Ponnampet",
+          "nameKn": "ಪೊನ್ನಂಪೇಟೆ"
+        }
+      ]
+    },
+    {
+      "id": "dakshina-kannada",
+      "name": "Dakshina Kannada",
+      "nameKn": "ದಕ್ಷಿಣ ಕನ್ನಡ",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Mangaluru",
+        "nameKn": "ಮಂಗಳೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Dakshina Kannada",
+          "Mangaluru",
+          "Mangalore",
+          "South Canara"
+        ],
+        "kn": [
+          "ದಕ್ಷಿಣ ಕನ್ನಡ",
+          "ಮಂಗಳೂರು"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Puttur",
+          "nameKn": "ಪುತ್ತೂರು",
+          "ambiguous": true
+        },
+        {
+          "name": "Bantwal",
+          "nameKn": "ಬಂಟ್ವಾಳ"
+        },
+        {
+          "name": "Belthangady",
+          "nameKn": "ಬೆಳ್ತಂಗಡಿ"
+        },
+        {
+          "name": "Sullia",
+          "nameKn": "ಸುಳ್ಯ"
+        },
+        {
+          "name": "Moodbidri",
+          "nameKn": "ಮೂಡುಬಿದಿರೆ"
+        },
+        {
+          "name": "Dharmasthala",
+          "nameKn": "ಧರ್ಮಸ್ಥಳ"
+        },
+        {
+          "name": "Surathkal",
+          "nameKn": "ಸುರತ್ಕಲ್"
+        },
+        {
+          "name": "Ullal",
+          "nameKn": "ಉಳ್ಳಾಲ"
+        }
+      ]
+    },
+    {
+      "id": "udupi",
+      "name": "Udupi",
+      "nameKn": "ಉಡುಪಿ",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Udupi",
+        "nameKn": "ಉಡುಪಿ"
+      },
+      "aliases": {
+        "en": [
+          "Udupi"
+        ],
+        "kn": [
+          "ಉಡುಪಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Kundapura",
+          "nameKn": "ಕುಂದಾಪುರ"
+        },
+        {
+          "name": "Karkala",
+          "nameKn": "ಕಾರ್ಕಳ"
+        },
+        {
+          "name": "Manipal",
+          "nameKn": "ಮಣಿಪಾಲ"
+        },
+        {
+          "name": "Brahmavar",
+          "nameKn": "ಬ್ರಹ್ಮಾವರ"
+        },
+        {
+          "name": "Byndoor",
+          "nameKn": "ಬೈಂದೂರು"
+        },
+        {
+          "name": "Kapu",
+          "nameKn": "ಕಾಪು",
+          "ambiguous": true
+        },
+        {
+          "name": "Hebri",
+          "nameKn": "ಹೆಬ್ರಿ"
+        },
+        {
+          "name": "Malpe",
+          "nameKn": "ಮಲ್ಪೆ"
+        }
+      ]
+    },
+    {
+      "id": "chikkamagaluru",
+      "name": "Chikkamagaluru",
+      "nameKn": "ಚಿಕ್ಕಮಗಳೂರು",
+      "division": "mysuru",
+      "headquarters": {
+        "name": "Chikkamagaluru",
+        "nameKn": "ಚಿಕ್ಕಮಗಳೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Chikkamagaluru",
+          "Chikmagalur",
+          "Chikkamagalur"
+        ],
+        "kn": [
+          "ಚಿಕ್ಕಮಗಳೂರು"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Kadur",
+          "nameKn": "ಕಡೂರು"
+        },
+        {
+          "name": "Tarikere",
+          "nameKn": "ತರೀಕೆರೆ"
+        },
+        {
+          "name": "Mudigere",
+          "nameKn": "ಮೂಡಿಗೆರೆ"
+        },
+        {
+          "name": "Koppa",
+          "nameKn": "ಕೊಪ್ಪ",
+          "ambiguous": true
+        },
+        {
+          "name": "Sringeri",
+          "nameKn": "ಶೃಂಗೇರಿ"
+        },
+        {
+          "name": "Kalasa",
+          "nameKn": "ಕಳಸ"
+        },
+        {
+          "name": "Mullayanagiri",
+          "nameKn": "ಮುಳ್ಳಯ್ಯನಗಿರಿ"
+        }
+      ]
+    },
+    {
+      "id": "kalaburagi",
+      "name": "Kalaburagi",
+      "nameKn": "ಕಲಬುರಗಿ",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Kalaburagi",
+        "nameKn": "ಕಲಬುರಗಿ"
+      },
+      "aliases": {
+        "en": [
+          "Kalaburagi",
+          "Gulbarga"
+        ],
+        "kn": [
+          "ಕಲಬುರಗಿ",
+          "ಗುಲ್ಬರ್ಗಾ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Aland",
+          "nameKn": "ಆಳಂದ",
+          "ambiguous": true
+        },
+        {
+          "name": "Afzalpur",
+          "nameKn": "ಅಫಜಲಪುರ"
+        },
+        {
+          "name": "Chittapur",
+          "nameKn": "ಚಿತ್ತಾಪುರ"
+        },
+        {
+          "name": "Sedam",
+          "nameKn": "ಸೇಡಂ"
+        },
+        {
+          "name": "Jewargi",
+          "nameKn": "ಜೇವರ್ಗಿ"
+        },
+        {
+          "name": "Chincholi",
+          "nameKn": "ಚಿಂಚೋಳಿ"
+        },
+        {
+          "name": "Shahabad",
+          "nameKn": "ಶಹಾಬಾದ್",
+          "ambiguous": true
+        }
+      ]
+    },
+    {
+      "id": "bidar",
+      "name": "Bidar",
+      "nameKn": "ಬೀದರ್",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Bidar",
+        "nameKn": "ಬೀದರ್"
+      },
+      "aliases": {
+        "en": [
+          "Bidar"
+        ],
+        "kn": [
+          "ಬೀದರ್",
+          "ಬೀದರ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Basavakalyan",
+          "nameKn": "ಬಸವಕಲ್ಯಾಣ"
+        },
+        {
+          "name": "Bhalki",
+          "nameKn": "ಭಾಲ್ಕಿ"
+        },
+        {
+          "name": "Humnabad",
+          "nameKn": "ಹುಮನಾಬಾದ್"
+        },
+        {
+          "name": "Aurad",
+          "nameKn": "ಔರಾದ್",
+          "ambiguous": true
+        }
+      ]
+    },
+    {
+      "id": "raichur",
+      "name": "Raichur",
+      "nameKn": "ರಾಯಚೂರು",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Raichur",
+        "nameKn": "ರಾಯಚೂರು"
+      },
+      "aliases": {
+        "en": [
+          "Raichur"
+        ],
+        "kn": [
+          "ರಾಯಚೂರು"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Sindhanur",
+          "nameKn": "ಸಿಂಧನೂರು"
+        },
+        {
+          "name": "Manvi",
+          "nameKn": "ಮಾನ್ವಿ",
+          "ambiguous": true
+        },
+        {
+          "name": "Lingsugur",
+          "nameKn": "ಲಿಂಗಸುಗೂರು"
+        },
+        {
+          "name": "Devadurga",
+          "nameKn": "ದೇವದುರ್ಗ"
+        },
+        {
+          "name": "Sirwar",
+          "nameKn": "ಸಿರವಾರ"
+        },
+        {
+          "name": "Maski",
+          "nameKn": "ಮಸ್ಕಿ"
+        }
+      ]
+    },
+    {
+      "id": "koppal",
+      "name": "Koppal",
+      "nameKn": "ಕೊಪ್ಪಳ",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Koppal",
+        "nameKn": "ಕೊಪ್ಪಳ"
+      },
+      "aliases": {
+        "en": [
+          "Koppal",
+          "Koppala"
+        ],
+        "kn": [
+          "ಕೊಪ್ಪಳ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Gangavathi",
+          "nameKn": "ಗಂಗಾವತಿ"
+        },
+        {
+          "name": "Kushtagi",
+          "nameKn": "ಕುಷ್ಟಗಿ"
+        },
+        {
+          "name": "Yelburga",
+          "nameKn": "ಯಲಬುರ್ಗಾ"
+        },
+        {
+          "name": "Anegundi",
+          "nameKn": "ಆನೆಗುಂದಿ"
+        },
+        {
+          "name": "Karatagi",
+          "nameKn": "ಕಾರಟಗಿ"
+        }
+      ]
+    },
+    {
+      "id": "ballari",
+      "name": "Ballari",
+      "nameKn": "ಬಳ್ಳಾರಿ",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Ballari",
+        "nameKn": "ಬಳ್ಳಾರಿ"
+      },
+      "aliases": {
+        "en": [
+          "Ballari",
+          "Bellary"
+        ],
+        "kn": [
+          "ಬಳ್ಳಾರಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Sandur",
+          "nameKn": "ಸಂಡೂರು",
+          "ambiguous": true
+        },
+        {
+          "name": "Siruguppa",
+          "nameKn": "ಸಿರುಗುಪ್ಪ"
+        },
+        {
+          "name": "Kurugodu",
+          "nameKn": "ಕುರುಗೋಡು"
+        },
+        {
+          "name": "Kampli",
+          "nameKn": "ಕಂಪ್ಲಿ"
+        }
+      ]
+    },
+    {
+      "id": "yadgir",
+      "name": "Yadgir",
+      "nameKn": "ಯಾದಗಿರಿ",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Yadgir",
+        "nameKn": "ಯಾದಗಿರಿ"
+      },
+      "aliases": {
+        "en": [
+          "Yadgir",
+          "Yadagiri"
+        ],
+        "kn": [
+          "ಯಾದಗಿರಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Shahpur",
+          "nameKn": "ಶಹಾಪುರ",
+          "ambiguous": true
+        },
+        {
+          "name": "Surapura",
+          "nameKn": "ಸುರಪುರ"
+        },
+        {
+          "name": "Shorapur",
+          "nameKn": "ಶೋರಾಪುರ"
+        },
+        {
+          "name": "Gurmitkal",
+          "nameKn": "ಗುರುಮಿಠಕಲ್"
+        },
+        {
+          "name": "Hunasagi",
+          "nameKn": "ಹುಣಸಗಿ"
+        }
+      ]
+    },
+    {
+      "id": "vijayanagara",
+      "name": "Vijayanagara",
+      "nameKn": "ವಿಜಯನಗರ",
+      "division": "kalaburagi",
+      "headquarters": {
+        "name": "Hosapete",
+        "nameKn": "ಹೊಸಪೇಟೆ"
+      },
+      "aliases": {
+        "en": [
+          "Vijayanagara",
+          "Hosapete",
+          "Hospet",
+          "Hampi"
+        ],
+        "kn": [
+          "ವಿಜಯನಗರ",
+          "ಹೊಸಪೇಟೆ",
+          "ಹಂಪಿ"
+        ]
+      },
+      "towns": [
+        {
+          "name": "Kudligi",
+          "nameKn": "ಕೂಡ್ಲಿಗಿ"
+        },
+        {
+          "name": "Harapanahalli",
+          "nameKn": "ಹರಪನಹಳ್ಳಿ"
+        },
+        {
+          "name": "Hagaribommanahalli",
+          "nameKn": "ಹಗರಿಬೊಮ್ಮನಹಳ್ಳಿ"
+        },
+        {
+          "name": "Hadagali",
+          "nameKn": "ಹಡಗಲಿ"
+        },
+        {
+          "name": "Kotturu",
+          "nameKn": "ಕೊಟ್ಟೂರು"
+        }
+      ]
+    }
+  ]
+}

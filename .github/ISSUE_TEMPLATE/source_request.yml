@@ -1,0 +1,31 @@
+name: Add a news source
+description: Propose a publisher or channel feed
+labels: [source]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Publisher or channel name
+    validations:
+      required: true
+  - type: input
+    id: feed
+    attributes:
+      label: RSS or Atom feed URL
+      description: We only read official, public feeds and link back to the publisher.
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options:
+        - English
+        - Kannada
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Which districts or topics does it cover well?

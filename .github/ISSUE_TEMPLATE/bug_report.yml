@@ -1,0 +1,43 @@
+name: Bug report
+description: Something is broken or behaves incorrectly
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Reels
+        2. Turn on airplane mode
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Mobile app
+        - API
+        - News accuracy / wrong district
+        - Offline sync
+        - Data (districts/towns)
+        - Docs
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Device, OS and app version
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, logs or story link
+      description: For a wrong-district or wrong-category story, paste the headline and where it was published.

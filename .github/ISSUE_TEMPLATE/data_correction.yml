@@ -1,0 +1,17 @@
+name: District or town data correction
+description: A district, taluk, town, alias or Kannada name is missing or wrong
+labels: [data]
+body:
+  - type: input
+    id: district
+    attributes:
+      label: District
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Include an official source if you can (government gazette, district website).
+    validations:
+      required: true

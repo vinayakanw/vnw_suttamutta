@@ -1,0 +1,16 @@
+# Render Blueprint: one-click deploy of the API. https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: suttamutta-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: cd apps/api && npm install --omit=dev
+    startCommand: cd apps/api && node src/index.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: AUTH_SECRET, generateValue: true }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: MONGODB_URI, sync: false }   # optional: only for accounts

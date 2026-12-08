@@ -1,13 +1,24 @@
 {
+  "name": "suttamutta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suttamutta: real-time, hyperlocal, offline-first news for every district of Karnataka.",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0"
+  },
   "scripts": {
-    "start": "npx expo start -c",
-    "backend": "cd NewsAppBackend && concurrently \"node server.js\" \"python3 summarizer.py\"",
-    "dev": "concurrently \"npm run start\" \"npm run backend\""
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.2"
-  },
-  "dependencies": {
-    "yargs": "^17.7.2"
+    "api": "npm --prefix apps/api start",
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:mobile": "npm --prefix apps/mobile start",
+    "test": "npm run test:api && npm run test:mobile && npm run test:summarizer",
+    "test:api": "npm --prefix apps/api test",
+    "test:mobile": "npm --prefix apps/mobile test -- --ci",
+    "test:summarizer": "cd services/summarizer && python3 -m unittest discover -s tests",
+    "typecheck": "npm --prefix apps/mobile run typecheck",
+    "check:data": "node scripts/validate-regions.mjs && node scripts/sync-region-data.mjs --check && node scripts/check-parity.mjs && node scripts/audit-hardcoded.mjs",
+    "sync:data": "node scripts/sync-region-data.mjs",
+    "verify:sources": "node scripts/verify-sources.mjs",
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/mobile install"
   }
 }

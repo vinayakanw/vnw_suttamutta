@@ -1,71 +1,31 @@
-# Node.js
+# dependencies
 node_modules/
-npm-debug.log
-yarn-debug.log
-yarn-error.log
-
-# Expo
+# env & secrets
+.env
+.env.*
+!.env.example
+# expo / metro
 .expo/
 dist/
 web-build/
 expo-env.d.ts
-
-# Python
+*.tsbuildinfo
+# native builds
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+# python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
-venv/
-ENV/
-env/
-
-# macOS
+*.pyc
+.venv/
+# os / editor
 .DS_Store
-*.pem
-
-# IDE
+Thumbs.db
 .idea/
-.vscode/
-.qodo/
-*.swp
-*.swo
-
-# Environment variables
-.env
-**/.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Temporary files
+.vscode/*
+!.vscode/extensions.json
+# logs & coverage
 *.log
-*.tmp
-*.temp
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
-.metro-health-check* 
+coverage/

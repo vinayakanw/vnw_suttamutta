@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Suttamutta region file",
+  "type": "object",
+  "required": ["id", "name", "nameKn", "aliases", "divisions", "districts"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "nameKn": { "type": "string" },
+    "country": { "type": "string" },
+    "lastReviewed": { "type": "string" },
+    "notes": { "type": "string" },
+    "aliases": { "$ref": "#/definitions/aliases" },
+    "divisions": { "type": "array", "items": { "type": "object", "required": ["id", "name", "nameKn"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "nameKn": { "type": "string" } } } },
+    "districts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "nameKn", "division", "headquarters", "aliases", "towns"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "nameKn": { "type": "string" },
+          "division": { "type": "string" },
+          "ambiguous": { "type": "boolean" },
+          "headquarters": { "type": "object", "required": ["name", "nameKn"], "properties": { "name": { "type": "string" }, "nameKn": { "type": "string" } } },
+          "aliases": { "$ref": "#/definitions/aliases" },
+          "towns": { "type": "array", "minItems": 3, "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "nameKn": { "type": "string" }, "ambiguous": { "type": "boolean" } } } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "aliases": { "type": "object", "required": ["en", "kn"], "properties": { "en": { "type": "array", "items": { "type": "string" } }, "kn": { "type": "array", "items": { "type": "string" } } } }
+  }
+}

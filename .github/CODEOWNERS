@@ -1,0 +1,3 @@
+# The maintainer reviews every change. With "Require review from Code Owners" enabled
+# (see .github/rulesets/main-protection.json), nothing merges without this approval.
+*  @vinayakanw
