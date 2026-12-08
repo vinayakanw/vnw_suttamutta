@@ -1,0 +1,20 @@
+{
+  "name": "@suttamutta/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suttamutta API: real-time, district-level news aggregation for Karnataka.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "check": "node --check src/index.js && node --check src/app.js",
+    "verify:sources": "node ../../scripts/verify-sources.mjs"
+  },
+  "dependencies": {
+    "mongoose": "^8.12.1"
+  }
+}
