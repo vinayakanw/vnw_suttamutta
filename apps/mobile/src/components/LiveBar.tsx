@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useConnectivity } from '../state/connectivity';
 import { useFeed } from '../state/feed';
@@ -97,7 +97,7 @@ export function NewPill({ count, onPress, top = 8 }: { count: number; onPress: (
   );
 }
 
-export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint, spread = false }: { scope: Scope; onChange: (s: Scope) => void; hasDistrict: boolean; dark?: boolean; hint?: string; spread?: boolean }) {
+export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint, spread = false, style }: { scope: Scope; onChange: (s: Scope) => void; hasDistrict: boolean; dark?: boolean; hint?: string; spread?: boolean; style?: StyleProp<ViewStyle> }) {
   const c = useTheme();
   const t = useT();
   const items: { id: Scope; label: string }[] = [
@@ -105,7 +105,7 @@ export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint, sp
     { id: 'state', label: t('scopeState') }, { id: 'india', label: t('scopeIndia') },
   ];
   return (
-    <View>
+    <View style={style}>
       <View style={[styles.tabs, spread && styles.tabsSpread]} accessibilityRole="tablist">
         {items.map((i) => {
           const active = scope === i.id;

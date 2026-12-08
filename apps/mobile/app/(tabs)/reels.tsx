@@ -83,7 +83,7 @@ export default function ReelsScreen() {
       {/* Top overlay */}
       <View style={[styles.top, { paddingTop: insets.top + 6 }]} pointerEvents="box-none">
         <View style={styles.topRow} pointerEvents="box-none">
-          <ScopeTabs scope={feed.scope} onChange={(s: Scope) => update({ scope: s })} hasDistrict={!!district} dark hint={scopeHint(feed.scope, district, language)} />
+          <ScopeTabs spread style={{ flex: 1 }} scope={feed.scope} onChange={(s: Scope) => update({ scope: s })} hasDistrict={!!district} dark hint={scopeHint(feed.scope, district, language)} />
           <IconButton icon="options-outline" label={t('filters')} onPress={() => setFilterOpen(true)} color="#fff" badge={dirty} />
         </View>
         {catLabel ? (
