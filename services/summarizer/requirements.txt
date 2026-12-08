@@ -1,6 +1,6 @@
 flask>=3.0,<4
 gunicorn>=22.0
 # Heavy ML dependencies: only needed when actually serving summaries.
-transformers>=4.40
+transformers>=5.26.0
 torch>=2.2
 sentencepiece>=0.2
