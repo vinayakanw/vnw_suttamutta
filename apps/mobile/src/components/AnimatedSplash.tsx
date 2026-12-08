@@ -33,11 +33,16 @@ export function AnimatedSplash({ onDone }: { onDone: () => void }) {
         Animated.parallel([
           Animated.timing(drift, { toValue: 1, duration: 2300 * k, easing: Easing.linear, useNativeDriver: true }),
           Animated.spring(emblem, { toValue: 1, friction: 7, tension: 60, useNativeDriver: true }),
-          Animated.sequence([Animated.delay(450 * k), Animated.stagger(55 * k, letters.map((v) => Animated.timing(v, { toValue: 1, duration: 340 * k, easing: Easing.out(Easing.cubic), useNativeDriver: true })))]),
-          Animated.sequence([Animated.delay(800 * k), Animated.timing(rule, { toValue: 1, duration: 550 * k, easing: Easing.out(Easing.cubic), useNativeDriver: true })]),
-          Animated.sequence([Animated.delay(1100 * k), Animated.timing(sub, { toValue: 1, duration: 400 * k, useNativeDriver: true })]),
+          ...letters.map((v, i) =>
+            Animated.sequence([
+              Animated.delay((420 + i * 65) * k),
+              Animated.timing(v, { toValue: 1, duration: 320 * k, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+            ])
+          ),
+          Animated.sequence([Animated.delay(1150 * k), Animated.timing(rule, { toValue: 1, duration: 500 * k, easing: Easing.out(Easing.cubic), useNativeDriver: true })]),
+          Animated.sequence([Animated.delay(1350 * k), Animated.timing(sub, { toValue: 1, duration: 400 * k, useNativeDriver: true })]),
         ]),
-        Animated.delay(450 * k),
+        Animated.delay(950 * k),
         Animated.timing(out, { toValue: 0, duration: 380 * k, useNativeDriver: true }),
       ]).start(() => finish());
     }).catch(finish);
@@ -47,15 +52,17 @@ export function AnimatedSplash({ onDone }: { onDone: () => void }) {
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.root, { opacity: out }]} pointerEvents="auto" accessibilityLabel="Suttamutta">
-      <Image source={require('../../assets/images/newsprint-wall.jpg')} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(8,8,8,0.78)' }]} />
+      <Image source={require('../../assets/images/newsprint-wall.jpg')} style={styles.backdrop} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <View style={[StyleSheet.absoluteFill, styles.scrim]} />
       <Animated.View style={[styles.emblem, { opacity: emblem, transform: [{ scale: emblem.interpolate({ inputRange: [0, 1], outputRange: [0.82, 1] }) }] }]}>
         <Animated.Image
           source={require('../../assets/images/karnataka-flag.jpg')}
-          style={[styles.flag, { transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-22, 22] }) }, { scale: 1.18 }] }]}
+          style={[styles.flag, { transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-22, 22] }) }, { scale: 1.24 }] }]}
           resizeMode="cover"
         />
         <Text style={styles.s}>S</Text>
+        <Text style={styles.flagQuote}>ಸತ್ಯದ ಬೆಳಕು · ಕರುನಾಡಿನ ಶಕ್ತಿ</Text>
+        <Text style={styles.flagSub}>ನಿಮ್ಮೂರ ಧ್ವನಿ, ಹೊಸ ಭರವಸೆ</Text>
       </Animated.View>
       <View style={styles.word}>
         {WORD.map((ch, i) => (
@@ -69,14 +76,20 @@ export function AnimatedSplash({ onDone }: { onDone: () => void }) {
   );
 }
 
+const SHADOW = { textShadowColor: 'rgba(0,0,0,0.72)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 2 } } as const;
+
 const styles = StyleSheet.create({
-  root: { backgroundColor: '#0B0B0B', alignItems: 'center', justifyContent: 'center', zIndex: 1000 },
-  emblem: { width: 124, height: 124, borderRadius: 4, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
-  flag: { ...StyleSheet.absoluteFill, width: undefined as any, height: undefined as any },
-  s: { color: '#fff', fontSize: 78, fontWeight: '900', fontFamily: 'Georgia', textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 10, textShadowOffset: { width: 0, height: 2 } },
-  word: { flexDirection: 'row', marginTop: 26 },
-  letter: { color: '#fff', fontSize: 36, fontWeight: '900', letterSpacing: -0.5 },
-  rule: { width: 120, height: 2, backgroundColor: 'rgba(255,255,255,0.8)', marginTop: 12 },
-  sub: { color: 'rgba(255,255,255,0.9)', fontSize: 17, fontWeight: '700', marginTop: 12 },
-  date: { color: 'rgba(255,255,255,0.6)', fontSize: 12, fontWeight: '600', marginTop: 6 },
+  root: { backgroundColor: '#120E0A', alignItems: 'center', justifyContent: 'center', zIndex: 1000 },
+  backdrop: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+  scrim: { backgroundColor: 'rgba(26, 17, 8, 0.46)' },
+  emblem: { width: '86%', maxWidth: 330, minHeight: 168, paddingVertical: 16, paddingHorizontal: 18, borderRadius: 6, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  flag: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+  s: { color: '#fff', fontSize: 64, fontWeight: '900', fontFamily: 'Georgia', lineHeight: 70, ...SHADOW },
+  flagQuote: { color: '#fff', fontSize: 14.5, fontWeight: '800', textAlign: 'center', marginTop: 6, ...SHADOW },
+  flagSub: { color: 'rgba(255,255,255,0.95)', fontSize: 12.5, fontWeight: '700', textAlign: 'center', marginTop: 3, ...SHADOW },
+  word: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', marginTop: 26 },
+  letter: { color: '#fff', fontSize: 38, fontWeight: '900', fontFamily: 'Georgia', letterSpacing: 0.8, ...SHADOW },
+  rule: { width: 120, height: 2.5, backgroundColor: '#FFD426', marginTop: 12 },
+  sub: { color: '#fff', fontSize: 17, fontWeight: '700', marginTop: 12, ...SHADOW },
+  date: { color: 'rgba(255,255,255,0.88)', fontSize: 12, fontWeight: '600', marginTop: 6, ...SHADOW },
 });
