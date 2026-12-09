@@ -70,6 +70,8 @@ export default function YouScreen() {
   const themes: [ThemeMode, 'themeSystem' | 'themeLight' | 'themeDark'][] = [['system', 'themeSystem'], ['light', 'themeLight'], ['dark', 'themeDark']];
   const sizes: [0 | 1 | 2, 'sizeNormal' | 'sizeLarge' | 'sizeXL'][] = [[0, 'sizeNormal'], [1, 'sizeLarge'], [2, 'sizeXL']];
   const toggleTopic = (id: (typeof CATEGORY_LIST)[number]['id']) => s.setNotifications({ categories: n.categories.includes(id) ? n.categories.filter((x) => x !== id) : [...n.categories, id] });
+  const topicItems = [{ id: null as (typeof CATEGORY_LIST)[number]['id'] | null, label: t('all') }, ...CATEGORY_LIST.map((x) => ({ id: x.id, label: x[s.language] }))];
+  const topicRows = [0, 3, 6, 9].map((i) => topicItems.slice(i, i + 3));
   const sw = (value: boolean, onChange: (v: boolean) => void, label: string) => (
     <Switch
       value={value}
@@ -124,9 +126,24 @@ export default function YouScreen() {
             <View>
               <View style={{ paddingVertical: 14, gap: 12, borderBottomWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
                 {rowHeader('pricetags-outline', t('notifTopics'), n.categories.length === 0 ? t('all') : String(n.categories.length))}
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: space.md, borderRadius: radius.md, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
-                  <Chip small label={t('all')} active={n.categories.length === 0} onPress={() => s.setNotifications({ categories: [] })} />
-                  {CATEGORY_LIST.map((x) => <Chip key={x.id} small label={x[s.language]} active={n.categories.includes(x.id)} onPress={() => toggleTopic(x.id)} />)}
+                <View style={{ gap: 8 }}>
+                  {topicRows.map((row, ri) => (
+                    <View key={ri} style={{ flexDirection: 'row', gap: 8 }}>
+                      {row.map((item) => {
+                        const active = item.id === null ? n.categories.length === 0 : n.categories.includes(item.id);
+                        return (
+                          <Chip
+                            key={item.id ?? 'all'}
+                            small
+                            label={item.label}
+                            active={active}
+                            onPress={() => item.id === null ? s.setNotifications({ categories: [] }) : toggleTopic(item.id)}
+                            style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 4, paddingVertical: 7 }}
+                          />
+                        );
+                      })}
+                    </View>
+                  ))}
                 </View>
               </View>
               <SettingRow icon="alert-circle-outline" label={t('importantOnly')} value={t('importantOnlyHint')} right={sw(n.breakingOnly, (v) => s.setNotifications({ breakingOnly: v }), t('importantOnly'))} />
