@@ -40,6 +40,7 @@ export default function ReelsScreen() {
 
   const openStory = useCallback((s: Story) => router.push({ pathname: '/story/[id]', params: { id: s.id } }), [router]);
   const data: Item[] = [...stories, { id: '__end__', end: true }];
+  const activeStoryId = activeId && stories.some((s) => s.id === activeId) ? activeId : stories[0]?.id;
   const catLabel = activeCategory ? CATEGORY_LIST.find((c) => c.id === activeCategory)?.[language] : null;
   const dirty = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
@@ -62,7 +63,7 @@ export default function ReelsScreen() {
               {feed.lastSyncAt ? <Text style={[styles.endHint, { fontSize: 12.5 }]}>{t('updatedAgo', { t: timeAgo(new Date(feed.lastSyncAt).toISOString(), language) })}</Text> : null}
               <PrimaryButton label={t('refresh')} icon="refresh" onPress={() => { feed.refresh(); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }} />
             </View>
-          ) : <ReelCard story={item} height={height} active={item.id === (activeId ?? stories[0]?.id)} onOpen={openStory} onSources={setSourcesFor} />}
+          ) : <ReelCard story={item} height={height} active={item.id === activeStoryId} onOpen={openStory} onSources={setSourcesFor} />}
           pagingEnabled
           onViewableItemsChanged={onViewable}
           viewabilityConfig={viewCfg}
