@@ -10,7 +10,7 @@ import { flag, radius } from '../theme/tokens';
 import { AuthStage } from './AuthStage';
 
 const INK = '#111111';
-const MUTED = '#57575C';
+const MUTED = '#3F3F46';
 const BRAND = '#D62839';
 
 export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
@@ -72,7 +72,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
                 onFocus={() => setFocused('name')}
                 onBlur={() => setFocused((f) => (f === 'name' ? null : f))}
                 placeholder={t('name')}
-                placeholderTextColor="#9A9AA0"
+                placeholderTextColor="#6B6B73"
                 autoCapitalize="words"
                 textContentType="name"
                 returnKeyType="next"
@@ -95,7 +95,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
               onFocus={() => setFocused('email')}
               onBlur={() => setFocused((f) => (f === 'email' ? null : f))}
               placeholder={t('email')}
-              placeholderTextColor="#9A9AA0"
+              placeholderTextColor="#6B6B73"
               keyboardType="email-address"
               textContentType="emailAddress"
               autoComplete="email"
@@ -120,7 +120,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
               onFocus={() => setFocused('password')}
               onBlur={() => setFocused((f) => (f === 'password' ? null : f))}
               placeholder="••••••••"
-              placeholderTextColor="#9A9AA0"
+              placeholderTextColor="#6B6B73"
               secureTextEntry={!showPass}
               textContentType={login ? 'password' : 'newPassword'}
               autoCapitalize="none"
@@ -184,36 +184,28 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.96)',
-    borderRadius: 22,
-    padding: 24,
-    borderWidth: 1,
-    borderColor: 'rgba(17, 17, 17, 0.08)',
-    shadowColor: '#000',
-    shadowOpacity: 0.09,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 5,
+    backgroundColor: 'transparent',
+    paddingVertical: 8,
   },
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
   kicker: { color: MUTED, fontSize: 10.5, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase' },
   accentBar: { flexDirection: 'row', width: 32, height: 3, borderRadius: 2, overflow: 'hidden' },
-  title: { color: INK, fontSize: 28, fontWeight: '900', letterSpacing: -0.6 },
+  title: { color: INK, fontSize: 30, fontWeight: '900', letterSpacing: -0.6 },
   sub: { color: MUTED, fontSize: 13.5, lineHeight: 19, marginTop: 4, marginBottom: 8 },
   fieldGroup: { marginTop: 14 },
-  label: { color: INK, fontSize: 12.5, fontWeight: '700', marginBottom: 6 },
+  label: { color: INK, fontSize: 12.5, fontWeight: '800', marginBottom: 6 },
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#F4F4F6',
+    backgroundColor: 'rgba(255, 255, 255, 0.48)',
     borderWidth: 1.5,
-    borderColor: '#E4E4E7',
+    borderColor: 'rgba(17, 17, 17, 0.22)',
     borderRadius: radius.md,
     paddingHorizontal: 13,
     minHeight: 50,
   },
-  inputFocus: { backgroundColor: '#FFFFFF', borderColor: INK },
+  inputFocus: { backgroundColor: 'rgba(255, 255, 255, 0.78)', borderColor: INK },
   input: { flex: 1, color: INK, fontSize: 15.5, paddingVertical: 11 },
   hint: { color: MUTED, fontSize: 12, marginTop: 5 },
   error: {

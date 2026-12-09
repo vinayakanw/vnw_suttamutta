@@ -60,17 +60,12 @@ export function AuthStage({ children, onClose, closeLabel }: { children: ReactNo
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#EAE4DC' },
-  veil: { backgroundColor: 'rgba(255, 252, 247, 0.36)' },
+  veil: { backgroundColor: 'rgba(255, 252, 247, 0.24)' },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingBottom: 8 },
   spacer: { width: 40 },
   brandWrap: { alignItems: 'center' },
   brand: { color: '#111111', fontSize: 24, fontWeight: '900' },
   brandLine: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 3, width: '100%', flexDirection: 'row' },
-  close: {
-    width: 40, height: 40, borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: 'rgba(17,17,17,0.12)',
-    alignItems: 'center', justifyContent: 'center',
-    shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2,
-  },
-  scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 18, paddingTop: 10 },
+  close: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 22, paddingTop: 10 },
 });
