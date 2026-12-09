@@ -73,6 +73,10 @@ One story from recently composed feeds (used for notification deep links).
 With `SUMMARIZER_URL` set the AI service is tried. If it is unavailable or
 returns unusable output, an extractive summary is returned instead.
 
+## Problem reports
+
+`POST /api/v1/reports` `{ type ("bug"|"story"|"source"|"feedback"), message (10–1000 chars), contact?, storyId?, storyTitle?, storySource?, districtId?, language?, appVersion?, platform? }` → `201 { id, createdAt }` (rate-limited at 10/min/IP; persisted in MongoDB when configured).
+
 ## Deprecated v0 endpoints
 
 `GET /api/news`, `GET /api/districts`, `GET /api/health`. `/api/news` includes

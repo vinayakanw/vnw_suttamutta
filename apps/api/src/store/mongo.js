@@ -27,6 +27,20 @@ export async function createMongoStore(uri) {
     updatedAt: { type: Date, default: Date.now },
   });
   const Device = mongoose.models.Device || mongoose.model('Device', deviceSchema);
+  const reportSchema = new mongoose.Schema({
+    type: { type: String, required: true },
+    message: { type: String, required: true },
+    contact: { type: String, default: null },
+    storyId: { type: String, default: null },
+    storyTitle: { type: String, default: null },
+    storySource: { type: String, default: null },
+    districtId: { type: String, default: null },
+    language: { type: String, default: 'en' },
+    appVersion: { type: String, default: null },
+    platform: { type: String, default: null },
+    createdAt: { type: Date, default: Date.now },
+  });
+  const Report = mongoose.models.Report || mongoose.model('Report', reportSchema);
 
   const toUser = (d) => d && ({
     id: String(d._id), name: d.name, email: d.email, passwordHash: d.passwordHash, salt: d.salt || null,
@@ -55,6 +69,10 @@ export async function createMongoStore(uri) {
     async listDevices() {
       const rows = await Device.find({}).lean();
       return rows.map((r) => ({ token: r.token, districtId: r.districtId ?? null, language: r.language || 'en', prefs: r.prefs || {} }));
+    },
+    async saveReport(data) {
+      const doc = await Report.create(data);
+      return { id: String(doc._id), createdAt: doc.createdAt?.toISOString?.() || new Date().toISOString() };
     },
     async close() { await mongoose.disconnect(); },
   };

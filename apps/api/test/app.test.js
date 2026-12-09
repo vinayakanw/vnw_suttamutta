@@ -188,3 +188,23 @@ test('config: production refuses to boot without a strong AUTH_SECRET', () => {
   assert.throws(() => loadConfig({ NODE_ENV: 'production', AUTH_SECRET: 'short' }), /32/);
   assert.ok(loadConfig({ NODE_ENV: 'production', AUTH_SECRET: 'a'.repeat(32) }).production);
 });
+
+test('reports: validates type and message length and stores problem reports', async () => {
+  const s = await boot();
+  try {
+    const badType = await s.call('/api/v1/reports', { method: 'POST', body: { type: 'other', message: 'Long enough message' } });
+    assert.equal(badType.status, 400);
+    assert.equal(badType.json.error.code, 'INVALID_REPORT_TYPE');
+
+    const shortMsg = await s.call('/api/v1/reports', { method: 'POST', body: { type: 'bug', message: 'short' } });
+    assert.equal(shortMsg.status, 400);
+    assert.equal(shortMsg.json.error.code, 'INVALID_MESSAGE');
+
+    const ok = await s.call('/api/v1/reports', {
+      method: 'POST',
+      body: { type: 'story', message: 'Wrong district tagged for this Belagavi story.', contact: 'reader@example.com', districtId: 'belagavi', language: 'kn' },
+    });
+    assert.equal(ok.status, 201);
+    assert.ok(ok.json.id && ok.json.createdAt);
+  } finally { await s.close(); }
+});

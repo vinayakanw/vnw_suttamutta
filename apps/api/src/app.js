@@ -1,4 +1,5 @@
 // HTTP application factory. Pure wiring: all business logic lives in news/, lib/, store/.
+import crypto from 'node:crypto';
 import { ApiError, createRouter, readJson, sendJson } from './lib/server.js';
 import { createRateLimiter } from './lib/rateLimit.js';
 import { hashPassword, verifyPassword, burnTime } from './lib/password.js';
@@ -10,6 +11,7 @@ import { createSummarizer } from './news/summarize.js';
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const LANGS = new Set(['en', 'kn']);
+const REPORT_TYPES = new Set(['bug', 'story', 'source', 'feedback']);
 
 function parseWindow(v) {
   const m = String(v || '').match(/^(\d{1,3})(h|d)?$/);
@@ -147,6 +149,33 @@ export function createApp({ config, engine, region, store, notifier = null, fetc
     const { text } = ctx.body || {};
     if (typeof text !== 'string' || text.trim().length < 200) throw new ApiError(400, 'TEXT_TOO_SHORT', 'Provide at least 200 characters of article text.');
     return { body: await summarizer.summarize(text) };
+  }, { auth: 'strict-limit' });
+
+  router.post('/api/v1/reports', async (ctx) => {
+    const b = ctx.body || {};
+    const type = typeof b.type === 'string' ? b.type.trim().toLowerCase() : '';
+    const message = typeof b.message === 'string' ? b.message.trim() : '';
+    if (!REPORT_TYPES.has(type)) throw new ApiError(400, 'INVALID_REPORT_TYPE', 'Choose a valid report category.');
+    if (message.length < 10 || message.length > 1000) throw new ApiError(400, 'INVALID_MESSAGE', 'Enter between 10 and 1000 characters.');
+    const trim = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null);
+    const d = b.districtId ? region.findDistrict(b.districtId) : null;
+    const entry = {
+      type,
+      message,
+      contact: trim(b.contact, 120),
+      storyId: trim(b.storyId, 64),
+      storyTitle: trim(b.storyTitle, 240),
+      storySource: trim(b.storySource, 80),
+      districtId: d?.id || null,
+      language: LANGS.has(b.language) ? b.language : 'en',
+      appVersion: trim(b.appVersion, 32),
+      platform: trim(b.platform, 32),
+    };
+    const saved = store?.saveReport
+      ? await store.saveReport(entry)
+      : { id: crypto.randomUUID(), createdAt: new Date().toISOString() };
+    log('report-received', { id: saved.id, type: entry.type, storyId: entry.storyId, districtId: entry.districtId });
+    return { status: 201, body: saved };
   }, { auth: 'strict-limit' });
 
   // ---------------- accounts (optional) ----------------

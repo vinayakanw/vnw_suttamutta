@@ -5,6 +5,7 @@ export function createMemoryStore() {
   const users = new Map();
   const byEmail = new Map();
   const devices = new Map();
+  const reports = [];
   return {
     kind: 'memory',
     async findByEmail(email) { const id = byEmail.get(email); return id ? { ...users.get(id) } : null; },
@@ -27,6 +28,11 @@ export function createMemoryStore() {
     async saveDevice(d) { devices.set(d.token, { ...d, prefs: { ...d.prefs } }); },
     async removeDevice(token) { devices.delete(token); },
     async listDevices() { return [...devices.values()].map((d) => ({ ...d, prefs: { ...d.prefs } })); },
+    async saveReport(data) {
+      const r = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), ...data };
+      reports.push(r); if (reports.length > 500) reports.shift();
+      return { id: r.id, createdAt: r.createdAt };
+    },
     async close() {},
   };
 }
