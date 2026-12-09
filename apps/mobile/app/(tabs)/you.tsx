@@ -192,7 +192,7 @@ export default function YouScreen() {
           </View>
 
           <SettingRow icon="shield-checkmark-outline" label={t('privacy')} onPress={() => router.push('/privacy')} />
-          <SettingRow icon="logo-github" label={t('openSource')} value={t('openSourceHint')} onPress={() => openUrl(REPO)} />
+          <SettingRow icon="logo-github" label={t('openSource')} onPress={() => openUrl(REPO)} />
           <SettingRow icon="help-circle-outline" label={t('reportProblem')} onPress={() => router.push('/report')} />
           <Text style={{ color: c.textFaint, textAlign: 'center', marginTop: space.lg, fontSize: 12 }}>Suttamutta · {t('version', { v: version })} · {online ? t('live') : t('offline')}</Text>
         </ScrollView>
