@@ -22,7 +22,7 @@ export function videoSource(v: StoryVideo | null | undefined, muted: boolean): V
   if (!isPlayable(v)) return null;
   if (v.type === 'youtube') return { uri: youtubeEmbedUrl(v.id as string, muted) };
   return {
-    html: `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;object-fit:cover}</style>` +
+    html: `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;object-fit:contain}</style>` +
       `<video src="${escapeAttr(v.url)}" autoplay loop playsinline webkit-playsinline ${muted ? 'muted' : ''}></video>`,
   };
 }
