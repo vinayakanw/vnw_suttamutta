@@ -17,6 +17,7 @@ import { Chip, EmptyState, PrimaryButton, SkeletonCard } from '../../src/compone
 import { useRings } from '../../src/hooks/useRings';
 import { CATEGORY_LIST } from '../../src/lib/categories';
 import { getDistrict, districtName } from '../../src/data/regions';
+import { rememberStory } from '../../src/lib/storyCache';
 import { scopeHint } from '../../src/lib/scopeHint';
 import { space, radius } from '../../src/theme/tokens';
 
@@ -31,7 +32,9 @@ export default function HomeScreen() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [districtOpen, setDistrictOpen] = useState(false);
 
-  const openStory = useCallback((s: Story) => router.push({ pathname: '/story/[id]', params: { id: s.id } }), [router]);
+  const openStory = useCallback((s: Story) => { rememberStory(s); router.push({ pathname: '/story/[id]', params: { id: s.id } }); }, [router]);
+  const keyExtractor = useCallback((s: Story) => s.id, []);
+  const renderItem = useCallback(({ item, index }: { item: Story; index: number }) => <StoryCard story={item} lead={index === 0} onOpen={openStory} />, [openStory]);
   const openRing = useCallback((key: string) => router.push({ pathname: '/viewer/[ring]', params: { ring: key } }), [router]);
   const rings = useRings(openRing);
 
@@ -91,8 +94,8 @@ export default function HomeScreen() {
         <FlatList
           ref={listRef}
           data={stories}
-          keyExtractor={(s) => s.id}
-          renderItem={({ item, index }) => <StoryCard story={item} lead={index === 0} onOpen={openStory} />}
+          keyExtractor={keyExtractor}
+          renderItem={renderItem}
           ListHeaderComponent={header}
           ListEmptyComponent={empty}
           refreshControl={<RefreshControl refreshing={feed.refreshing && feed.status !== 'loading'} onRefresh={feed.refresh} tintColor={c.brand} colors={[c.brand, c.accent]} progressBackgroundColor={c.surface} />}

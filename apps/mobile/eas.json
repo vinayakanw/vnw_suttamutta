@@ -2,8 +2,8 @@
   "cli": { "version": ">= 12.0.0" },
   "build": {
     "development": { "developmentClient": true, "distribution": "internal" },
-    "preview": { "distribution": "internal", "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-API.onrender.com" } },
-    "production": { "autoIncrement": true, "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-API.onrender.com" } }
+    "preview": { "distribution": "internal", "android": { "buildType": "apk" }, "env": { "EXPO_PUBLIC_API_URL": "https://suttamutta-api.onrender.com" } },
+    "production": { "autoIncrement": true, "env": { "EXPO_PUBLIC_API_URL": "https://suttamutta-api.onrender.com" } }
   },
   "submit": { "production": {} }
 }

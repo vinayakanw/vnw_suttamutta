@@ -26,7 +26,7 @@ const Row = memo(function Row({ story, onPress, rank }: { story: Story; onPress:
   const place = getDistrict(story.geo.districtIds[0]);
   const meta = `${categoryLabel(story.category, language)}${place ? ` · ${language === 'kn' ? place.nameKn : place.name}` : ''}`;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={[styles.result, { borderColor: c.border }]}>
+    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [styles.result, { borderColor: c.border }, pressed && { opacity: 0.7 }]}>
       {rank ? <Text style={{ color: rank <= 3 ? c.brand : c.textFaint, fontFamily: font.serif, fontSize: 24, fontWeight: '900', width: 28 }}>{rank}</Text> : null}
       <View style={{ flex: 1 }}>
         <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase', marginBottom: 3 }} numberOfLines={1}>{meta}</Text>

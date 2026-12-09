@@ -56,8 +56,12 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
   const keyRef = useRef(key); keyRef.current = key;
   const busy = useRef(false);
   const lastSyncRef = useRef<number | null>(null); lastSyncRef.current = lastSyncAt;
+  const sessionCache = useRef(new Map<string, Cached>()).current;
 
-  const persist = useCallback((items: Story[], syncAt: number, k: string) => writeJson(`feed:${k}`, { items, syncAt } satisfies Cached), []);
+  const persist = useCallback((items: Story[], syncAt: number, k: string) => {
+    sessionCache.set(k, { items, syncAt });
+    return writeJson(`feed:${k}`, { items, syncAt } satisfies Cached);
+  }, [sessionCache]);
 
   /** Fetch from the server. apply=true shows everything now; apply=false parks new stories behind the pill. */
   const sync = useCallback(async ({ apply }: { apply: boolean }) => {
@@ -108,6 +112,17 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!settingsReady) return;
     let cancelled = false;
+    const mem = sessionCache.get(key);
+    if (mem?.items?.length) {
+      setStories(mergeStories(mem.items, []));
+      setPending([]);
+      setLastSyncAt(mem.syncAt);
+      setStatus('ready');
+      setFromCacheOnly(false);
+      busy.current = false;
+      if (conn.online && Date.now() - mem.syncAt > POLL_MS) sync({ apply: true });
+      return () => { cancelled = true; };
+    }
     setStories([]); setPending([]); setStatus('loading'); setNextOffset(null); setFromCacheOnly(true); setLastSyncAt(null);
     (async () => {
       let cached = await readJson<Cached | null>(`feed:${key}`, null);
@@ -126,7 +141,9 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       }
       const hasLocal = !!cached?.items?.length;
       if (hasLocal && cached) {
-        setStories(mergeStories(cached.items, [])); // also drops anything older than 7 days
+        const clean = mergeStories(cached.items, []); // also drops anything older than 7 days
+        sessionCache.set(key, { items: clean, syncAt: cached.syncAt });
+        setStories(clean);
         setLastSyncAt(cached.syncAt); setStatus('ready');
       }
       busy.current = false;

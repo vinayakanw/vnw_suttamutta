@@ -25,7 +25,7 @@ export const SafeThumb = memo(function SafeThumb({ uri, style, resizeMode = 'con
   const [failed, setFailed] = useState(false);
   useEffect(() => { setFailed(false); }, [uri]);
   if (failed) return <>{fallback}</>;
-  return <Image source={{ uri }} style={style} resizeMode={resizeMode} onError={() => setFailed(true)} accessibilityIgnoresInvertColors />;
+  return <Image source={{ uri }} style={style} resizeMode={resizeMode} fadeDuration={120} onError={() => setFailed(true)} accessibilityIgnoresInvertColors />;
 });
 
 /** Small uppercase label ("kicker"). */
@@ -46,7 +46,7 @@ export const Chip = memo(function Chip({ label: text, icon, active, onPress, sma
     <Pressable
       accessibilityRole="button" accessibilityState={{ selected: !!active }} accessibilityLabel={text}
       onPress={() => { haptic(); onPress?.(); }} disabled={!onPress}
-      style={[styles.chip, small && { paddingVertical: 5, paddingHorizontal: 9 }, { backgroundColor: active ? c.text : c.surface, borderColor: active ? c.text : c.border }, style]}
+      style={({ pressed }) => [styles.chip, small && { paddingVertical: 5, paddingHorizontal: 9 }, { backgroundColor: active ? c.text : c.surface, borderColor: active ? c.text : c.border }, pressed && onPress && { opacity: 0.7, transform: [{ scale: 0.97 }] }, style]}
     >
       {icon ? <Ionicons name={icon} size={small ? 12 : 14} color={active ? c.bg : c.textMuted} /> : null}
       <Text style={{ color: active ? c.bg : c.text, fontWeight: '700', fontSize: small ? 12 : 13 }} numberOfLines={1}>{text}</Text>
@@ -55,15 +55,15 @@ export const Chip = memo(function Chip({ label: text, icon, active, onPress, sma
   );
 });
 
-export function IconButton({ icon, onPress, label: text, color, size = 22, badge, style }: { icon: IconName; onPress: () => void; label: string; color?: string; size?: number; badge?: boolean; style?: StyleProp<ViewStyle> }) {
+export const IconButton = memo(function IconButton({ icon, onPress, label: text, color, size = 22, badge, style }: { icon: IconName; onPress: () => void; label: string; color?: string; size?: number; badge?: boolean; style?: StyleProp<ViewStyle> }) {
   const c = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={text} hitSlop={10} onPress={() => { haptic(); onPress(); }} style={[styles.iconBtn, style]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={text} hitSlop={10} onPress={() => { haptic(); onPress(); }} style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.6 }, style]}>
       <Ionicons name={icon} size={size} color={color ?? c.text} />
       {badge ? <View style={{ position: 'absolute', top: 5, right: 5, width: 9, height: 9, borderRadius: 5, backgroundColor: c.brand, borderWidth: 2, borderColor: c.bg }} /> : null}
     </Pressable>
   );
-}
+});
 
 /** Bottom sheet with a grab handle and softly rounded top corners. */
 export function Sheet({ visible, onClose, title, children, tall }: { visible: boolean; onClose: () => void; title?: string; children: ReactNode; tall?: boolean }) {
@@ -97,14 +97,14 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 /** Primary = solid brand red; neutral = soft grey. Rounded rectangles with a clear label. */
-export function PrimaryButton({ label: text, onPress, icon, loading, disabled, tone = 'brand', style }: { label: string; onPress: () => void; icon?: IconName; loading?: boolean; disabled?: boolean; tone?: 'brand' | 'neutral'; style?: StyleProp<ViewStyle> }) {
+export const PrimaryButton = memo(function PrimaryButton({ label: text, onPress, icon, loading, disabled, tone = 'brand', style }: { label: string; onPress: () => void; icon?: IconName; loading?: boolean; disabled?: boolean; tone?: 'brand' | 'neutral'; style?: StyleProp<ViewStyle> }) {
   const c = useTheme();
   const solid = tone === 'brand';
   const fg = solid ? c.onBrand : c.text;
   const off = !!loading || !!disabled;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={text} accessibilityState={{ disabled: off }} onPress={() => { haptic(); onPress(); }} disabled={off}
-      style={[styles.btn, { backgroundColor: solid ? c.brand : c.surfaceAlt, opacity: off ? 0.5 : 1 }, style]}>
+      style={({ pressed }) => [styles.btn, { backgroundColor: solid ? c.brand : c.surfaceAlt, opacity: off ? 0.5 : pressed ? 0.8 : 1 }, pressed && !off && { transform: [{ scale: 0.985 }] }, style]}>
       {loading ? <ActivityIndicator color={fg} /> : (
         <>
           {icon ? <Ionicons name={icon} size={17} color={fg} /> : null}
@@ -113,7 +113,7 @@ export function PrimaryButton({ label: text, onPress, icon, loading, disabled, t
       )}
     </Pressable>
   );
-}
+});
 
 export function EmptyState({ icon, title, hint, action }: { icon: IconName; title: string; hint?: string; action?: ReactNode }) {
   const c = useTheme();
@@ -139,10 +139,10 @@ export function SkeletonCard() {
   );
 }
 
-export function SettingRow({ icon, label: text, value, onPress, right }: { icon: IconName; label: string; value?: string; onPress?: () => void; right?: ReactNode }) {
+export const SettingRow = memo(function SettingRow({ icon, label: text, value, onPress, right }: { icon: IconName; label: string; value?: string; onPress?: () => void; right?: ReactNode }) {
   const c = useTheme();
   return (
-    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} style={[styles.row, { borderColor: c.border }]}>
+    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} style={({ pressed }) => [styles.row, { borderColor: c.border }, pressed && onPress && { opacity: 0.68 }]}>
       <View style={{ width: 34, height: 34, borderRadius: radius.md, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}><Ionicons name={icon} size={18} color={c.text} /></View>
       <View style={{ flex: 1 }}>
         <Text style={{ color: c.text, fontSize: 16, fontWeight: '600' }}>{text}</Text>
@@ -151,7 +151,7 @@ export function SettingRow({ icon, label: text, value, onPress, right }: { icon:
       {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color={c.textFaint} /> : null)}
     </Pressable>
   );
-}
+});
 
 /** Screen heading: large title with an optional right-hand control. */
 export function ScreenTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {

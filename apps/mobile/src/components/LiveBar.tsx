@@ -48,7 +48,7 @@ export function TopBar({ onFilters, filtersActive, onPickDistrict }: { onFilters
     <View style={styles.titleRow}>
       <BrandWordmark />
       <View style={styles.actions}>
-        <Pressable onPress={onPickDistrict} accessibilityRole="button" accessibilityLabel={place} style={[styles.place, { borderColor: c.border, backgroundColor: c.surface }]}>
+        <Pressable onPress={onPickDistrict} accessibilityRole="button" accessibilityLabel={place} style={({ pressed }) => [styles.place, { borderColor: c.border, backgroundColor: c.surface }, pressed && { opacity: 0.7 }]}>
           <Ionicons name="location" size={14} color={c.brand} />
           <Text style={{ color: c.text, fontWeight: '800', fontSize: 13.5, flexShrink: 1 }} numberOfLines={1}>{place}</Text>
           <Ionicons name="chevron-down" size={13} color={c.textMuted} />
@@ -145,7 +145,7 @@ export function ScopeTabs({ scope, onChange, hasDistrict, dark = false, hint, sp
           const active = scope === i.id;
           const fg = dark ? '#fff' : active ? c.text : c.textFaint;
           return (
-            <Pressable key={i.id} onPress={() => onChange(i.id)} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tab, spread && styles.tabSpread]}>
+            <Pressable key={i.id} onPress={() => onChange(i.id)} accessibilityRole="tab" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.tab, spread && styles.tabSpread, pressed && { opacity: 0.65 }]}>
               <Text style={{ color: fg, fontSize: 14.5, fontWeight: active ? '800' : '600', opacity: dark && !active ? 0.7 : 1, textAlign: spread ? 'center' : 'left' }} numberOfLines={1}>{i.label}</Text>
               <View style={{ height: 3, borderRadius: 2, marginTop: 4, width: spread ? '68%' : undefined, backgroundColor: active ? (dark ? '#fff' : c.brand) : 'transparent' }} />
             </Pressable>

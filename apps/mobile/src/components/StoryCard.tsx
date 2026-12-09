@@ -68,10 +68,10 @@ export const StoryCard = memo(function StoryCard({ story, onOpen, lead = false }
         <IconButton icon={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? c.accent : c.text} label={saved ? t('saved') : t('save')} onPress={() => lib.toggleSave(story)} size={24} />
       </View>
 
-      <Pressable onPress={() => onOpen(story)} style={styles.body} accessibilityRole="button" accessibilityLabel={story.title}>
+      <Pressable onPress={() => onOpen(story)} style={({ pressed }) => [styles.body, pressed && { opacity: 0.75 }]} accessibilityRole="button" accessibilityLabel={story.title}>
         <Text style={[styles.headline, { color: c.text, fontFamily: serif, fontSize: fs(lead ? 27 : 21), lineHeight: fs(lead ? 34 : 27) }]}>{story.title}</Text>
         {story.summary ? <Text style={{ color: c.textMuted, fontSize: fs(15), lineHeight: fs(22), marginTop: 6, fontFamily: serif }} numberOfLines={lead ? 5 : 3}>{story.summary}</Text> : null}
-        <Pressable onPress={() => openOriginal(story.url)} accessibilityRole="link" style={styles.readRow} hitSlop={8}>
+        <Pressable onPress={() => openOriginal(story.url)} accessibilityRole="link" style={({ pressed }) => [styles.readRow, pressed && { opacity: 0.65 }]} hitSlop={8}>
           <Text style={{ color: c.brand, fontWeight: '800', fontSize: 13.5 }}>{t('openAt', { source: story.source.name })}</Text>
           <Ionicons name="arrow-forward" size={14} color={c.brand} />
         </Pressable>

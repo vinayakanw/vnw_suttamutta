@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 
 /** Single tap fires after a short delay unless a second tap arrives (then onDouble fires instead). */
-export function useDoubleTap(onSingle: () => void, onDouble: () => void, delay = 240) {
+export function useDoubleTap(onSingle: () => void, onDouble: () => void, delay = 180) {
   const last = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   return useCallback(() => {

@@ -40,6 +40,7 @@ export const StoryCover = memo(function StoryCover({ story, style, big = false }
           source={{ uri: story.image }}
           style={big ? styles.bigImg : styles.img}
           resizeMode="contain"
+          fadeDuration={120}
           onLoad={(e) => {
             if (big || !story.image) return;
             const src = e.nativeEvent?.source;

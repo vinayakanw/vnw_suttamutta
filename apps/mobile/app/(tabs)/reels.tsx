@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { Column } from '../../src/components/Column';
 import { label } from '../../src/theme/tokens';
 import { CATEGORY_LIST } from '../../src/lib/categories';
 import { timeAgo } from '../../src/lib/time';
+import { rememberStory } from '../../src/lib/storyCache';
 import { scopeHint } from '../../src/lib/scopeHint';
 
 type Item = Story | { id: '__end__'; end: true };
@@ -36,8 +37,9 @@ export default function ReelsScreen() {
   const viewCfg = useRef({ itemVisiblePercentThreshold: 70 }).current;
   const onViewable = useRef(({ viewableItems }: any) => { const v = viewableItems.find((x: any) => x.isViewable && x.item && !x.item.end); if (v) setActiveId(v.item.id); }).current;
 
-  const openStory = useCallback((s: Story) => router.push({ pathname: '/story/[id]', params: { id: s.id } }), [router]);
-  const data: Item[] = [...stories, { id: '__end__', end: true }];
+  const openStory = useCallback((s: Story) => { rememberStory(s); router.push({ pathname: '/story/[id]', params: { id: s.id } }); }, [router]);
+  const data = useMemo<Item[]>(() => [...stories, { id: '__end__', end: true }], [stories]);
+  const keyExtractor = useCallback((i: Item) => i.id, []);
   const activeIdx = activeId ? stories.findIndex((s) => s.id === activeId) : 0;
   const safeIdx = activeIdx >= 0 ? activeIdx : 0;
   const activeStoryId = stories[safeIdx]?.id;
@@ -56,7 +58,7 @@ export default function ReelsScreen() {
         <FlatList
           ref={listRef}
           data={data}
-          keyExtractor={(i) => i.id}
+          keyExtractor={keyExtractor}
           renderItem={({ item }) => isEnd(item) ? (
             <View style={{ height, backgroundColor: '#0C0C0C', alignItems: 'center', justifyContent: 'center', padding: 32, gap: 14 }}>
               <Ionicons name="checkmark-outline" size={52} color="#fff" />

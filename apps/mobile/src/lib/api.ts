@@ -1,7 +1,9 @@
 // API client. Distinguishes "no connectivity" from "server said no": the UI treats them very differently.
+import Constants from 'expo-constants';
 import type { FeedResponse, UpdatesResponse, Lang, Scope, SortMode, SourceHealth, Story, User } from '../types';
 
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:5000').replace(/\/$/, '');
+const extraApi = (Constants?.expoConfig?.extra as { apiUrl?: string } | undefined)?.apiUrl;
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || extraApi || 'http://localhost:5000').replace(/\/$/, '');
 
 export class NetworkError extends Error { constructor(m = 'Network unreachable') { super(m); this.name = 'NetworkError'; } }
 export class ApiError extends Error {

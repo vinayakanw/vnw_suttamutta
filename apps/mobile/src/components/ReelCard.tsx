@@ -19,7 +19,7 @@ import { useDoubleTap } from './useDoubleTap';
 
 function Rail({ icon, label: text, onPress, active, tint }: { icon: IconName; label: string; onPress: () => void; active?: boolean; tint?: string }) {
   return (
-    <Pressable onPress={() => { haptic(); onPress(); }} accessibilityRole="button" accessibilityLabel={text} style={styles.rail} hitSlop={6}>
+    <Pressable onPress={() => { haptic(); onPress(); }} accessibilityRole="button" accessibilityLabel={text} style={({ pressed }) => [styles.rail, pressed && { opacity: 0.68, transform: [{ scale: 0.94 }] }]} hitSlop={6}>
       <View style={styles.railIcon}><Ionicons name={icon} size={23} color={active && tint ? tint : '#fff'} /></View>
       <Text style={styles.railLabel} numberOfLines={1}>{text}</Text>
     </Pressable>
@@ -75,7 +75,7 @@ export const ReelCard = memo(function ReelCard({ story, height, active, preload 
           <Text style={styles.byline} numberOfLines={1}>
             <Text style={{ fontWeight: '800', color: '#fff' }}>{story.source.name}</Text>{' · '}{timeAgo(story.publishedAt, language)}
           </Text>
-          <Pressable onPress={() => openOriginal(story.url)} accessibilityRole="link" style={styles.cta}>
+          <Pressable onPress={() => openOriginal(story.url)} accessibilityRole="link" style={({ pressed }) => [styles.cta, pressed && { opacity: 0.75 }]}>
             <Text style={{ color: '#111', fontSize: 11.5, fontWeight: '800' }} numberOfLines={1}>{t('openAt', { source: story.source.name })}</Text>
             <Ionicons name="arrow-forward" size={12} color="#111" />
           </Pressable>

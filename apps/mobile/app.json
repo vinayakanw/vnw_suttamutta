@@ -39,7 +39,8 @@
     "description": "Real-time, hyperlocal, offline-first news for every district of Karnataka.",
     "primaryColor": "#111111",
     "extra": {
-      "repoUrl": "https://github.com/vinayakanw/vnw_suttamutta"
+      "repoUrl": "https://github.com/vinayakanw/vnw_suttamutta",
+      "apiUrl": "https://suttamutta-api.onrender.com"
     }
   }
 }
