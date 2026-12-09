@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +8,6 @@ import { useLibrary } from '../../src/state/library';
 import { useFs, useSettings, useT, useTheme } from '../../src/state/settings';
 import { StoryCover } from '../../src/components/StoryCover';
 import { Chip, EmptyState, IconButton, Kicker, PrimaryButton, Rule } from '../../src/components/ui';
-import { SourcesSheet } from '../../src/components/SourcesSheet';
 import { Column } from '../../src/components/Column';
 import { openOriginal, shareStory } from '../../src/lib/native';
 import { timeAgo } from '../../src/lib/time';
@@ -29,7 +28,6 @@ export default function StoryScreen() {
   const { story, loading } = useStory(id);
   const lib = useLibrary();
   const { language, mutedSources, update } = useSettings();
-  const [sourcesOpen, setSourcesOpen] = useState(false);
 
   if (!story) {
     return (
@@ -68,15 +66,6 @@ export default function StoryScreen() {
               <Chip label={t('share')} icon="share-outline" onPress={() => shareStory(story)} />
             </View>
 
-            <Pressable onPress={() => setSourcesOpen(true)} accessibilityRole="button" style={[styles.cross, { borderColor: c.border, backgroundColor: c.surface }]}>
-              <Ionicons name="layers-outline" size={22} color={c.text} />
-              <View style={{ flex: 1 }}>
-                <Text style={{ color: c.text, fontWeight: '800', fontSize: 15 }}>{story.coverage.count > 1 ? t('sourcesN', { n: story.coverage.count }) : t('sources1')}</Text>
-                <Text style={{ color: c.textMuted, fontSize: 13, marginTop: 2, lineHeight: 18 }}>{t('crossCheckHint')}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color={c.textFaint} />
-            </Pressable>
-
             <View style={{ gap: 2 }}>
               {!mutedSources.includes(story.source.id) ? (
                 <Pressable onPress={() => { update({ mutedSources: [...mutedSources, story.source.id] }); router.back(); }} accessibilityRole="button" style={styles.link}>
@@ -97,13 +86,11 @@ export default function StoryScreen() {
         <Text style={{ color: c.text, fontSize: 19, fontWeight: '900', letterSpacing: -0.5 }}>Suttamutta</Text>
         <IconButton icon="share-outline" label={t('share')} onPress={() => shareStory(story)} />
       </View>
-      <SourcesSheet story={sourcesOpen ? story : null} onClose={() => setSourcesOpen(false)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   top: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8, paddingBottom: 4, borderBottomWidth: StyleSheet.hairlineWidth * 2 },
-  cross: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: radius.md, borderWidth: 1 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 9 },
 });

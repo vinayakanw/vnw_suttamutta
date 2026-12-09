@@ -21,11 +21,9 @@ import { font, space, radius } from '../../src/theme/tokens';
 
 const Row = memo(function Row({ story, onPress, rank }: { story: Story; onPress: () => void; rank?: number }) {
   const c = useTheme();
-  const t = useT();
   const { language, dataSaver } = useSettings();
   const place = getDistrict(story.geo.districtIds[0]);
   const meta = `${categoryLabel(story.category, language)}${place ? ` · ${language === 'kn' ? place.nameKn : place.name}` : ''}`;
-  const multi = story.coverage.count > 1;
   return (
     <Pressable onPress={onPress} accessibilityRole="button" style={[styles.result, { borderColor: c.border }]}>
       {rank ? <Text style={{ color: rank <= 3 ? c.brand : c.textFaint, fontFamily: font.serif, fontSize: 24, fontWeight: '900', width: 28 }}>{rank}</Text> : null}
@@ -34,7 +32,6 @@ const Row = memo(function Row({ story, onPress, rank }: { story: Story; onPress:
         <Text style={{ color: c.text, fontSize: 16.5, fontWeight: '800', lineHeight: 22, fontFamily: story.language === 'kn' ? undefined : font.serif }} numberOfLines={3}>{story.title}</Text>
         <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 5 }} numberOfLines={1}>
           {story.source.name} · {timeAgo(story.publishedAt, language)}
-          {multi ? ` · ${t('sourcesN', { n: story.coverage.count })}` : ''}
         </Text>
       </View>
       {story.image && !dataSaver ? <SafeThumb uri={story.image} style={[styles.thumb, { backgroundColor: c.surfaceAlt }]} /> : null}

@@ -11,7 +11,6 @@ import { StoriesRail } from '../../src/components/StoriesRail';
 import { LiveBar, TopBar, NewPill, ScopeTabs } from '../../src/components/LiveBar';
 import { FilterSheet } from '../../src/components/FilterSheet';
 import { DistrictSheet } from '../../src/components/DistrictPicker';
-import { SourcesSheet } from '../../src/components/SourcesSheet';
 import { AlertBanner, Briefing } from '../../src/components/Briefing';
 import { Column } from '../../src/components/Column';
 import { Chip, EmptyState, PrimaryButton, SkeletonCard } from '../../src/components/ui';
@@ -31,7 +30,6 @@ export default function HomeScreen() {
   const listRef = useRef<FlatList<Story>>(null);
   const [filterOpen, setFilterOpen] = useState(false);
   const [districtOpen, setDistrictOpen] = useState(false);
-  const [sourcesFor, setSourcesFor] = useState<Story | null>(null);
 
   const openStory = useCallback((s: Story) => router.push({ pathname: '/story/[id]', params: { id: s.id } }), [router]);
   const openRing = useCallback((key: string) => router.push({ pathname: '/viewer/[ring]', params: { ring: key } }), [router]);
@@ -94,7 +92,7 @@ export default function HomeScreen() {
           ref={listRef}
           data={stories}
           keyExtractor={(s) => s.id}
-          renderItem={({ item, index }) => <StoryCard story={item} lead={index === 0} onOpen={openStory} onSources={setSourcesFor} />}
+          renderItem={({ item, index }) => <StoryCard story={item} lead={index === 0} onOpen={openStory} />}
           ListHeaderComponent={header}
           ListEmptyComponent={empty}
           refreshControl={<RefreshControl refreshing={feed.refreshing && feed.status !== 'loading'} onRefresh={feed.refresh} tintColor={c.brand} colors={[c.brand, c.accent]} progressBackgroundColor={c.surface} />}
@@ -113,7 +111,6 @@ export default function HomeScreen() {
 
       <FilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} stories={feed.stories} resultCount={stories.length} />
       <DistrictSheet visible={districtOpen} onClose={() => setDistrictOpen(false)} selected={district} onSelect={(id) => update({ district: id, scope: 'district' })} />
-      <SourcesSheet story={sourcesFor} onClose={() => setSourcesFor(null)} />
     </SafeAreaView>
   );
 }

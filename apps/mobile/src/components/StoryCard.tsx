@@ -15,10 +15,10 @@ import { StoryCover } from './StoryCover';
 import { HeartBurst, type HeartBurstHandle } from './HeartBurst';
 import { useDoubleTap } from './useDoubleTap';
 
-interface Props { story: Story; onOpen: (s: Story) => void; onSources: (s: Story) => void; lead?: boolean }
+interface Props { story: Story; onOpen: (s: Story) => void; onSources?: (s: Story) => void; lead?: boolean }
 
 /** A news post: source and place, photo (only if the publisher supplied one), actions, serif headline, summary, link to the original. */
-export const StoryCard = memo(function StoryCard({ story, onOpen, onSources, lead = false }: Props) {
+export const StoryCard = memo(function StoryCard({ story, onOpen, lead = false }: Props) {
   const c = useTheme();
   const t = useT();
   const fs = useFs();
@@ -28,7 +28,6 @@ export const StoryCard = memo(function StoryCard({ story, onOpen, onSources, lea
   const liked = lib.isLiked(story.id);
   const saved = lib.isSaved(story.id);
   const district = getDistrict(story.geo.districtIds[0]);
-  const multi = story.coverage.count > 1;
   const hasPhoto = !!story.image && !dataSaver;
   const serif = story.language === 'kn' ? undefined : font.serif;
 
@@ -64,10 +63,6 @@ export const StoryCard = memo(function StoryCard({ story, onOpen, onSources, lea
       <View style={styles.actions}>
         <IconButton icon={liked ? 'heart' : 'heart-outline'} color={liked ? c.brand : c.text} label={t('like')} onPress={like} size={25} />
         <IconButton icon="paper-plane-outline" label={t('share')} onPress={() => shareStory(story)} size={24} />
-        <Pressable onPress={() => onSources(story)} accessibilityRole="button" accessibilityLabel={t('crossCheck')} style={[styles.xcheck, { backgroundColor: multi ? c.surface : 'transparent', borderColor: c.border }]}>
-          <Ionicons name="layers-outline" size={16} color={multi ? c.brand : c.textFaint} />
-          <Text style={{ color: multi ? c.text : c.textMuted, fontSize: 12.5, fontWeight: '700' }}>{multi ? t('sourcesN', { n: story.coverage.count }) : t('sources1')}</Text>
-        </Pressable>
         <View style={{ flex: 1 }} />
         <IconButton icon={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? c.accent : c.text} label={saved ? t('saved') : t('save')} onPress={() => lib.toggleSave(story)} size={24} />
       </View>
@@ -91,7 +86,6 @@ const styles = StyleSheet.create({
   newText: { color: '#fff', fontSize: 9.5, fontWeight: '900', letterSpacing: 0.6 },
   geo: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 9, paddingVertical: 5, borderRadius: radius.md, maxWidth: 150 },
   actions: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.sm, paddingTop: 4, gap: 2 },
-  xcheck: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, marginLeft: 6 },
   body: { paddingHorizontal: space.lg, paddingTop: 4 },
   headline: { fontWeight: '800', letterSpacing: -0.2 },
   readRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, alignSelf: 'flex-start' },
