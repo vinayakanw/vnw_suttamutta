@@ -12,7 +12,6 @@ export const DIRECT_FEEDS = [
   { id: 'tv9-kn-karnataka', name: 'TV9 Kannada', lang: 'kn', url: 'https://tv9kannada.com/karnataka/feed', pool: 'state', homepage: 'https://tv9kannada.com', provenance: 'legacy-working' },
   { id: 'asianet-suvarna', name: 'Asianet Suvarna News', lang: 'kn', url: 'https://kannada.asianetnews.com/rss', pool: 'state', homepage: 'https://kannada.asianetnews.com', provenance: 'legacy-working' },
   { id: 'tv9-kn-india', name: 'TV9 Kannada', lang: 'kn', url: 'https://tv9kannada.com/feed', pool: 'india', homepage: 'https://tv9kannada.com', provenance: 'legacy-working' },
-  { id: 'tv9-kn-tech', name: 'TV9 Kannada', lang: 'kn', url: 'https://tv9kannada.com/technology/feed', pool: 'india', category: 'tech', homepage: 'https://tv9kannada.com', provenance: 'legacy-working' },
   { id: 'tv9-kn-sports', name: 'TV9 Kannada', lang: 'kn', url: 'https://tv9kannada.com/sports/feed', pool: 'india', category: 'sports', homepage: 'https://tv9kannada.com', provenance: 'legacy-working' },
   { id: 'tv9-kn-cinema', name: 'TV9 Kannada', lang: 'kn', url: 'https://tv9kannada.com/entertainment/feed', pool: 'india', category: 'cinema', homepage: 'https://tv9kannada.com', provenance: 'legacy-working' },
   { id: 'tv9-kn-business', name: 'TV9 Kannada', lang: 'kn', url: 'https://tv9kannada.com/business/feed', pool: 'india', category: 'business', homepage: 'https://tv9kannada.com', provenance: 'legacy-working' },

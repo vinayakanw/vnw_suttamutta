@@ -26,6 +26,7 @@ export function createFetcher({ userAgent, timeoutMs = 8000, maxBytes = 3_000_00
       if (declared && declared > maxBytes) throw new HttpError('response too large', 413);
 
       // Stream with a hard cap so a hostile/buggy server cannot exhaust memory.
+      if (!res.body) return { text: '', notModified: false };
       const reader = res.body.getReader();
       const chunks = [];
       let size = 0;
