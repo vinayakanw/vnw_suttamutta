@@ -189,6 +189,11 @@ export function createApp({ config, engine, region, store, notifier = null, fetc
     if (language !== undefined) { if (!LANGS.has(language)) throw new ApiError(400, 'INVALID_LANGUAGE', 'Language must be "en" or "kn".'); patch.language = language; }
     return { body: { user: publicUser(await store.update(user.id, patch)) } };
   });
+  router.delete('/api/v1/me', async (ctx) => {
+    const user = await authenticate(ctx);
+    await store.deleteById(user.id);
+    return { status: 204, body: null };
+  });
 
   // ---------------- request pipeline ----------------
   const clientIp = (req) => (config.trustProxy ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '') || req.socket.remoteAddress || 'unknown';
@@ -217,7 +222,8 @@ export function createApp({ config, engine, region, store, notifier = null, fetc
       if (!rl.allowed) throw new ApiError(429, 'RATE_LIMITED', 'Too many requests. Please slow down.', { headers: { 'retry-after': String(rl.retryAfterSec) } });
 
       const ctx = { req, res, query: url.searchParams, params, body: null };
-      if (method === 'POST' || method === 'PATCH' || method === 'PUT' || method === 'DELETE') ctx.body = await readJson(req);
+      const hasBody = method === 'POST' || method === 'PATCH' || method === 'PUT' || (method === 'DELETE' && (req.headers['content-type'] || Number(req.headers['content-length']) > 0));
+      if (hasBody) ctx.body = await readJson(req);
       if (route.opts.auth === true) await authenticate(ctx);
 
       const out = await route.handler(ctx);

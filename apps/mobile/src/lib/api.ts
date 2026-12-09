@@ -59,4 +59,5 @@ export const api = {
   unregisterDevice: (token: string) => request<void>('/api/v1/devices', { method: 'DELETE', body: { token } }),
   me: (token: string) => request<{ user: User }>('/api/v1/me', { token }),
   patchMe: (token: string, patch: Partial<Pick<User, 'name' | 'districtId' | 'language'>>) => request<{ user: User }>('/api/v1/me', { method: 'PATCH', token, body: patch }),
+  deleteMe: (token: string) => request<void>('/api/v1/me', { method: 'DELETE', token }),
 };

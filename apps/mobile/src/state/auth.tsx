@@ -12,6 +12,7 @@ interface Ctx {
   login: (email: string, password: string) => Promise<void>;
   signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 const AuthCtx = createContext<Ctx | null>(null);
 
@@ -61,8 +62,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signup = useCallback(async (name: string, email: string, password: string) =>
     finish(await api.signup({ name, email, password, districtId: settings.district, language: settings.language })), [finish, settings.district, settings.language]);
   const logout = useCallback(async () => { syncedRef.current = null; await setToken(null); setTok(null); setUser(null); await writeJson('user', null); }, []);
+  const deleteAccount = useCallback(async () => {
+    if (token) await api.deleteMe(token);
+    await logout();
+  }, [token, logout]);
 
-  const value = useMemo(() => ({ user, token, ready, login, signup, logout }), [user, token, ready, login, signup, logout]);
+  const value = useMemo(() => ({ user, token, ready, login, signup, logout, deleteAccount }), [user, token, ready, login, signup, logout, deleteAccount]);
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }
 

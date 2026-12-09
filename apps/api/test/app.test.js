@@ -119,6 +119,9 @@ test('auth: signup -> login -> me -> patch; validation; duplicate; wrong passwor
 
     assert.equal((await s.call('/api/v1/me')).status, 401, 'no token');
     assert.equal((await s.call('/api/v1/me', { headers: { authorization: 'Bearer v1.fake.sig' } })).status, 401, 'forged token');
+
+    assert.equal((await s.call('/api/v1/me', { method: 'DELETE', headers: auth })).status, 204, 'deletes account');
+    assert.equal((await s.call('/api/v1/me', { headers: auth })).status, 401, 'deleted account cannot authenticate');
   } finally { await s.close(); }
 });
 

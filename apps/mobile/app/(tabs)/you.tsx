@@ -38,6 +38,12 @@ export default function YouScreen() {
 
   const openSources = async () => { setSrcOpen(true); try { setSources((await api.sources()).sources); } catch { setSources([]); } };
   const clear = async () => { await removeKeys('feed:'); refreshCount(); Alert.alert(t('cleared')); };
+  const confirmDelete = () => {
+    Alert.alert(t('deleteAccount'), t('deleteAccountConfirm'), [
+      { text: t('cancel'), style: 'cancel' },
+      { text: t('deleteAccount'), style: 'destructive', onPress: async () => { try { await auth.deleteAccount(); Alert.alert(t('deletedAccount')); } catch { Alert.alert(t('errorTitle')); } } },
+    ]);
+  };
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const themes: [ThemeMode, 'themeSystem' | 'themeLight' | 'themeDark'][] = [['system', 'themeSystem'], ['light', 'themeLight'], ['dark', 'themeDark']];
   const sizes: [0 | 1 | 2, 'sizeNormal' | 'sizeLarge' | 'sizeXL'][] = [[0, 'sizeNormal'], [1, 'sizeLarge'], [2, 'sizeXL']];
@@ -57,7 +63,12 @@ export default function YouScreen() {
             </View>
           </View>
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            {auth.user ? <PrimaryButton label={t('signOut')} tone="neutral" onPress={auth.logout} style={{ flex: 1 }} /> : (
+            {auth.user ? (
+              <>
+                <PrimaryButton label={t('signOut')} tone="neutral" onPress={auth.logout} style={{ flex: 1 }} />
+                <PrimaryButton label={t('deleteAccount')} tone="neutral" onPress={confirmDelete} style={{ flex: 1 }} />
+              </>
+            ) : (
               <>
                 <PrimaryButton label={t('signIn')} onPress={() => router.push('/auth/login')} style={{ flex: 1 }} />
                 <PrimaryButton label={t('signUp')} tone="neutral" onPress={() => router.push('/auth/signup')} style={{ flex: 1 }} />
