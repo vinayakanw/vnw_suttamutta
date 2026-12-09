@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSettings, useT, useTheme } from '../src/state/settings';
 import { DistrictList } from '../src/components/DistrictPicker';
-import { BrandMark } from '../src/components/BrandMark';
+import { BrandWordmark } from '../src/components/LiveBar';
 import { Column } from '../src/components/Column';
 import { Chip, Kicker, PrimaryButton } from '../src/components/ui';
 import { space } from '../src/theme/tokens';
@@ -25,11 +25,7 @@ export default function Onboarding() {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       <Column>
         <View style={{ paddingHorizontal: space.lg, paddingTop: space.lg }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
-            <Text style={{ color: c.text, fontSize: 32, fontWeight: '900', letterSpacing: -1 }}>Suttamutta</Text>
-            <View style={{ marginTop: 7 }}><BrandMark width={24} /></View>
-            <Text style={{ color: c.textMuted, fontSize: 15, fontWeight: '700', marginLeft: 4, marginTop: 6 }}>ಸುತ್ತಮುತ್ತ</Text>
-          </View>
+          <BrandWordmark size={30} />
           <Text style={{ color: c.text, fontSize: 23, fontWeight: '800', lineHeight: 29, marginTop: space.lg }}>{t('welcomeTitle')}</Text>
           <Text style={{ color: c.textMuted, fontSize: 15, lineHeight: 22, marginTop: 6 }}>{t('welcomeSub')}</Text>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
@@ -40,7 +36,7 @@ export default function Onboarding() {
         </View>
         <View style={{ flex: 1, paddingHorizontal: space.lg }}><DistrictList selected={picked} onSelect={setPicked} /></View>
         <View style={{ padding: space.lg, gap: 8 }}>
-          <PrimaryButton label={t('continue')} onPress={() => finish(picked)} style={{ opacity: picked ? 1 : 0.4 }} />
+          <PrimaryButton label={t('continue')} onPress={() => finish(picked)} disabled={!picked} />
           <Pressable onPress={() => finish(null)} accessibilityRole="button" style={{ alignItems: 'center', padding: 8 }}>
             <Text style={{ color: c.textMuted, fontWeight: '700' }}>{t('skipStateWide')}</Text>
           </Pressable>

@@ -97,13 +97,14 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 /** Primary = solid brand red; neutral = soft grey. Rounded rectangles with a clear label. */
-export function PrimaryButton({ label: text, onPress, icon, loading, tone = 'brand', style }: { label: string; onPress: () => void; icon?: IconName; loading?: boolean; tone?: 'brand' | 'neutral'; style?: StyleProp<ViewStyle> }) {
+export function PrimaryButton({ label: text, onPress, icon, loading, disabled, tone = 'brand', style }: { label: string; onPress: () => void; icon?: IconName; loading?: boolean; disabled?: boolean; tone?: 'brand' | 'neutral'; style?: StyleProp<ViewStyle> }) {
   const c = useTheme();
   const solid = tone === 'brand';
   const fg = solid ? c.onBrand : c.text;
+  const off = !!loading || !!disabled;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={text} onPress={() => { haptic(); onPress(); }} disabled={loading}
-      style={[styles.btn, { backgroundColor: solid ? c.brand : c.surfaceAlt, opacity: loading ? 0.7 : 1 }, style]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={text} accessibilityState={{ disabled: off }} onPress={() => { haptic(); onPress(); }} disabled={off}
+      style={[styles.btn, { backgroundColor: solid ? c.brand : c.surfaceAlt, opacity: off ? 0.5 : 1 }, style]}>
       {loading ? <ActivityIndicator color={fg} /> : (
         <>
           {icon ? <Ionicons name={icon} size={17} color={fg} /> : null}

@@ -24,6 +24,20 @@ function PulseDot({ color }: { color: string }) {
   return <Animated.View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color, opacity: o }} />;
 }
 
+/** Constant Kannada masthead with the Karnataka two-band underline. */
+export function BrandWordmark({ size = 23 }: { size?: number }) {
+  const c = useTheme();
+  return (
+    <View style={styles.brandWrap}>
+      <Text style={[styles.title, { color: c.text, fontSize: size }]} numberOfLines={1}>ಸುತ್ತಮುತ್ತ</Text>
+      <View style={styles.brandLine} accessibilityElementsHidden>
+        <View style={{ flex: 1, backgroundColor: flag.yellow }} />
+        <View style={{ flex: 1, backgroundColor: flag.red }} />
+      </View>
+    </View>
+  );
+}
+
 /** Top bar: constant Kannada masthead, district selector, and filters button in one row. */
 export function TopBar({ onFilters, filtersActive, onPickDistrict }: { onFilters: () => void; filtersActive: boolean; onPickDistrict: () => void }) {
   const c = useTheme();
@@ -32,13 +46,7 @@ export function TopBar({ onFilters, filtersActive, onPickDistrict }: { onFilters
   const place = districtName(getDistrict(district), language);
   return (
     <View style={styles.titleRow}>
-      <View style={styles.brandWrap}>
-        <Text style={[styles.title, { color: c.text }]} numberOfLines={1}>ಸುತ್ತಮುತ್ತ</Text>
-        <View style={styles.brandLine} accessibilityElementsHidden>
-          <View style={{ flex: 1, backgroundColor: flag.yellow }} />
-          <View style={{ flex: 1, backgroundColor: flag.red }} />
-        </View>
-      </View>
+      <BrandWordmark />
       <View style={styles.actions}>
         <Pressable onPress={onPickDistrict} accessibilityRole="button" accessibilityLabel={place} style={[styles.place, { borderColor: c.border, backgroundColor: c.surface }]}>
           <Ionicons name="location" size={14} color={c.brand} />
