@@ -11,7 +11,7 @@ Suttamutta is built to need as little personal data as possible.
 | Stories you liked or saved, and cached stories | Always | Offline reading | **On your device only** |
 | Name, email, password hash | Only if you create an account | Sync district/language across devices | Our database; passwords are hashed with scrypt, never stored in plain text |
 | Push token, district, language, notification preferences, timezone offset | Only if you turn on phone notifications | Send the notifications you asked for | Our database when `MONGODB_URI` is set (or server memory otherwise); removed when you turn it off or the token expires |
-| Problem report message, optional contact, and optional app/district metadata | Only if you submit **Report a problem** | Investigate and fix bugs or wrong story tags | Our database when `MONGODB_URI` is set |
+| Problem report message, optional contact, and basic app/district metadata | Only if you submit **Report a problem** | Investigate and fix bugs or wrong story tags | Our database when `MONGODB_URI` is set |
 | Standard server logs (IP address, time, URL) | Always | Security, rate limiting, debugging | Hosting provider logs |
 
 ## What we do not do

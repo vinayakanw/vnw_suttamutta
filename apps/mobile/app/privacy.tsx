@@ -31,7 +31,7 @@ const EN_SECTIONS: SectionItem[] = [
   {
     icon: 'notifications-outline',
     title: 'Notifications & problem reports',
-    body: 'If you enable push notifications, your push token, district, language, selected topics, and timezone offset are stored to send matching alerts. If you submit a problem report, your message, optional contact, and optional app/district info are saved to resolve the issue.',
+    body: 'If you enable push notifications, your push token, district, language, selected topics, and timezone offset are stored to send matching alerts. If you submit a problem report, your message, optional contact, and basic app/district info are saved to resolve the issue.',
   },
   {
     icon: 'shield-checkmark-outline',

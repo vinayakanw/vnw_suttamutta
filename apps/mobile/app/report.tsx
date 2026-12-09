@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -27,7 +27,6 @@ export default function ReportScreen() {
   const [type, setType] = useState<ReportType>(initialType);
   const [message, setMessage] = useState('');
   const [contact, setContact] = useState(auth.user?.email ?? '');
-  const [includeInfo, setIncludeInfo] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<{ id: string } | null>(null);
@@ -51,7 +50,7 @@ export default function ReportScreen() {
       params.storyId ? `Story ID: ${params.storyId}` : '',
       params.storyTitle ? `Story: ${params.storyTitle}` : '',
       params.storySource ? `Publisher: ${params.storySource}` : '',
-      includeInfo ? `Environment: ${metaLine}` : '',
+      `Environment: ${metaLine}`,
       '',
       message.trim() || '(Describe the issue here)',
     ].filter(Boolean);
@@ -71,10 +70,10 @@ export default function ReportScreen() {
         storyId: params.storyId || undefined,
         storyTitle: params.storyTitle || undefined,
         storySource: params.storySource || undefined,
-        districtId: includeInfo ? district : null,
-        language: includeInfo ? language : undefined,
-        appVersion: includeInfo ? version : undefined,
-        platform: includeInfo ? Platform.OS : undefined,
+        districtId: district,
+        language,
+        appVersion: version,
+        platform: Platform.OS,
       });
       setSent({ id: res.id });
     } catch (e) {
@@ -165,21 +164,6 @@ export default function ReportScreen() {
                 />
               </View>
 
-              <View style={[styles.metaPill, { backgroundColor: c.surface, borderColor: c.border, flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
-                <View style={{ flex: 1 }}>
-                  <Kicker>{t('reportIncludeInfo')}</Kicker>
-                  <Text style={{ color: includeInfo ? c.textMuted : c.textFaint, fontSize: 12.5, marginTop: 2 }}>{metaLine}</Text>
-                </View>
-                <Switch
-                  value={includeInfo}
-                  onValueChange={setIncludeInfo}
-                  trackColor={{ true: c.brand, false: c.isDark ? '#3A3A3C' : '#D1D1D6' }}
-                  thumbColor="#FFFFFF"
-                  ios_backgroundColor={c.isDark ? '#3A3A3C' : '#D1D1D6'}
-                  accessibilityLabel={t('reportIncludeInfo')}
-                />
-              </View>
-
               {error ? (
                 <View style={[styles.errBox, { backgroundColor: c.brandSoft, borderColor: c.brand }]}>
                   <Text style={{ color: c.brand, fontSize: 13.5, fontWeight: '700' }}>{error}</Text>
@@ -206,7 +190,6 @@ const styles = StyleSheet.create({
   storyBox: { padding: space.md, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2 },
   textarea: { minHeight: 124, padding: space.md, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, fontSize: 15, lineHeight: 21 },
   input: { paddingHorizontal: space.md, paddingVertical: 11, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, fontSize: 15 },
-  metaPill: { padding: space.md, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2 },
   errBox: { padding: space.md, borderRadius: radius.md, borderLeftWidth: 3 },
   doneWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl, gap: space.md },
   doneIcon: { width: 72, height: 72, borderRadius: radius.lg, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
