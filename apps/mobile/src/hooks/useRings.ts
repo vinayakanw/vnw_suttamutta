@@ -21,14 +21,15 @@ export function useRingData(): RingData[] {
   return useMemo(() => {
     const inWindow = filterStories(stories, { ...filters, category: null, sources: [], sort: 'latest', muted: mutedSources });
     const unseen = (list: Story[], key: string) => list.filter((s) => Date.parse(s.publishedAt) > (ringSeenAt[key] ?? 0)).length;
+    const allStories = inWindow.slice(0, MAX_PER_RING);
     const all: RingData = {
-      key: 'all', category: null, stories: inWindow.slice(0, MAX_PER_RING), unseen: unseen(inWindow, 'all'),
+      key: 'all', category: null, stories: allStories, unseen: unseen(allStories, 'all'),
       label: t('editionTop'),
     };
     const topics: RingData[] = [];
     for (const c of CATEGORY_LIST) {
-      const list = inWindow.filter((s) => s.category === c.id);
-      if (list.length) topics.push({ key: c.id, category: c.id, label: c[language], stories: list.slice(0, MAX_PER_RING), unseen: unseen(list, c.id) });
+      const list = inWindow.filter((s) => s.category === c.id).slice(0, MAX_PER_RING);
+      if (list.length) topics.push({ key: c.id, category: c.id, label: c[language], stories: list, unseen: unseen(list, c.id) });
     }
     topics.sort((a, b) => Number(b.unseen > 0) - Number(a.unseen > 0) || b.unseen - a.unseen);
     return all.stories.length ? [all, ...topics] : topics;

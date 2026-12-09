@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,7 +9,6 @@ import { useSlideTimer } from '../../src/hooks/useSlideTimer';
 import { useLibrary } from '../../src/state/library';
 import { useFs, useSettings, useT } from '../../src/state/settings';
 import { StoryCover } from '../../src/components/StoryCover';
-import { Scrim } from '../../src/components/Gradient';
 import { Avatar } from '../../src/components/ui';
 import { Column } from '../../src/components/Column';
 import { nextPos, prevPos, nextRing, prevRing, segmentState, tapAction, viewerConfig, type Pos } from '../../src/lib/storyViewer';
@@ -19,7 +19,7 @@ import { categoryLabel } from '../../src/lib/categories';
 import { getDistrict } from '../../src/data/regions';
 import { font, radius } from '../../src/theme/tokens';
 
-/** Instagram-style story viewer: segmented progress, auto-advance, tap/arrows/swipe, and on to the next ring when one ends. */
+/** Instagram-style story viewer: clean unobstructed media stage, compact editorial text below, tap/arrows/swipe controls. */
 export default function StoryViewer() {
   const t = useT();
   const fs = useFs();
@@ -65,20 +65,17 @@ export default function StoryViewer() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }} {...swipe.panHandlers}>
+      <StatusBar style="light" />
       <Column max={520} style={{ backgroundColor: '#000' }}>
         <View style={{ flex: 1 }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-          <StoryCover story={story} big style={StyleSheet.absoluteFill as any} />
-          <Scrim position="bottom" height={0.72} max={0.92} />
-          <Scrim position="top" height={0.26} max={0.6} />
-
-          {/* tap zones: left third = previous, rest = next; hold to pause */}
+          {/* tap zones across the full screen: left third = previous, rest = next; hold to pause */}
           <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={story.title}
             onPress={(e: any) => { const x = e?.nativeEvent?.locationX ?? width; (tapAction(x, width) === 'prev' ? goPrev : goNext)(); }}
             onLongPress={() => setPaused(true)} onPressOut={() => setPaused(false)} delayLongPress={250} />
 
           {/* header: segmented progress + who/where + close */}
           <View style={[styles.top, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">
-            <View style={styles.segments}>
+            <View style={styles.segments} pointerEvents="none">
               {Array.from({ length: segs }, (_, i) => {
                 const st = segmentState(i, pos.story);
                 return <View key={i} style={styles.segTrack}><View style={[styles.segFill, { width: `${(st === 1 ? 1 : st === 'active' ? progress : 0) * 100}%` as any }]} /></View>;
@@ -86,7 +83,7 @@ export default function StoryViewer() {
             </View>
             <View style={styles.headRow} pointerEvents="box-none">
               <Avatar name={story.source.name} size={32} />
-              <View style={{ flex: 1 }}>
+              <View style={{ flex: 1 }} pointerEvents="none">
                 <Text style={styles.headTitle} numberOfLines={1}>{current.label}</Text>
                 <Text style={styles.headSub} numberOfLines={1}>{story.source.name} · {timeAgo(story.publishedAt, language)} · {t('viewerOf', { i: pos.story + 1, n: segs })}</Text>
               </View>
@@ -94,26 +91,39 @@ export default function StoryViewer() {
             </View>
           </View>
 
-          {/* arrows */}
-          <Pressable onPress={goPrev} accessibilityRole="button" accessibilityLabel={t('viewerPrev')} style={[styles.arrow, { left: 8 }]}><Ionicons name="chevron-back" size={24} color="#fff" /></Pressable>
-          <Pressable onPress={goNext} accessibilityRole="button" accessibilityLabel={t('viewerNext')} style={[styles.arrow, { right: 8 }]}><Ionicons name="chevron-forward" size={24} color="#fff" /></Pressable>
+          {/* dedicated media stage so headlines and summary never cover the photo */}
+          <View style={styles.stage} pointerEvents="box-none">
+            <View style={styles.stageInner} pointerEvents="none">
+              <StoryCover story={story} big style={StyleSheet.absoluteFill as any} />
+            </View>
+            <Pressable onPress={goPrev} accessibilityRole="button" accessibilityLabel={t('viewerPrev')} style={[styles.arrow, { left: 8 }]}><Ionicons name="chevron-back" size={22} color="#fff" /></Pressable>
+            <Pressable onPress={goNext} accessibilityRole="button" accessibilityLabel={t('viewerNext')} style={[styles.arrow, { right: 8 }]}><Ionicons name="chevron-forward" size={22} color="#fff" /></Pressable>
+            {paused ? (
+              <View style={styles.pausedBadge} pointerEvents="none">
+                <Ionicons name="pause" size={12} color="#fff" />
+                <Text style={styles.pausedText}>{t('viewerHold')}</Text>
+              </View>
+            ) : null}
+          </View>
 
-          {/* content */}
-          <View style={[styles.bottom, { paddingBottom: insets.bottom + 18 }]} pointerEvents="box-none">
-            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
+          {/* compact editorial text & actions docked cleanly below the photo */}
+          <View style={[styles.bottom, { paddingBottom: insets.bottom + 14 }]} pointerEvents="box-none">
+            <View style={{ flexDirection: 'row', gap: 6, marginBottom: 8, flexWrap: 'wrap' }} pointerEvents="none">
               <View style={styles.pill}><Text style={styles.pillText}>{categoryLabel(story.category, language)}</Text></View>
               {district ? <View style={[styles.pill, { backgroundColor: 'rgba(214,40,57,0.92)' }]}><Text style={styles.pillText}>{language === 'kn' ? district.nameKn : district.name}</Text></View> : null}
             </View>
-            <Text style={[styles.headline, { fontFamily: serif, fontSize: fs(22), lineHeight: fs(28) }]} numberOfLines={5}>{story.title}</Text>
-            {story.summary ? <Text style={[styles.summary, { fontFamily: serif }]} numberOfLines={3}>{story.summary}</Text> : null}
-            <View style={styles.actions}>
+            <View pointerEvents="none">
+              <Text style={[styles.headline, { fontFamily: serif, fontSize: fs(16.5), lineHeight: fs(22.5) }]} numberOfLines={3}>{story.title}</Text>
+              {story.summary ? <Text style={[styles.summary, { fontFamily: serif, fontSize: fs(13), lineHeight: fs(18.5) }]} numberOfLines={3}>{story.summary}</Text> : null}
+            </View>
+            <View style={styles.actions} pointerEvents="box-none">
               <Pressable onPress={() => { setPaused(true); openOriginal(story.url).finally(() => setPaused(false)); }} accessibilityRole="link" style={styles.cta}>
-                <Text style={{ color: '#111', fontWeight: '800', fontSize: 14 }}>{t('openAt', { source: story.source.name })}</Text>
-                <Ionicons name="arrow-forward" size={15} color="#111" />
+                <Text style={{ color: '#111', fontWeight: '800', fontSize: 13, flexShrink: 1 }} numberOfLines={1}>{t('openAt', { source: story.source.name })}</Text>
+                <Ionicons name="arrow-forward" size={14} color="#111" />
               </Pressable>
-              <Pressable onPress={() => { haptic(); lib.toggleLike(story.id); }} accessibilityRole="button" accessibilityLabel={t('like')} style={styles.iconBtn}><Ionicons name={liked ? 'heart' : 'heart-outline'} size={24} color={liked ? '#FF4D5E' : '#fff'} /></Pressable>
-              <Pressable onPress={() => { haptic(); lib.toggleSave(story); }} accessibilityRole="button" accessibilityLabel={saved ? t('saved') : t('save')} style={styles.iconBtn}><Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={23} color="#fff" /></Pressable>
-              <Pressable onPress={() => shareStory(story)} accessibilityRole="button" accessibilityLabel={t('share')} style={styles.iconBtn}><Ionicons name="share-outline" size={23} color="#fff" /></Pressable>
+              <Pressable onPress={() => { haptic(); lib.toggleLike(story.id); }} accessibilityRole="button" accessibilityLabel={t('like')} style={styles.iconBtn}><Ionicons name={liked ? 'heart' : 'heart-outline'} size={22} color={liked ? '#FF4D5E' : '#fff'} /></Pressable>
+              <Pressable onPress={() => { haptic(); lib.toggleSave(story); }} accessibilityRole="button" accessibilityLabel={saved ? t('saved') : t('save')} style={styles.iconBtn}><Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={21} color="#fff" /></Pressable>
+              <Pressable onPress={() => shareStory(story)} accessibilityRole="button" accessibilityLabel={t('share')} style={styles.iconBtn}><Ionicons name="share-outline" size={21} color="#fff" /></Pressable>
             </View>
           </View>
         </View>
@@ -123,20 +133,24 @@ export default function StoryViewer() {
 }
 
 const styles = StyleSheet.create({
-  top: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: 10 },
+  top: { paddingHorizontal: 12, paddingBottom: 10 },
   segments: { flexDirection: 'row', gap: 4 },
-  segTrack: { flex: 1, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.35)', overflow: 'hidden' },
+  segTrack: { flex: 1, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.3)', overflow: 'hidden' },
   segFill: { height: 3, backgroundColor: '#fff' },
   headRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
   headTitle: { color: '#fff', fontWeight: '800', fontSize: 15 },
-  headSub: { color: 'rgba(255,255,255,0.8)', fontSize: 12 },
-  iconBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  arrow: { position: 'absolute', top: '48%', width: 36, height: 44, borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center', justifyContent: 'center' },
-  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 18 },
-  pill: { backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.sm },
-  pillText: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  headline: { color: '#fff', fontWeight: '800', letterSpacing: -0.3 },
-  summary: { color: 'rgba(255,255,255,0.86)', fontSize: 14, lineHeight: 20, marginTop: 8 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 14 },
-  cta: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#fff', paddingHorizontal: 16, paddingVertical: 12, borderRadius: radius.md, marginRight: 'auto' },
+  headSub: { color: 'rgba(255,255,255,0.75)', fontSize: 12 },
+  stage: { flex: 1, minHeight: 200, marginHorizontal: 10, justifyContent: 'center' },
+  stageInner: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: '#111' },
+  iconBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
+  arrow: { position: 'absolute', width: 34, height: 42, borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center', justifyContent: 'center' },
+  pausedBadge: { position: 'absolute', top: 10, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.65)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
+  pausedText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  bottom: { paddingHorizontal: 16, paddingTop: 12 },
+  pill: { backgroundColor: 'rgba(255,255,255,0.18)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.sm },
+  pillText: { color: '#fff', fontSize: 11, fontWeight: '800' },
+  headline: { color: '#fff', fontWeight: '800', letterSpacing: -0.2 },
+  summary: { color: 'rgba(255,255,255,0.82)', marginTop: 6 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 12 },
+  cta: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#fff', paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.md, marginRight: 'auto', flexShrink: 1 },
 });
