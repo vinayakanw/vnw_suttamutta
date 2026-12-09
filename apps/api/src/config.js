@@ -34,7 +34,7 @@ export function loadConfig(env = process.env) {
     poolTtlMs: env.FEED_TTL_SEC ? int(env.FEED_TTL_SEC, 90) * 1000 : null, // null = per-pool defaults (district 60 s, Karnataka 90 s, India 5 min)
     pushEnabled: bool(env.PUSH_ENABLED, true),
     pushIntervalMs: int(env.PUSH_INTERVAL_SEC, 60) * 1000,
-    warmIntervalMs: int(env.WARM_INTERVAL_SEC, 60) * 1000,
+    warmIntervalMs: int(env.WARM_INTERVAL_SEC, 30) * 1000,
     dnsServers: (env.DNS_SERVERS || '').split(',').map((s) => s.trim()).filter(Boolean),
     regionsPath: env.REGIONS_PATH || '',
   };

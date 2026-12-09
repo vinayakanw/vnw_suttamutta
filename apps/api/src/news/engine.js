@@ -13,7 +13,7 @@ import { clusterItems } from '../lib/cluster.js';
 import { classify, CATEGORY_IDS } from './classify.js';
 import { sourcesFor } from './sources.js';
 
-const POOL_TTL = { district: 60_000, state: 90_000, india: 300_000 }; // freshness of each pool; override all with FEED_TTL_SEC
+const POOL_TTL = { district: 30_000, state: 45_000, india: 90_000 }; // freshness of each pool; override all with FEED_TTL_SEC
 const BREAKER = { threshold: 3, baseMs: 5 * 60_000, maxMs: 30 * 60_000 };
 const MAX_AGE_HOURS = 24 * 7;
 
