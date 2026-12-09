@@ -118,7 +118,7 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
   // ---------- pools ----------
   async function loadPool(kind, districtId, lang) {
     const sources = sourcesFor({ kind, lang, districtId, region, googleBase: config.googleNewsBase, directEnabled: config.directFeeds });
-    const results = await mapLimit(sources, 6, fetchSource);
+    const results = await mapLimit(sources, 10, fetchSource);
     const ok = results.filter((r) => r.ok && !r.value.skipped);
     const failed = results.filter((r) => !r.ok).length;
     if (sources.length && ok.length === 0 && failed > 0) throw new Error(`all ${failed} sources failed for ${kind}:${districtId || '-'}:${lang}`);

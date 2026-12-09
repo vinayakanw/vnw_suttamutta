@@ -40,7 +40,13 @@ const server = http.createServer(handler);
 server.requestTimeout = 30_000;
 server.headersTimeout = 15_000;
 server.keepAliveTimeout = 65_000;
-server.listen(config.port, config.host, () => log('listening', { port: config.port, accounts: store?.kind || 'disabled', districts: region.districts.length, version: config.version }));
+server.listen(config.port, config.host, () => {
+  log('listening', { port: config.port, accounts: store?.kind || 'disabled', districts: region.districts.length, version: config.version });
+  setTimeout(() => {
+    engine.query({ scope: 'state', lang: 'en', limit: 25 }).catch(() => {});
+    engine.query({ scope: 'state', lang: 'kn', limit: 25 }).catch(() => {});
+  }, 0).unref();
+});
 
 const warmer = setInterval(() => engine.warm().catch(() => {}), config.warmIntervalMs);
 warmer.unref();
