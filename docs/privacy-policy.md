@@ -20,7 +20,7 @@ No advertising, no analytics SDKs, no tracking across apps, no selling or sharin
 Stories come from public news feeds. When you tap "Read at …" you leave Suttamutta for the publisher's website, which has its own policy. Phone notifications are delivered through Expo's push service and Apple/Google.
 
 ## Your choices
-Turn off notifications, clear stored stories (You → Offline data), sign out, or permanently delete your account in the app (**You → Delete account**, backed by `DELETE /api/v1/me`) or by contacting the maintainer (add your contact here). Deleting the app removes all on-device data.
+Turn off notifications, clear stored stories (You → Offline data), sign out, or permanently delete your account in the app (**You → Delete account**, backed by `DELETE /api/v1/me`) or by opening an issue on [GitHub](https://github.com/vinayakanw/vnw_suttamutta/issues). Deleting the app removes all on-device data.
 
 ## Children
 Suttamutta is a general-audience news app and is not directed at children under 13.
