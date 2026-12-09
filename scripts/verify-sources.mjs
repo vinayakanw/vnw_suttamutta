@@ -10,7 +10,7 @@ const fetcher = createFetcher({ userAgent: 'Suttamutta-verify/1.0', timeoutMs: 1
 const targets = [
   ...DIRECT_FEEDS.map((f) => ({ id: f.id, url: f.url, note: f.provenance })),
   { id: 'gnews-search-en', url: googleSearchUrl(base, '"Belagavi" when:1d', 'en'), note: 'district query (en)' },
-  { id: 'gnews-search-kn', url: googleSearchUrl(base, '"ಬೆಳಗಾವಿ" when:1d', 'kn'), note: 'district query (kn)' },
+  { id: 'gnews-search-kn', url: googleSearchUrl(base, '"ಬೆಳಗಾವಿ"', 'kn'), note: 'district query (kn)' },
   ...GOOGLE_TOPICS.slice(0, 2).map((t) => ({ id: `gnews-topic-${t.topic.toLowerCase()}`, url: googleTopicUrl(base, t.topic, 'en'), note: 'topic' })),
 ];
 
