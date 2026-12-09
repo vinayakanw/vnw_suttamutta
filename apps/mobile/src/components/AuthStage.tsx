@@ -1,42 +1,76 @@
-import React, { useState, type ReactNode } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import React, { type ReactNode } from 'react';
+import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AUTH_FRAME, coverRect } from '../lib/frame';
+import { flag } from '../theme/tokens';
+import { haptic } from '../lib/native';
 import { Column } from './Column';
 
 /**
- * Sign-in / sign-up stage: the form sits inside the white window of the torn-newspaper artwork. The window position is computed
- * from the image geometry for any screen size; if it cannot fit (extreme aspect ratios) a plain white page is used instead.
- * Strictly black and white by design.
+ * Sign-in / sign-up stage: warm crumpled-paper backdrop with a centered editorial masthead and scrollable card layout.
  */
 export function AuthStage({ children, onClose, closeLabel }: { children: ReactNode; onClose: () => void; closeLabel: string }) {
   const insets = useSafeAreaInsets();
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const win = size.w > 0 ? coverRect(AUTH_FRAME, size.w, size.h) : null;
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
-      <Column max={520} style={{ backgroundColor: '#FFFFFF' }}>
-        <View style={{ flex: 1 }} onLayout={(e) => { const { width, height } = e.nativeEvent.layout; setSize((p) => (p.w === width && p.h === height ? p : { w: width, h: height })); }}>
-          {win ? <Image source={require('../../assets/images/auth-frame.jpg')} style={{ position: 'absolute', left: 0, top: 0, width: size.w, height: size.h }} resizeMode="stretch" accessibilityIgnoresInvertColors /> : null}
-          {win ? (
-            <View style={{ position: 'absolute', left: win.x, top: win.y, width: win.w, height: win.h }}>
-              <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingVertical: 4 }}>{children}</ScrollView>
+    <View style={styles.root}>
+      <Image
+        source={require('../../assets/images/crumpled-paper.jpg')}
+        style={StyleSheet.absoluteFill}
+        resizeMode="cover"
+        fadeDuration={0}
+        accessibilityIgnoresInvertColors
+      />
+      <View style={[StyleSheet.absoluteFill, styles.veil]} pointerEvents="none" />
+
+      <Column max={460}>
+        <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
+          <View style={styles.spacer} />
+          <View style={styles.brandWrap}>
+            <Text style={styles.brand}>ಸುತ್ತಮುತ್ತ</Text>
+            <View style={styles.brandLine} accessibilityElementsHidden>
+              <View style={{ flex: 1, backgroundColor: flag.yellow }} />
+              <View style={{ flex: 1, backgroundColor: flag.red }} />
             </View>
-          ) : (
-            <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 24, paddingTop: insets.top + 64 }}>{children}</ScrollView>
-          )}
-          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={closeLabel} hitSlop={8}
-            style={[styles.close, { top: insets.top + 8 }]}>
-            <Ionicons name="close" size={22} color="#111111" />
+          </View>
+          <Pressable
+            onPress={() => { haptic(); onClose(); }}
+            accessibilityRole="button"
+            accessibilityLabel={closeLabel}
+            hitSlop={10}
+            style={({ pressed }) => [styles.close, pressed && { opacity: 0.65, transform: [{ scale: 0.94 }] }]}
+          >
+            <Ionicons name="close" size={20} color="#111111" />
           </Pressable>
         </View>
+
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 28 }]}
+          >
+            {children}
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Column>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  close: { position: 'absolute', right: 12, width: 40, height: 40, backgroundColor: '#FFFFFF', borderWidth: 1.5, borderColor: '#111111', alignItems: 'center', justifyContent: 'center' },
+  root: { flex: 1, backgroundColor: '#EAE4DC' },
+  veil: { backgroundColor: 'rgba(255, 252, 247, 0.36)' },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingBottom: 8 },
+  spacer: { width: 40 },
+  brandWrap: { alignItems: 'center' },
+  brand: { color: '#111111', fontSize: 24, fontWeight: '900' },
+  brandLine: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 3, width: '100%', flexDirection: 'row' },
+  close: {
+    width: 40, height: 40, borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: 'rgba(17,17,17,0.12)',
+    alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2,
+  },
+  scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 18, paddingTop: 10 },
 });

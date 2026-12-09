@@ -53,7 +53,7 @@ const en = {
   dataSaver: 'Data saver', dataSaverHint: 'Skip photos to save mobile data', hiddenSources: 'Hidden sources', hiddenSourcesCount: '{n} hidden',
   scopeHintDistrict: '{place} district: stories that mention it or its towns', scopeHintNearby: '{division}: {place} plus {n} neighbouring districts', scopeHintState: 'Everything across Karnataka', scopeHintIndia: 'National headlines',
   viewerPrev: 'Previous story', viewerNext: 'Next story', viewerClose: 'Close stories', viewerOf: '{i} of {n}', viewerHold: 'Hold to pause',
-  authKicker: 'Suttamutta · Members', authSubIn: 'Keep your district and language on every device.', authSubUp: 'Create a free account to keep your district and language on every device.', videoBadge: 'Video', soundOn: 'Sound on', soundOff: 'Sound off',
+  authKicker: 'Suttamutta · Members', authSubIn: 'Keep your district and language on every device.', authSubUp: 'Create a free account to keep your district and language on every device.', continueGuest: 'Continue as guest', showPassword: 'Show password', hidePassword: 'Hide password', videoBadge: 'Video', soundOn: 'Sound on', soundOff: 'Sound off',
   justNow: 'just now', minAgo: '{n} min ago', hrAgo: '{n} h ago', yesterday: 'yesterday', daysAgo: '{n} d ago',
   close: 'Close', cancel: 'Cancel', open: 'Open',
 };
@@ -110,7 +110,7 @@ const kn: Record<Key, string> = {
   dataSaver: 'ಡೇಟಾ ಉಳಿತಾಯ', dataSaverHint: 'ಫೋಟೋಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ', hiddenSources: 'ಮರೆಮಾಡಿದ ಮೂಲಗಳು', hiddenSourcesCount: '{n} ಮರೆಮಾಡಲಾಗಿದೆ',
   scopeHintDistrict: '{place} ಜಿಲ್ಲೆ: ಅದನ್ನು ಅಥವಾ ಅದರ ಪಟ್ಟಣಗಳನ್ನು ಉಲ್ಲೇಖಿಸುವ ಸುದ್ದಿ', scopeHintNearby: '{division}: {place} ಮತ್ತು {n} ನೆರೆಯ ಜಿಲ್ಲೆಗಳು', scopeHintState: 'ಇಡೀ ಕರ್ನಾಟಕದ ಸುದ್ದಿ', scopeHintIndia: 'ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿ',
   viewerPrev: 'ಹಿಂದಿನ ಸುದ್ದಿ', viewerNext: 'ಮುಂದಿನ ಸುದ್ದಿ', viewerClose: 'ಸ್ಟೋರಿಗಳನ್ನು ಮುಚ್ಚಿ', viewerOf: '{n} ರಲ್ಲಿ {i}', viewerHold: 'ನಿಲ್ಲಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ',
-  authKicker: 'ಸುತ್ತಮುತ್ತ · ಸದಸ್ಯರು', authSubIn: 'ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ನಿಮ್ಮ ಜಿಲ್ಲೆ ಮತ್ತು ಭಾಷೆ ಉಳಿಸಿ.', authSubUp: 'ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ನಿಮ್ಮ ಜಿಲ್ಲೆ ಮತ್ತು ಭಾಷೆ ಉಳಿಸಲು ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ.', videoBadge: 'ವೀಡಿಯೊ', soundOn: 'ಧ್ವನಿ ಆನ್', soundOff: 'ಧ್ವನಿ ಆಫ್',
+  authKicker: 'ಸುತ್ತಮುತ್ತ · ಸದಸ್ಯರು', authSubIn: 'ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ನಿಮ್ಮ ಜಿಲ್ಲೆ ಮತ್ತು ಭಾಷೆ ಉಳಿಸಿ.', authSubUp: 'ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ನಿಮ್ಮ ಜಿಲ್ಲೆ ಮತ್ತು ಭಾಷೆ ಉಳಿಸಲು ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ.', continueGuest: 'ಅತಿಥಿಯಾಗಿ ಮುಂದುವರಿಸಿ', showPassword: 'ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ', hidePassword: 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ', videoBadge: 'ವೀಡಿಯೊ', soundOn: 'ಧ್ವನಿ ಆನ್', soundOff: 'ಧ್ವನಿ ಆಫ್',
   justNow: 'ಈಗಷ್ಟೇ', minAgo: '{n} ನಿಮಿಷ ಹಿಂದೆ', hrAgo: '{n} ಗಂಟೆ ಹಿಂದೆ', yesterday: 'ನಿನ್ನೆ', daysAgo: '{n} ದಿನ ಹಿಂದೆ',
   close: 'ಮುಚ್ಚಿ', cancel: 'ರದ್ದುಮಾಡಿ', open: 'ತೆರೆಯಿರಿ',
 };
