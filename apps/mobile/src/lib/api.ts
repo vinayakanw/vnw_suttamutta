@@ -54,6 +54,7 @@ export const api = {
   login: (email: string, password: string) => request<{ token: string; user: User }>('/api/v1/auth/login', { method: 'POST', body: { email, password } }),
   signup: (b: { name: string; email: string; password: string; districtId?: string | null; language?: Lang }) => request<{ token: string; user: User }>('/api/v1/auth/signup', { method: 'POST', body: b }),
   story: (id: string) => request<{ story: Story }>(`/api/v1/stories/${encodeURIComponent(id)}`, { timeoutMs: 10000 }),
+  summarize: (text: string) => request<{ summary: string; aiGenerated: boolean; method: string }>('/api/v1/summarize', { method: 'POST', body: { text }, timeoutMs: 12000 }),
   registerDevice: (b: { token: string; districtId: string | null; language: Lang; prefs: { categories: string[]; breakingOnly: boolean; quietHours: boolean; tzOffsetMin: number } }) => request<void>('/api/v1/devices', { method: 'PUT', body: b }),
   unregisterDevice: (token: string) => request<void>('/api/v1/devices', { method: 'DELETE', body: { token } }),
   me: (token: string) => request<{ user: User }>('/api/v1/me', { token }),
