@@ -1,11 +1,11 @@
 # Data sources
 
-The API reads configured public RSS/Atom feeds and Google News RSS searches in
-English and Kannada. It shows the headline, publisher, publisher timestamp,
-optional short description or image supplied by a feed, and a link back. The
-news feed does not scrape publisher article pages. Set `USER_AGENT` to
-identify the project to publishers; conditional requests are used when
-supported.
+The API reads configured public RSS/Atom feeds, official YouTube channel Atom
+feeds, and Google News RSS searches in English and Kannada. It shows the
+headline, publisher, publisher timestamp, optional short description, image, or
+video supplied by a feed, and a link back. The news feed does not scrape
+publisher article pages. Set `USER_AGENT` to identify the project to publishers;
+conditional requests are used when supported.
 
 ## Adding a source
 
@@ -23,7 +23,8 @@ supported.
 
 `GET /api/v1/sources` shows source health observed by the running API. A source
 that fails repeatedly is skipped temporarily with backoff.
-`provenance: 'unverified'` marks a feed whose URL still needs confirmation.
+`provenance` is `'verified'`, `'legacy-working'`, or `'unverified'` (for a newly
+added feed whose URL still needs confirmation).
 
 ## Removal requests
 

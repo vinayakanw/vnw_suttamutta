@@ -39,9 +39,7 @@ Code: `src/lib/routing.ts`, `src/lib/storyCache.ts`, `src/hooks/useStory.ts`,
 4. One notification per device per tick, maximum 4 per hour; dead tokens
    reported by Expo are removed.
 
-Device registrations and notification history are held in memory. An API
-restart clears them; a configured mobile provider registers again when the
-app next starts.
+When `MONGODB_URI` is configured, registered devices and their preferences persist in MongoDB and are restored on server startup; without `MONGODB_URI`, registrations stay in memory. Per-tick deduplication and hourly send-cap logs are kept in memory.
 
 ## Enabling phone notifications (optional)
 

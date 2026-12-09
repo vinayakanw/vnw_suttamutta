@@ -24,8 +24,13 @@ Copy-Item apps\api\.env.example apps\api\.env
 ```
 
 The API loads `apps/api/.env` when present. The news feed does not require a
-database. Without `MONGODB_URI`, development accounts are held in memory and
-are lost when the API restarts.
+database. Without `MONGODB_URI`, development accounts and push registrations
+are held in memory and reset when the API restarts. Set `MONGODB_URI` (e.g. a
+MongoDB Atlas `mongodb+srv://.../<db_name>` string) and a 32+ character
+`AUTH_SECRET` in `apps/api/.env` to persist accounts and device tokens.
+
+*(On Windows PowerShell, use `npm.cmd` instead of `npm` if execution policy
+blocks `npm.ps1`.)*
 
 ## Run the app
 
@@ -37,7 +42,9 @@ $env:EXPO_PUBLIC_API_URL = "http://<COMPUTER-LAN-IP>:5000"
 npx expo start --lan
 ```
 
-Replace `<COMPUTER-LAN-IP>` with the computer's LAN IPv4 address. Connect the
+You can also store `EXPO_PUBLIC_API_URL=http://<COMPUTER-LAN-IP>:5000` in
+`apps/mobile/.env` (copy from `apps/mobile/.env.example`) instead of exporting it
+on every terminal session. Replace `<COMPUTER-LAN-IP>` with the computer's LAN IPv4 address. Connect the
 phone and computer to the same Wi-Fi network and scan the QR code with Expo
 Go. `localhost` will not work from a physical phone; use the computer's LAN
 address or your deployed API URL. Allow Node.js through the Windows firewall

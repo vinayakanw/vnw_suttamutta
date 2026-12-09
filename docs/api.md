@@ -50,7 +50,7 @@ One story from recently composed feeds (used for notification deep links).
 ## Push devices (optional; `capabilities.push`)
 
 - `PUT /api/v1/devices` `{ token (Expo push token), districtId?, language?, prefs: { categories[], breakingOnly, quietHours, tzOffsetMin } }` → `204`
-- `DELETE /api/v1/devices` `{ token }` → `204`. `501` if the server runs without push.
+- `DELETE /api/v1/devices` `{ token }` → `204`. `501` if the server runs without push. Device registrations persist in MongoDB when `MONGODB_URI` is configured.
 
 ## Reference data
 
@@ -65,8 +65,7 @@ One story from recently composed feeds (used for notification deep links).
 - `POST /api/v1/auth/signup` `{ name, email, password (8–128), districtId?, language? }` → `201 { token, user }`
 - `POST /api/v1/auth/login` `{ email, password }` → `{ token, user }`
 - `GET /api/v1/me` (Bearer token) · `PATCH /api/v1/me` `{ name?, districtId?, language? }`
-
-There is currently no account-deletion endpoint.
+- `DELETE /api/v1/me` (Bearer token) → `204` (permanently deletes the authenticated account)
 
 ## Summaries
 

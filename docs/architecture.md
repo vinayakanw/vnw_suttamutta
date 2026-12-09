@@ -1,13 +1,13 @@
 # Architecture
 
 ```
- Publishers' RSS feeds ─┐                                  ┌────────────── Mobile app (Expo / React Native) ──────────────┐
- Google News RSS (en/kn)┤   ┌──────────── API (Node) ─────┐ │ FeedProvider: on-device store + sync + real-time polling      │
- (district + topic      ├──▶│ fetch → parse → classify →  │▶│ ConnectivityProvider: probes API reachability                │
-  queries)              │   │ geo-tag → cluster → rank    │ │ Library: likes/saved (offline) · Settings · Auth (optional)  │
-                        │   │ SWR cache · circuit breakers│ │ Screens: Home · Reels · Explore · Saved · You · Story        │
- MongoDB (optional) ────┘   └─────────────────────────────┘ └──────────────────────────────────────────────────────────────┘
-   user accounts only             Optional: summarizer service (Flask)
+ RSS / YouTube Atom feeds ─┐                                ┌────────────── Mobile app (Expo / React Native) ──────────────┐
+ Google News RSS (en/kn) ──┤   ┌──────────── API (Node) ─────┐ │ FeedProvider: on-device store + sync + real-time polling      │
+ (district + topic queries)├──▶│ fetch → parse → classify →  │▶│ ConnectivityProvider: probes API reachability                │
+                           │   │ geo-tag → cluster → rank    │ │ Library: likes/saved (offline) · Settings · Auth (optional)  │
+                           │   │ SWR cache · circuit breakers│ │ Screens: Home · Reels · Explore · Saved · You · Story        │
+ MongoDB (optional) ───────┘   └─────────────────────────────┘ └──────────────────────────────────────────────────────────────┘
+  accounts & push devices         Optional: summarizer service (Flask)
 ```
 
 ## Repository layout
@@ -24,7 +24,7 @@
 1. **Pools.** A *pool* is a set of sources for one scope: `district:<id>`, `state:karnataka`, `india`, per language. Each pool is cached with
    stale-while-revalidate (`lib/cache.js`): fresh ≤ 60 s (district) / 90 s (Karnataka) / 5 min (India); served instantly while stale for up to 20 min and refreshed in the background;
    if refresh fails the last good data is served and labelled stale. Concurrent identical requests share one fetch. A warm-up timer refreshes recently used pools.
-2. **Sources.** Google News RSS gives district- and town-level queries in English and Kannada; direct publisher feeds (`sources.js`) add richer text and images.
+2. **Sources.** Google News RSS gives district- and town-level queries in English and Kannada; direct publisher feeds (`sources.js`), including official YouTube channel Atom feeds for video reels, add richer text, images, and videos.
    Per-source health and a circuit breaker back off from failing feeds (3 failures → 5 min, doubling to 30 min). Conditional GET (ETag / Last-Modified) saves bandwidth.
 3. **Normalise.** Parse tolerant RSS/Atom, decode entities, validate dates, drop invalid items, never invent fields.
 4. **Classify** (keyword rules, EN + KN) and **geo-tag** (`regions.js`: district/town/alias matching with longest-match-wins and ambiguity guards).

@@ -14,3 +14,4 @@
 | CI "Data checks" fails | A region file is invalid, topic lists differ, or the hard-coded-content audit finds a match | Read the failure and run `npm run check:data` locally |
 | `npm ci` fails in `apps/mobile` | Lockfile is out of sync after changing dependencies | Run `npm install` and commit the updated `package-lock.json` |
 | Login says accounts are not enabled | Production server has no configured MongoDB account store | Set `MONGODB_URI`, or use the app as a guest |
+| API fails to connect to MongoDB Atlas | Wrong DB credentials, missing `mongoose` install, IP not allowlisted, or ISP blocks DNS SRV | Run `npm --prefix apps/api install`, allow your IP (`0.0.0.0/0` for Render) in Atlas Network Access, or set `DNS_SERVERS=8.8.8.8` |
