@@ -10,7 +10,7 @@ import { useSettings } from './settings';
 export interface Banner { story: Story; extra: number; key: number }
 interface Ctx { banner: Banner | null; notify: (fresh: Story[]) => void; dismiss: () => void }
 const AlertsCtx = createContext<Ctx | null>(null);
-const SHOW_MS = 7000;
+const SHOW_MS = 10_000;
 
 /** In-app new-story alerts. The feed calls notify() with stories that just arrived; the user's preferences decide what is shown. */
 export function AlertsProvider({ children }: { children: React.ReactNode }) {

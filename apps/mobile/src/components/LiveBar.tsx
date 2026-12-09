@@ -88,19 +88,45 @@ export function LiveBar() {
   );
 }
 
-/** Floating "↑ 5 NEW STORIES" bar: new stories wait here instead of shoving the feed under your thumb. */
+const PILL_AUTO_HIDE_MS = 10_000;
+
+/** Floating "↑ 5 NEW STORIES" bar: auto-hides after 10s or when closed, and refreshes when more arrive. */
 export function NewPill({ count, onPress, top = 8 }: { count: number; onPress: () => void; top?: number }) {
   const c = useTheme();
   const t = useT();
+  const [hidden, setHidden] = useState(false);
+  const prevCount = useRef(0);
   const y = useRef(new Animated.Value(-60)).current;
-  useEffect(() => { Animated.spring(y, { toValue: count > 0 ? 0 : -60, friction: 8, useNativeDriver: true }).start(); }, [count, y]);
-  if (count === 0) return null;
+
+  useEffect(() => {
+    if (count > 0 && count !== prevCount.current) setHidden(false);
+    prevCount.current = count;
+  }, [count]);
+
+  const visible = count > 0 && !hidden;
+
+  useEffect(() => {
+    Animated.spring(y, { toValue: visible ? 0 : -60, friction: 8, useNativeDriver: true }).start();
+  }, [visible, y]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const timer = setTimeout(() => setHidden(true), PILL_AUTO_HIDE_MS);
+    return () => clearTimeout(timer);
+  }, [visible, count]);
+
+  if (!visible) return null;
   return (
     <Animated.View style={[styles.pillWrap, { top, transform: [{ translateY: y }] }]} pointerEvents="box-none">
-      <Pressable onPress={onPress} accessibilityRole="button" style={[styles.pill, { backgroundColor: c.brand }]}>
-        <Ionicons name="arrow-up" size={15} color={c.onBrand} />
-        <Text style={{ color: c.onBrand, fontWeight: '800', fontSize: 13.5 }}>{count === 1 ? t('newStory') : t('newStories', { n: count })}</Text>
-      </Pressable>
+      <View style={[styles.pill, { backgroundColor: c.brand }]}>
+        <Pressable onPress={onPress} accessibilityRole="button" style={styles.pillMain}>
+          <Ionicons name="arrow-up" size={15} color={c.onBrand} />
+          <Text style={{ color: c.onBrand, fontWeight: '800', fontSize: 13.5 }}>{count === 1 ? t('newStory') : t('newStories', { n: count })}</Text>
+        </Pressable>
+        <Pressable onPress={() => setHidden(true)} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('close')} style={styles.pillClose}>
+          <Ionicons name="close" size={15} color={c.onBrand} />
+        </Pressable>
+      </View>
     </Animated.View>
   );
 }
@@ -141,7 +167,9 @@ const styles = StyleSheet.create({
   place: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth * 2, flexShrink: 1, maxWidth: 185 },
   live: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   pillWrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 20 },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 11, borderRadius: radius.md, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 6 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 16, paddingRight: 10, paddingVertical: 9, borderRadius: radius.md, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 6 },
+  pillMain: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  pillClose: { width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
   tabs: { flexDirection: 'row', gap: space.lg, paddingHorizontal: space.lg },
   tabsSpread: { gap: 0, justifyContent: 'space-between' },
   tab: { paddingTop: 8 },

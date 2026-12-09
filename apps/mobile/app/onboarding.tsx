@@ -17,7 +17,7 @@ export default function Onboarding() {
   const [picked, setPicked] = useState<string | null>(district);
 
   const finish = (id: string | null) => {
-    update({ onboarded: true, district: id, scope: id ? 'district' : 'state' });
+    update({ onboarded: true, district: id, scope: 'state' });
     router.replace('/');
   };
 

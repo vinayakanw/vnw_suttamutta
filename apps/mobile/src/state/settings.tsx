@@ -42,7 +42,7 @@ export function SettingsProvider({ children, initial }: { children: React.ReactN
   useEffect(() => {
     if (loaded.current) return;
     readJson<Settings | null>('settings', null).then((s) => {
-      if (s) setState({ ...DEFAULTS, ...s, filters: { ...DEFAULT_FILTERS, ...s.filters }, notifications: { ...DEFAULT_NOTIFICATIONS, ...s.notifications } });
+      if (s) setState({ ...DEFAULTS, ...s, scope: 'state', filters: { ...DEFAULT_FILTERS, ...s.filters }, notifications: { ...DEFAULT_NOTIFICATIONS, ...s.notifications } });
       loaded.current = true; setReady(true);
     });
   }, []);

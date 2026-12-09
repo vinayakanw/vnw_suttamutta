@@ -28,7 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const adopt = useCallback((u: User) => {
     syncedRef.current = { districtId: u.districtId, language: u.language };
     setUser(u); writeJson('user', u);
-    settings.update({ language: u.language, ...(u.districtId ? { district: u.districtId, scope: 'district' as const, onboarded: true } : {}) });
+    settings.update({ language: u.language, scope: 'state' as const, ...(u.districtId ? { district: u.districtId, onboarded: true } : {}) });
   }, [settings]);
 
   useEffect(() => {

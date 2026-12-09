@@ -87,7 +87,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: c.bg }}>
       <Column>
-        <NewPill count={feed.pendingCount} onPress={showPending} top={8} />
+        <NewPill count={feed.pendingCount} onPress={showPending} top={52} />
         <FlatList
           ref={listRef}
           data={stories}

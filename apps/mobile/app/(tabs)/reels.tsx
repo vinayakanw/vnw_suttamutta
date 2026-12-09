@@ -96,7 +96,7 @@ export default function ReelsScreen() {
           </Pressable>
         ) : null}
       </View>
-      <NewPill count={feed.pendingCount} onPress={showPending} top={insets.top + 52} />
+      <NewPill count={feed.pendingCount} onPress={showPending} top={insets.top + 78} />
 
       </View>
       </Column>
