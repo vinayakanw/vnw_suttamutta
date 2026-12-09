@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useTheme } from '../state/settings';
+import { useSettings, useTheme } from '../state/settings';
 import { sourceColor, space } from '../theme/tokens';
 import { haptic } from '../lib/native';
 import { initials } from '../lib/text';
@@ -14,6 +14,7 @@ export interface Ring { key: string; label: string; unseen: boolean; count: numb
  */
 export const StoriesRail = memo(function StoriesRail({ rings }: { rings: Ring[] }) {
   const c = useTheme();
+  const { dataSaver } = useSettings();
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
       {rings.map((r) => (
@@ -22,7 +23,7 @@ export const StoriesRail = memo(function StoriesRail({ rings }: { rings: Ring[] 
             <View style={[styles.inner, { borderColor: r.unseen ? c.accent : 'transparent', backgroundColor: c.surfaceAlt }]}>
               {(() => {
                 const mono = <View style={[styles.photo, { backgroundColor: sourceColor(r.monogram), alignItems: 'center', justifyContent: 'center' }]}><Text style={styles.mono}>{initials(r.monogram)}</Text></View>;
-                return r.photo ? <SafeThumb uri={r.photo} style={styles.photo} resizeMode="cover" fallback={mono} /> : mono;
+                return r.photo && !dataSaver ? <SafeThumb uri={r.photo} style={styles.photo} resizeMode="cover" fallback={mono} /> : mono;
               })()}
             </View>
             {r.unseen && r.count > 0 ? (

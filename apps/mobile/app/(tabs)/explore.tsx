@@ -14,13 +14,14 @@ import { districts, districtsByDivision, getDistrict } from '../../src/data/regi
 import { useConnectivity } from '../../src/state/connectivity';
 import { useFeed } from '../../src/state/feed';
 import { useLibrary } from '../../src/state/library';
-import { useSettings, useT, useTheme } from '../../src/state/settings';
+import { useFs, useSettings, useT, useTheme } from '../../src/state/settings';
 import { Chip, EmptyState, Kicker, SafeThumb, ScreenTitle } from '../../src/components/ui';
 import { Column } from '../../src/components/Column';
 import { font, space, radius } from '../../src/theme/tokens';
 
 const Row = memo(function Row({ story, onPress, rank }: { story: Story; onPress: () => void; rank?: number }) {
   const c = useTheme();
+  const fs = useFs();
   const { language, dataSaver } = useSettings();
   const place = getDistrict(story.geo.districtIds[0]);
   const meta = `${categoryLabel(story.category, language)}${place ? ` · ${language === 'kn' ? place.nameKn : place.name}` : ''}`;
@@ -29,7 +30,7 @@ const Row = memo(function Row({ story, onPress, rank }: { story: Story; onPress:
       {rank ? <Text style={{ color: rank <= 3 ? c.brand : c.textFaint, fontFamily: font.serif, fontSize: 24, fontWeight: '900', width: 28 }}>{rank}</Text> : null}
       <View style={{ flex: 1 }}>
         <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase', marginBottom: 3 }} numberOfLines={1}>{meta}</Text>
-        <Text style={{ color: c.text, fontSize: 16.5, fontWeight: '800', lineHeight: 22, fontFamily: story.language === 'kn' ? undefined : font.serif }} numberOfLines={3}>{story.title}</Text>
+        <Text style={{ color: c.text, fontSize: fs(16.5), fontWeight: '800', lineHeight: fs(22), fontFamily: story.language === 'kn' ? undefined : font.serif }} numberOfLines={3}>{story.title}</Text>
         <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 5 }} numberOfLines={1}>
           {story.source.name} · {timeAgo(story.publishedAt, language)}
         </Text>
@@ -43,7 +44,7 @@ export default function ExploreScreen() {
   const c = useTheme();
   const t = useT();
   const router = useRouter();
-  const { district, language, filters, update } = useSettings();
+  const { district, language, filters, mutedSources, update } = useSettings();
   const { online } = useConnectivity();
   const { stories } = useFeed();
   const { saved } = useLibrary();
@@ -94,12 +95,21 @@ export default function ExploreScreen() {
 
   const results = useMemo(() => {
     if (query.length < 2) return [];
-    const local = filterStories(mergeStories(stories, saved), { category: null, windowHours: 168, sources: [], sort: 'latest', lang: 'all', q: query });
-    return mergeStories(local, remote);
-  }, [query, stories, saved, remote]);
+    const local = filterStories(mergeStories(stories, saved), { category: null, windowHours: 168, sources: [], sort: 'latest', lang: 'all', q: query, muted: mutedSources });
+    const muted = new Set(mutedSources);
+    return mergeStories(local, remote.filter((s) => !muted.has(s.source.id)));
+  }, [query, stories, saved, remote, mutedSources]);
 
-  const localTrending = useMemo(() => rankImportant(stories, { districtId: district, hours: 24, limit: 8 }).map((r) => r.story), [stories, district]);
-  const trending = remoteTrending.length ? remoteTrending : localTrending;
+  const visibleStories = useMemo(() => {
+    const muted = new Set(mutedSources);
+    return stories.filter((s) => !muted.has(s.source.id));
+  }, [stories, mutedSources]);
+  const localTrending = useMemo(() => rankImportant(visibleStories, { districtId: district, hours: 24, limit: 8 }).map((r) => r.story), [visibleStories, district]);
+  const trending = useMemo(() => {
+    const muted = new Set(mutedSources);
+    const list = remoteTrending.length ? remoteTrending.filter((s) => !muted.has(s.source.id)) : localTrending;
+    return list.length ? list : localTrending;
+  }, [remoteTrending, localTrending, mutedSources]);
 
   const open = useCallback((s: Story) => {
     rememberStory(s);

@@ -7,6 +7,7 @@ import { useT, useTheme } from '../../src/state/settings';
 import { StoryCard } from '../../src/components/StoryCard';
 import { Column } from '../../src/components/Column';
 import { EmptyState, ScreenTitle } from '../../src/components/ui';
+import { space } from '../../src/theme/tokens';
 
 export default function SavedScreen() {
   const c = useTheme();
@@ -22,6 +23,7 @@ export default function SavedScreen() {
           keyExtractor={(s) => s.id}
           renderItem={({ item }) => <StoryCard story={item} onOpen={(s) => router.push({ pathname: '/story/[id]', params: { id: s.id } })} />}
           ListEmptyComponent={<EmptyState icon="bookmark-outline" title={t('savedEmptyTitle')} hint={t('savedEmptyHint')} />}
+          contentContainerStyle={{ paddingBottom: space.xxl }}
           showsVerticalScrollIndicator={false}
         />
       </Column>
