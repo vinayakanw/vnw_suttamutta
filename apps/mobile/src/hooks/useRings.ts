@@ -35,14 +35,23 @@ export function useRingData(): RingData[] {
   }, [stories, ringSeenAt, filters, district, language, mutedSources]);
 }
 
-/** Rings for the home screen rail (thumbnail = the newest real photo in that ring). */
+/** Rings for the home screen rail (thumbnail = the newest distinct real photo in that ring). */
 export function useRings(onOpen: (key: string) => void): Ring[] {
   const data = useRingData();
   const { dataSaver } = useSettings();
-  return useMemo(() => data.map((r) => ({
-    key: r.key, label: r.label, unseen: r.unseen > 0, count: r.unseen,
-    photo: dataSaver ? null : r.stories.find((s) => s.image)?.image ?? null,
-    monogram: r.stories[0]?.source.name ?? r.label,
-    onPress: () => onOpen(r.key),
-  })), [data, onOpen, dataSaver]);
+  return useMemo(() => {
+    const used = new Set<string>();
+    return data.map((r) => {
+      let photo: string | null = null;
+      if (!dataSaver) {
+        photo = r.stories.find((s) => s.image && !used.has(s.image))?.image ?? r.stories.find((s) => s.image)?.image ?? null;
+        if (photo) used.add(photo);
+      }
+      return {
+        key: r.key, label: r.label, unseen: r.unseen > 0, count: r.unseen, photo,
+        monogram: r.stories[0]?.source.name ?? r.label,
+        onPress: () => onOpen(r.key),
+      };
+    });
+  }, [data, onOpen, dataSaver]);
 }

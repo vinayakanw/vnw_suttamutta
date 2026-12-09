@@ -29,7 +29,7 @@ export const StoriesRail = memo(function StoriesRail({ rings }: { rings: Ring[] 
               <View style={[styles.count, { backgroundColor: c.brand, borderColor: c.bg }]}><Text style={styles.countText}>{r.count > 99 ? '99+' : r.count}</Text></View>
             ) : null}
           </View>
-          <Text style={{ color: r.unseen ? c.text : c.textMuted, fontSize: 12, fontWeight: r.unseen ? '700' : '500', maxWidth: 76 }} numberOfLines={1}>{r.label}</Text>
+          <Text style={{ color: r.unseen ? c.text : c.textMuted, fontSize: 11.5, fontWeight: r.unseen ? '700' : '500', maxWidth: 82, textAlign: 'center' }} numberOfLines={2}>{r.label}</Text>
         </Pressable>
       ))}
     </ScrollView>
@@ -38,7 +38,7 @@ export const StoriesRail = memo(function StoriesRail({ rings }: { rings: Ring[] 
 
 const styles = StyleSheet.create({
   row: { paddingHorizontal: space.lg, gap: 14, paddingVertical: space.sm },
-  item: { alignItems: 'center', gap: 6, width: 78 },
+  item: { alignItems: 'center', gap: 6, width: 84 },
   outer: { width: 72, height: 72, borderRadius: 36, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center' },
   inner: { width: 62, height: 62, borderRadius: 31, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   photo: { width: 54, height: 54, borderRadius: 27, overflow: 'hidden' },
