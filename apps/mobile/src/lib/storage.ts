@@ -1,5 +1,6 @@
 // Safe, versioned persistence. Every read is try/caught: corrupted storage must never crash the app.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
 const NS = 'sm:v1:';
@@ -34,14 +35,12 @@ export async function countCachedStories(): Promise<number> {
 export async function getToken(): Promise<string | null> {
   try {
     if (Platform.OS === 'web') return await AsyncStorage.getItem(NS + 'token');
-    const SecureStore = await import('expo-secure-store');
     return await SecureStore.getItemAsync('sm_token');
   } catch { return null; }
 }
 export async function setToken(token: string | null): Promise<void> {
   try {
     if (Platform.OS === 'web') { token ? await AsyncStorage.setItem(NS + 'token', token) : await AsyncStorage.removeItem(NS + 'token'); return; }
-    const SecureStore = await import('expo-secure-store');
     token ? await SecureStore.setItemAsync('sm_token', token) : await SecureStore.deleteItemAsync('sm_token');
   } catch { /* ignore */ }
 }
