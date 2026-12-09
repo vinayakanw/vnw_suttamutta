@@ -43,7 +43,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
   return (
     <AuthStage onClose={() => router.back()} closeLabel={t('close')}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ paddingHorizontal: 6 }}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ width: '100%', paddingHorizontal: 2 }}>
         <Text style={styles.kicker}>{t('authKicker')}</Text>
         <View style={styles.rule} />
         <Text style={styles.title}>{login ? t('signIn') : t('signUp')}</Text>
@@ -69,10 +69,10 @@ const styles = StyleSheet.create({
   rule: { height: 2, width: 38, backgroundColor: INK, marginTop: 8 },
   title: { color: INK, fontSize: 30, fontWeight: '900', letterSpacing: -0.6, fontFamily: 'Georgia', marginTop: 8 },
   sub: { color: GRAY, fontSize: 13, lineHeight: 18, marginTop: 4 },
-  input: { color: INK, fontSize: 16, paddingVertical: 7, paddingHorizontal: 0, borderBottomWidth: 1.5, borderBottomColor: FIELD },
+  input: { color: INK, fontSize: 16, paddingVertical: 9, paddingHorizontal: 0, borderBottomWidth: 1.5, borderBottomColor: FIELD, width: '100%' },
   hint: { color: GRAY, fontSize: 11.5, marginTop: 4 },
-  error: { marginTop: 10, padding: 8, backgroundColor: '#EFEFEF', borderLeftWidth: 3, borderLeftColor: INK },
+  error: { marginTop: 12, padding: 10, backgroundColor: '#EFEFEF', borderLeftWidth: 3, borderLeftColor: INK, width: '100%' },
   errorText: { color: INK, fontSize: 13, fontWeight: '700' },
-  button: { marginTop: 14, backgroundColor: INK, paddingVertical: 13, alignItems: 'center', justifyContent: 'center', borderRadius: 2, minHeight: 46 },
-  buttonText: { color: '#FFFFFF', fontSize: 14.5, fontWeight: '800', letterSpacing: 0.6 },
+  button: { marginTop: 18, backgroundColor: INK, paddingVertical: 15, alignItems: 'center', justifyContent: 'center', borderRadius: 4, minHeight: 50, width: '100%' },
+  buttonText: { color: '#FFFFFF', fontSize: 15.5, fontWeight: '800', letterSpacing: 0.6 },
 });
