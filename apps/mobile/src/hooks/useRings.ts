@@ -3,8 +3,7 @@ import type { Ring } from '../components/StoriesRail';
 import { CATEGORY_LIST } from '../lib/categories';
 import { useFeed } from '../state/feed';
 import { useLibrary } from '../state/library';
-import { useSettings } from '../state/settings';
-import { getDistrict, districtName } from '../data/regions';
+import { useSettings, useT } from '../state/settings';
 import { filterStories } from '../lib/merge';
 import type { CategoryId, Story } from '../types';
 
@@ -12,18 +11,19 @@ export interface RingData { key: string; label: string; category: CategoryId | n
 
 const MAX_PER_RING = 15;
 
-/** Rings = "your place" plus one per topic that has stories right now. All values come from the live (or saved) feed. */
+/** Rings = "Top Stories" plus one per topic that has stories right now. All values come from the live (or saved) feed. */
 export function useRingData(): RingData[] {
+  const t = useT();
   const { stories } = useFeed();
   const { ringSeenAt } = useLibrary();
-  const { filters, district, language, mutedSources } = useSettings();
+  const { filters, language, mutedSources } = useSettings();
 
   return useMemo(() => {
     const inWindow = filterStories(stories, { ...filters, category: null, sources: [], sort: 'latest', muted: mutedSources });
     const unseen = (list: Story[], key: string) => list.filter((s) => Date.parse(s.publishedAt) > (ringSeenAt[key] ?? 0)).length;
     const all: RingData = {
       key: 'all', category: null, stories: inWindow.slice(0, MAX_PER_RING), unseen: unseen(inWindow, 'all'),
-      label: district ? districtName(getDistrict(district), language) : language === 'kn' ? 'ಕರ್ನಾಟಕ' : 'Karnataka',
+      label: t('editionTop'),
     };
     const topics: RingData[] = [];
     for (const c of CATEGORY_LIST) {
@@ -32,7 +32,7 @@ export function useRingData(): RingData[] {
     }
     topics.sort((a, b) => Number(b.unseen > 0) - Number(a.unseen > 0) || b.unseen - a.unseen);
     return all.stories.length ? [all, ...topics] : topics;
-  }, [stories, ringSeenAt, filters, district, language, mutedSources]);
+  }, [stories, ringSeenAt, filters, language, mutedSources, t]);
 }
 
 /** Rings for the home screen rail (thumbnail = the newest distinct real photo in that ring). */

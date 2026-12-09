@@ -38,7 +38,7 @@ const en = {
   notifTopics: 'Alert me about', notifBreaking: 'Widely reported only', notifBreakingHint: 'Only stories reported by 3 or more outlets.',
   notifHaptic: 'Vibrate', notifQuiet: 'Quiet hours', notifQuietHint: 'No alerts from 10 pm to 7 am.',
   notifPush: 'Notify me when the app is closed', notifPushHint: 'Sends phone notifications for the topics you chose.',
-  notifNewIn: 'New in {place}', notifMore: '+{n} more', editionTop: 'Top stories', filtersShort: 'Filters', sections: 'Sections', inBrief: 'Today in {place}',
+  notifNewIn: 'New in {place}', notifMore: '+{n} more', editionTop: 'Top Stories', filtersShort: 'Filters', sections: 'Sections', inBrief: 'Today in {place}',
   mustKnow: 'Must-know today', mustKnowHint: 'The biggest stories of the last 24 hours', trending: 'Trending now',
   shareBriefing: 'Share today’s list', reportStory: 'Report a problem with this story', importantOnly: 'Important news only', importantOnlyHint: 'Stories confirmed by 3 or more outlets, and weather warnings.',
   privacy: 'Privacy policy', textSize: 'Text size', sizeNormal: 'Normal', sizeLarge: 'Large', sizeXL: 'Extra large', storyNotFound: 'This story is no longer available', storyLoading: 'Opening story…',
