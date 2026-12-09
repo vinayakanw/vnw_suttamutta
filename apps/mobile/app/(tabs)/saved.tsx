@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLibrary } from '../../src/state/library';
@@ -24,6 +24,7 @@ export default function SavedScreen() {
           renderItem={({ item }) => <StoryCard story={item} onOpen={(s) => router.push({ pathname: '/story/[id]', params: { id: s.id } })} />}
           ListEmptyComponent={<EmptyState icon="bookmark-outline" title={t('savedEmptyTitle')} hint={t('savedEmptyHint')} />}
           contentContainerStyle={{ paddingBottom: space.xxl }}
+          removeClippedSubviews={Platform.OS === 'android'}
           showsVerticalScrollIndicator={false}
         />
       </Column>

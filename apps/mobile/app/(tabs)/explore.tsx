@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -183,6 +183,7 @@ export default function ExploreScreen() {
           ListHeaderComponent={query.length >= 2 ? searchHeader : browse}
           ListEmptyComponent={query.length >= 2 && !searching && !matchingDistricts.length ? <EmptyState icon="search" title={t('noStories')} hint={t('noStoriesHint')} /> : undefined}
           contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xxl }}
+          removeClippedSubviews={Platform.OS === 'android'}
           keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}
         />
       </Column>

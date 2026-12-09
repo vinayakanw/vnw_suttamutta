@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Platform, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -99,9 +99,10 @@ export default function HomeScreen() {
           onEndReached={feed.hasMore ? feed.loadMore : undefined}
           onEndReachedThreshold={0.6}
           initialNumToRender={5}
-          maxToRenderPerBatch={5}
+          maxToRenderPerBatch={6}
           updateCellsBatchingPeriod={25}
-          windowSize={5}
+          windowSize={7}
+          removeClippedSubviews={Platform.OS === 'android'}
           showsVerticalScrollIndicator={false}
           ListFooterComponent={stories.length > 0 && !feed.hasMore ? (
             <Text style={{ color: c.textFaint, textAlign: 'center', paddingVertical: space.xl, fontSize: 13, fontWeight: '600' }}>{t('caughtUp')}</Text>

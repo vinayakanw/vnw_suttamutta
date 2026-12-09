@@ -40,7 +40,7 @@ const qs = (q: FeedQuery) => {
 };
 
 export const api = {
-  feed: (q: FeedQuery) => request<FeedResponse>(`/api/v1/feed?${qs(q)}`),
+  feed: (q: FeedQuery) => request<FeedResponse>(`/api/v1/feed?${qs(q)}`, { timeoutMs: 25000 }),
   trending: (district: string | null, lang: Lang | 'all', limit = 8) => {
     const p = new URLSearchParams({ scope: 'state', lang, window: '24h', limit: String(limit) });
     if (district) p.set('district', district);
@@ -48,7 +48,7 @@ export const api = {
   },
   updates: (q: FeedQuery, since: string) => request<UpdatesResponse>(`/api/v1/feed/updates?${qs({ ...q, limit: undefined, offset: undefined })}&since=${encodeURIComponent(since)}`, { timeoutMs: 8000 }),
   /** Reachability probe used by the connectivity monitor (tiny response, short timeout). */
-  ping: () => request<{ status: string }>('/healthz', { timeoutMs: 6000 }),
+  ping: () => request<{ status: string }>('/healthz', { timeoutMs: 5000 }),
   meta: () => request<{ capabilities: { accounts: boolean; summarize: boolean } }>('/api/v1/meta', { timeoutMs: 8000 }),
   sources: () => request<{ sources: SourceHealth[] }>('/api/v1/sources', { timeoutMs: 10000 }),
   login: (email: string, password: string) => request<{ token: string; user: User }>('/api/v1/auth/login', { method: 'POST', body: { email, password } }),

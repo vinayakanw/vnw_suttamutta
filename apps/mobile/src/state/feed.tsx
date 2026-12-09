@@ -4,6 +4,7 @@ import type { Scope, Story } from '../types';
 import { api, ApiError, NetworkError, type FeedQuery } from '../lib/api';
 import { findNew, filterStories, latestPublishedAt, mergeStories } from '../lib/merge';
 import { readJson, writeJson } from '../lib/storage';
+import { districts, getDistrict } from '../data/regions';
 import { useAlerts } from './alerts';
 import { useConnectivity } from './connectivity';
 import { useSettings } from './settings';
@@ -30,7 +31,7 @@ const FeedCtx = createContext<Ctx | null>(null);
 interface Cached { items: Story[]; syncAt: number }
 
 export function FeedProvider({ children }: { children: React.ReactNode }) {
-  const { district, scope: wanted, filters } = useSettings();
+  const { ready: settingsReady, district, scope: wanted, filters } = useSettings();
   const conn = useConnectivity();
   const { notify } = useAlerts();
 
@@ -88,7 +89,9 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       }
       setStories(nextVisible);
       setLastSyncAt(now); setServerStatus(res.status); setFromCacheOnly(false); setStatus('ready');
-      persist(mergeStories(nextVisible, apply || visible.length === 0 ? [] : [...pendingRef.current, ...fresh], now), now, startedFor);
+      if (apply || visible.length === 0 || fresh.length > 0) {
+        persist(mergeStories(nextVisible, apply || visible.length === 0 ? [] : [...pendingRef.current, ...fresh], now), now, startedFor);
+      }
     } catch (e) {
       if (startedFor !== keyRef.current) return;
       if (e instanceof NetworkError) conn.report(false);
@@ -101,23 +104,37 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
     }
   }, [query, conn, notify]);
 
-  // 1) Scope/district/language changed: show the saved copy instantly, then sync.
+  // 1) Scope/district/language changed: wait for settings, show saved copy instantly, then sync if needed.
   useEffect(() => {
+    if (!settingsReady) return;
     let cancelled = false;
     setStories([]); setPending([]); setStatus('loading'); setNextOffset(null); setFromCacheOnly(true); setLastSyncAt(null);
     (async () => {
-      const cached = await readJson<Cached | null>(`feed:${key}`, null);
+      let cached = await readJson<Cached | null>(`feed:${key}`, null);
       if (cancelled) return;
-      if (cached?.items?.length) {
+      if (!cached?.items?.length && district && (scope === 'district' || scope === 'nearby')) {
+        const stateCached = await readJson<Cached | null>(`feed:${district}|state|${lang}`, null) ?? await readJson<Cached | null>(`feed:-|state|${lang}`, null);
+        if (cancelled) return;
+        if (stateCached?.items?.length) {
+          const d = getDistrict(district);
+          const nearIds = d ? new Set(districts.filter((x) => x.division === d.division).map((x) => x.id)) : null;
+          const derived = stateCached.items.filter((s) =>
+            scope === 'district' ? s.geo.districtIds.includes(district) : !!nearIds && s.geo.districtIds.some((id) => nearIds.has(id)),
+          );
+          if (derived.length) cached = { items: derived, syncAt: stateCached.syncAt };
+        }
+      }
+      const hasLocal = !!cached?.items?.length;
+      if (hasLocal && cached) {
         setStories(mergeStories(cached.items, [])); // also drops anything older than 7 days
         setLastSyncAt(cached.syncAt); setStatus('ready');
       }
       busy.current = false;
-      sync({ apply: true });
+      if (conn.online || !hasLocal) sync({ apply: true });
     })();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, settingsReady]);
 
   // 2) While active and online, check for updates every 30 seconds.
   useEffect(() => {
