@@ -40,7 +40,16 @@
     "primaryColor": "#111111",
     "extra": {
       "repoUrl": "https://github.com/vinayakanw/vnw_suttamutta",
-      "apiUrl": "https://suttamutta-api.onrender.com"
-    }
+      "apiUrl": "https://suttamutta-api.onrender.com",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "46e26b12-b20c-40f5-a95a-0721d7eb7ce2"
+      }
+    },
+    "owner": "vinayakanw"
   }
 }
