@@ -60,7 +60,7 @@ export function DistrictSheet({ visible, onClose, selected, onSelect }: { visibl
   const t = useT();
   return (
     <Sheet visible={visible} onClose={onClose} title={t('chooseDistrict')} tall>
-      <View style={{ height: 520 }}><DistrictList selected={selected} onSelect={(id) => { onSelect(id); onClose(); }} /></View>
+      <View style={{ height: 480, flexShrink: 1 }}><DistrictList selected={selected} onSelect={(id) => { onSelect(id); onClose(); }} /></View>
     </Sheet>
   );
 }

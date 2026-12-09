@@ -8,6 +8,7 @@ import { useConnectivity } from '../../src/state/connectivity';
 import { useLibrary } from '../../src/state/library';
 import { useFs, useSettings, useT, useTheme } from '../../src/state/settings';
 import { StoryCover } from '../../src/components/StoryCover';
+import { BrandWordmark } from '../../src/components/LiveBar';
 import { Chip, EmptyState, IconButton, Kicker, PrimaryButton, Rule } from '../../src/components/ui';
 import { Column } from '../../src/components/Column';
 import { api } from '../../src/lib/api';
@@ -108,7 +109,7 @@ export default function StoryScreen() {
       </Column>
       <View style={[styles.top, { paddingTop: insets.top + 4, backgroundColor: c.bg, borderColor: c.border }]}>
         <IconButton icon="close" label={t('close')} onPress={() => router.back()} />
-        <Text style={{ color: c.text, fontSize: 19, fontWeight: '900', letterSpacing: -0.5 }}>Suttamutta</Text>
+        <BrandWordmark size={19} />
         <IconButton icon="share-outline" label={t('share')} onPress={() => shareStory(story)} />
       </View>
     </View>

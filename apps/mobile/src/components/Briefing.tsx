@@ -6,7 +6,7 @@ import { findAlert } from '../lib/insights';
 import { rankImportant } from '../lib/importance';
 import { shareBriefing } from '../lib/native';
 import { timeAgo } from '../lib/time';
-import { useSettings, useT, useTheme } from '../state/settings';
+import { useFs, useSettings, useT, useTheme } from '../state/settings';
 import { districtName, getDistrict } from '../data/regions';
 import { font, radius, space } from '../theme/tokens';
 import { StoryCover } from './StoryCover';
@@ -16,6 +16,7 @@ import { SafeThumb } from './ui';
 export const Briefing = memo(function Briefing({ stories, onOpen }: { stories: Story[]; onOpen: (s: Story) => void }) {
   const t = useT();
   const c = useTheme();
+  const fs = useFs();
   const { language, district, dataSaver } = useSettings();
   const ranked = rankImportant(stories, { districtId: district, hours: 24, limit: 3 }).filter((r) => r.reasons.length > 0 || r.score > 6);
   if (ranked.length < 2) return null;
@@ -36,14 +37,14 @@ export const Briefing = memo(function Briefing({ stories, onOpen }: { stories: S
 
       <Pressable onPress={() => onOpen(lead)} accessibilityRole="button" accessibilityLabel={lead.title} style={styles.lead}>
         {lead.image && !dataSaver ? <StoryCover story={lead} style={{ aspectRatio: 1.6, borderRadius: radius.sm }} /> : null}
-        <Text style={{ color: c.text, fontSize: 19, lineHeight: 25, fontWeight: '800', marginTop: lead.image && !dataSaver ? 10 : 0, fontFamily: serif(lead) }}>{lead.title}</Text>
+        <Text style={{ color: c.text, fontSize: fs(19), lineHeight: fs(25), fontWeight: '800', marginTop: lead.image && !dataSaver ? 10 : 0, fontFamily: serif(lead) }}>{lead.title}</Text>
         <Text style={{ color: c.textMuted, fontSize: 12.5, marginTop: 5 }}>{lead.source.name} · {timeAgo(lead.publishedAt, language)}</Text>
       </Pressable>
 
       {rest.map((s) => (
         <Pressable key={s.id} onPress={() => onOpen(s)} accessibilityRole="button" accessibilityLabel={s.title} style={[styles.row, { borderTopColor: c.border }]}>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: c.text, fontSize: 15.5, lineHeight: 21, fontWeight: '700', fontFamily: serif(s) }} numberOfLines={3}>{s.title}</Text>
+            <Text style={{ color: c.text, fontSize: fs(15.5), lineHeight: fs(21), fontWeight: '700', fontFamily: serif(s) }} numberOfLines={3}>{s.title}</Text>
             <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 4 }}>{s.source.name} · {timeAgo(s.publishedAt, language)}</Text>
           </View>
           {s.image && !dataSaver ? <SafeThumb uri={s.image} style={[styles.thumb, { backgroundColor: c.surfaceAlt }]} /> : null}
@@ -59,6 +60,7 @@ const dismissedAlerts = new Set<string>();
 /** Heads-up for a fresh weather/safety warning in the user's area: auto-hides after 10s or on close. */
 export const AlertBanner = memo(function AlertBanner({ stories, onOpen }: { stories: Story[]; onOpen: (s: Story) => void }) {
   const t = useT();
+  const fs = useFs();
   const { language } = useSettings();
   const alert = findAlert(stories);
   const [, setTick] = useState(0);
@@ -84,7 +86,7 @@ export const AlertBanner = memo(function AlertBanner({ stories, onOpen }: { stor
         <View style={styles.alertIcon}><Ionicons name="warning" size={20} color="#fff" /></View>
         <View style={{ flex: 1 }}>
           <Text style={styles.alertKicker}>{language === 'kn' ? 'ಎಚ್ಚರಿಕೆ · ಹವಾಮಾನ' : 'HEADS-UP · WEATHER'}</Text>
-          <Text style={styles.alertTitle} numberOfLines={2}>{alert.title}</Text>
+          <Text style={[styles.alertTitle, { fontSize: fs(15.5), lineHeight: fs(20) }]} numberOfLines={2}>{alert.title}</Text>
           <Text style={styles.alertMeta}>{alert.source.name} · {timeAgo(alert.publishedAt, language)}</Text>
         </View>
       </Pressable>
