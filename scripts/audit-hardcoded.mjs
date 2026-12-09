@@ -24,7 +24,7 @@ for (const d of dirs) walk(path.join(root, d));
 
 const hits = [];
 for (const f of files) {
-  const rel = path.relative(root, f);
+  const rel = path.relative(root, f).replace(/\\/g, '/');
   if (skip.some((r) => r.test(rel))) continue;
   fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // comments are documentation, not content
