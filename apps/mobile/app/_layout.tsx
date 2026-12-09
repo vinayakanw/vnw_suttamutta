@@ -33,6 +33,7 @@ function Shell() {
         <Stack.Screen name="story/[id]" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="viewer/[ring]" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="report" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="privacy" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
       </Stack>
       <NotificationBanner />
       {!splashDone ? <AnimatedSplash onDone={() => setSplashDone(true)} /> : null}
