@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Platform, ScrollView, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import type { SourceHealth, ThemeMode } from '../../src/types';
 import { api } from '../../src/lib/api';
@@ -12,7 +13,7 @@ import { getDistrict, districtName } from '../../src/data/regions';
 import { useAuth } from '../../src/state/auth';
 import { useConnectivity } from '../../src/state/connectivity';
 import { useSettings, useT, useTheme } from '../../src/state/settings';
-import { Avatar, Chip, Kicker, PrimaryButton, ScreenTitle, SettingRow, Sheet } from '../../src/components/ui';
+import { Avatar, Chip, Kicker, PrimaryButton, ScreenTitle, SettingRow, Sheet, type IconName } from '../../src/components/ui';
 import { DistrictSheet } from '../../src/components/DistrictPicker';
 import { Column } from '../../src/components/Column';
 import { space, radius } from '../../src/theme/tokens';
@@ -69,7 +70,26 @@ export default function YouScreen() {
   const themes: [ThemeMode, 'themeSystem' | 'themeLight' | 'themeDark'][] = [['system', 'themeSystem'], ['light', 'themeLight'], ['dark', 'themeDark']];
   const sizes: [0 | 1 | 2, 'sizeNormal' | 'sizeLarge' | 'sizeXL'][] = [[0, 'sizeNormal'], [1, 'sizeLarge'], [2, 'sizeXL']];
   const toggleTopic = (id: (typeof CATEGORY_LIST)[number]['id']) => s.setNotifications({ categories: n.categories.includes(id) ? n.categories.filter((x) => x !== id) : [...n.categories, id] });
-  const sw = (value: boolean, onChange: (v: boolean) => void, label: string) => <Switch value={value} onValueChange={onChange} trackColor={{ true: c.text, false: c.border }} thumbColor={c.bg} accessibilityLabel={label} />;
+  const sw = (value: boolean, onChange: (v: boolean) => void, label: string) => (
+    <Switch
+      value={value}
+      onValueChange={onChange}
+      trackColor={{ true: c.brand, false: c.isDark ? '#3A3A3C' : '#D1D1D6' }}
+      thumbColor="#FFFFFF"
+      ios_backgroundColor={c.isDark ? '#3A3A3C' : '#D1D1D6'}
+      accessibilityLabel={label}
+    />
+  );
+  const segChipStyle = { flex: 1, justifyContent: 'center' as const, paddingHorizontal: 6 };
+  const rowHeader = (icon: IconName, title: string, rightText?: string) => (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+      <View style={{ width: 34, height: 34, borderRadius: radius.md, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name={icon} size={18} color={c.text} />
+      </View>
+      <Text style={{ color: c.text, fontSize: 16, fontWeight: '600', flex: 1 }}>{title}</Text>
+      {rightText ? <Text style={{ color: c.textMuted, fontSize: 13, fontWeight: '600' }}>{rightText}</Text> : null}
+    </View>
+  );
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: c.bg }}>
@@ -102,9 +122,9 @@ export default function YouScreen() {
           <SettingRow icon="notifications-outline" label={t('notifEnabled')} value={t('notifEnabledHint')} right={sw(n.enabled, (v) => s.setNotifications({ enabled: v }), t('notifEnabled'))} />
           {n.enabled ? (
             <View>
-              <View style={{ paddingVertical: 14, gap: 10 }}>
-                <Text style={{ color: c.text, fontSize: 16, fontWeight: '600' }}>{t('notifTopics')}</Text>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              <View style={{ paddingVertical: 14, gap: 12, borderBottomWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
+                {rowHeader('pricetags-outline', t('notifTopics'), n.categories.length === 0 ? t('all') : String(n.categories.length))}
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: space.md, borderRadius: radius.md, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
                   <Chip small label={t('all')} active={n.categories.length === 0} onPress={() => s.setNotifications({ categories: [] })} />
                   {CATEGORY_LIST.map((x) => <Chip key={x.id} small label={x[s.language]} active={n.categories.includes(x.id)} onPress={() => toggleTopic(x.id)} />)}
                 </View>
@@ -119,16 +139,24 @@ export default function YouScreen() {
           <Kicker color={c.text} style={{ marginTop: space.xl }}>{t('tabYou')}</Kicker>
           <View style={{ height: 2, backgroundColor: c.border, marginTop: 4 }} />
           <SettingRow icon="location-outline" label={t('yourDistrict')} value={districtName(getDistrict(s.district), s.language)} onPress={() => setDistrictOpen(true)} />
-          <View style={{ paddingVertical: 14, gap: 10 }}>
-            <Text style={{ color: c.text, fontSize: 16, fontWeight: '600' }}>{t('language')}</Text>
+          <View style={{ paddingVertical: 14, gap: 12, borderBottomWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
+            {rowHeader('language-outline', t('language'))}
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Chip label="English" active={s.language === 'en'} onPress={() => s.update({ language: 'en' })} />
-              <Chip label="ಕನ್ನಡ" active={s.language === 'kn'} onPress={() => s.update({ language: 'kn' })} />
+              <Chip label="English" active={s.language === 'en'} onPress={() => s.update({ language: 'en' })} style={segChipStyle} />
+              <Chip label="ಕನ್ನಡ" active={s.language === 'kn'} onPress={() => s.update({ language: 'kn' })} style={segChipStyle} />
             </View>
-            <Text style={{ color: c.text, fontSize: 16, fontWeight: '600', marginTop: 8 }}>{t('theme')}</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{themes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.theme === id} onPress={() => s.update({ theme: id })} />)}</View>
-            <Text style={{ color: c.text, fontSize: 16, fontWeight: '600', marginTop: 8 }}>{t('textSize')}</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{sizes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.textScale === id} onPress={() => s.update({ textScale: id })} />)}</View>
+          </View>
+          <View style={{ paddingVertical: 14, gap: 12, borderBottomWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
+            {rowHeader('contrast-outline', t('theme'))}
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {themes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.theme === id} onPress={() => s.update({ theme: id })} style={segChipStyle} />)}
+            </View>
+          </View>
+          <View style={{ paddingVertical: 14, gap: 12, borderBottomWidth: StyleSheet.hairlineWidth * 2, borderColor: c.border }}>
+            {rowHeader('text-outline', t('textSize'))}
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {sizes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.textScale === id} onPress={() => s.update({ textScale: id })} style={segChipStyle} />)}
+            </View>
           </View>
           <SettingRow icon="cellular-outline" label={t('dataSaver')} value={t('dataSaverHint')} right={sw(s.dataSaver, (v) => s.update({ dataSaver: v }), t('dataSaver'))} />
           {s.mutedSources.length ? <SettingRow icon="eye-off-outline" label={t('hiddenSources')} value={t('hiddenSourcesCount', { n: s.mutedSources.length })} onPress={() => s.update({ mutedSources: [] })} right={<Text style={{ color: c.brand, fontWeight: '800' }}>{t('reset')}</Text>} /> : null}

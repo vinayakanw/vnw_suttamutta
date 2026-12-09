@@ -40,13 +40,13 @@ export function Rule({ thick, color, style }: { thick?: boolean; color?: string;
   return <View style={[{ height: thick ? 2 : StyleSheet.hairlineWidth * 2, backgroundColor: color ?? c.border }, style]} />;
 }
 
-export const Chip = memo(function Chip({ label: text, icon, active, onPress, small, dot }: { label: string; icon?: IconName; active?: boolean; onPress?: () => void; small?: boolean; dot?: boolean }) {
+export const Chip = memo(function Chip({ label: text, icon, active, onPress, small, dot, style }: { label: string; icon?: IconName; active?: boolean; onPress?: () => void; small?: boolean; dot?: boolean; style?: StyleProp<ViewStyle> }) {
   const c = useTheme();
   return (
     <Pressable
       accessibilityRole="button" accessibilityState={{ selected: !!active }} accessibilityLabel={text}
       onPress={() => { haptic(); onPress?.(); }} disabled={!onPress}
-      style={[styles.chip, small && { paddingVertical: 5, paddingHorizontal: 9 }, { backgroundColor: active ? c.text : c.surface, borderColor: active ? c.text : c.border }]}
+      style={[styles.chip, small && { paddingVertical: 5, paddingHorizontal: 9 }, { backgroundColor: active ? c.text : c.surface, borderColor: active ? c.text : c.border }, style]}
     >
       {icon ? <Ionicons name={icon} size={small ? 12 : 14} color={active ? c.bg : c.textMuted} /> : null}
       <Text style={{ color: active ? c.bg : c.text, fontWeight: '700', fontSize: small ? 12 : 13 }} numberOfLines={1}>{text}</Text>
