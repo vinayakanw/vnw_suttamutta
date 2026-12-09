@@ -46,6 +46,10 @@ server.listen(config.port, config.host, () => {
     engine.query({ scope: 'state', lang: 'en', limit: 25 }).catch(() => {});
     engine.query({ scope: 'state', lang: 'kn', limit: 25 }).catch(() => {});
   }, 0).unref();
+  setTimeout(() => {
+    engine.query({ scope: 'india', lang: 'en', limit: 25 }).catch(() => {});
+    engine.query({ scope: 'india', lang: 'kn', limit: 25 }).catch(() => {});
+  }, 2000).unref();
 });
 
 const warmer = setInterval(() => engine.warm().catch(() => {}), config.warmIntervalMs);

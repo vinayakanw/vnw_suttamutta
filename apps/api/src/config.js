@@ -28,13 +28,13 @@ export function loadConfig(env = process.env) {
     googleNewsBase: (env.GOOGLE_NEWS_BASE || 'https://news.google.com').replace(/\/$/, ''),
     directFeeds: bool(env.DIRECT_FEEDS, true),
     userAgent: env.USER_AGENT || 'Suttamutta/1.0 (open-source news aggregator)',
-    fetchTimeoutMs: int(env.FETCH_TIMEOUT_MS, 7000),
+    fetchTimeoutMs: int(env.FETCH_TIMEOUT_MS, 6000),
     summarizerUrl: (env.SUMMARIZER_URL || '').replace(/\/$/, ''),
     rateLimit: { windowMs: 60_000, max: int(env.RATE_LIMIT_PER_MIN, 120), authMax: int(env.AUTH_RATE_LIMIT_PER_MIN, 10) },
     poolTtlMs: env.FEED_TTL_SEC ? int(env.FEED_TTL_SEC, 90) * 1000 : null, // null = per-pool defaults (district 60 s, Karnataka 90 s, India 5 min)
     pushEnabled: bool(env.PUSH_ENABLED, true),
     pushIntervalMs: int(env.PUSH_INTERVAL_SEC, 60) * 1000,
-    warmIntervalMs: int(env.WARM_INTERVAL_SEC, 90) * 1000,
+    warmIntervalMs: int(env.WARM_INTERVAL_SEC, 45) * 1000,
     dnsServers: (env.DNS_SERVERS || '').split(',').map((s) => s.trim()).filter(Boolean),
     regionsPath: env.REGIONS_PATH || '',
   };

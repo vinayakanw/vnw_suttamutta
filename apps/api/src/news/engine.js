@@ -118,7 +118,7 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
   // ---------- pools ----------
   async function loadPool(kind, districtId, lang) {
     const sources = sourcesFor({ kind, lang, districtId, region, googleBase: config.googleNewsBase, directEnabled: config.directFeeds });
-    const results = await mapLimit(sources, 10, fetchSource);
+    const results = await mapLimit(sources, 16, fetchSource);
     const ok = results.filter((r) => r.ok && !r.value.skipped);
     const failed = results.filter((r) => !r.ok).length;
     if (sources.length && ok.length === 0 && failed > 0) throw new Error(`all ${failed} sources failed for ${kind}:${districtId || '-'}:${lang}`);
@@ -298,7 +298,7 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
       const loader = loaders.get(key);
       if (loader) {
         const [, kind] = key.split(':');
-        await poolCache.get(key, loader, { ttlMs: ttlFor(kind), staleMs: 20 * 60_000 }).catch(() => {});
+        await poolCache.get(key, loader, { ttlMs: Math.round(ttlFor(kind) * 0.7), staleMs: 20 * 60_000 }).catch(() => {});
       }
     }
   }
