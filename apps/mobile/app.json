@@ -14,7 +14,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#111111"
+        "backgroundColor": "#FFFFFF"
       },
       "package": "com.suttamutta.app"
     },
