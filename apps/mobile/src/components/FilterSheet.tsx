@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { ScrollView, View } from 'react-native';
 import type { Story } from '../types';
 import { DEFAULT_FILTERS, useSettings, useT } from '../state/settings';
@@ -9,17 +9,9 @@ import { space } from '../theme/tokens';
 const WINDOWS = [{ h: 1, k: 'last1h' }, { h: 6, k: 'last6h' }, { h: 24, k: 'last24h' }, { h: 72, k: 'last3d' }, { h: 168, k: 'last7d' }] as const;
 
 /** Filters apply live as you tap; the button shows how many stories match right now. */
-export function FilterSheet({ visible, onClose, stories, resultCount }: { visible: boolean; onClose: () => void; stories: Story[]; resultCount: number }) {
+export function FilterSheet({ visible, onClose, resultCount }: { visible: boolean; onClose: () => void; stories?: Story[]; resultCount: number }) {
   const t = useT();
   const { language, filters, setFilters, resetFilters } = useSettings();
-
-  const topSources = useMemo(() => {
-    const m = new Map<string, { id: string; name: string; n: number }>();
-    for (const s of stories) { const e = m.get(s.source.id) ?? { id: s.source.id, name: s.source.name, n: 0 }; e.n++; m.set(s.source.id, e); }
-    return [...m.values()].sort((a, b) => b.n - a.n).slice(0, 14);
-  }, [stories]);
-
-  const toggleSource = (id: string) => setFilters({ sources: filters.sources.includes(id) ? filters.sources.filter((x) => x !== id) : [...filters.sources, id] });
   const dirty = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
   return (
@@ -41,11 +33,6 @@ export function FilterSheet({ visible, onClose, stories, resultCount }: { visibl
           <Chip label={t('sortLatest')} active={filters.sort === 'latest'} onPress={() => setFilters({ sort: 'latest' })} />
           <Chip label={t('sortTop')} active={filters.sort === 'top'} onPress={() => setFilters({ sort: 'top' })} />
         </Section>
-        {topSources.length > 0 ? (
-          <Section title={t('sourcesLbl')}>
-            {topSources.map((s) => <Chip key={s.id} label={`${s.name} · ${s.n}`} active={filters.sources.includes(s.id)} onPress={() => toggleSource(s.id)} small />)}
-          </Section>
-        ) : null}
       </ScrollView>
       <View style={{ flexDirection: 'row', gap: space.sm, paddingTop: space.sm }}>
         {dirty ? <PrimaryButton label={t('reset')} tone="neutral" onPress={resetFilters} style={{ flex: 1 }} /> : null}

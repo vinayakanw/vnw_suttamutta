@@ -15,7 +15,7 @@ import { StoryCover } from './StoryCover';
 import { HeartBurst, type HeartBurstHandle } from './HeartBurst';
 import { useDoubleTap } from './useDoubleTap';
 
-interface Props { story: Story; onOpen: (s: Story) => void; onSources?: (s: Story) => void; lead?: boolean }
+interface Props { story: Story; onOpen: (s: Story) => void; lead?: boolean }
 
 /** A news post: source and place, photo (only if the publisher supplied one), actions, serif headline, summary, link to the original. */
 export const StoryCard = memo(function StoryCard({ story, onOpen, lead = false }: Props) {
