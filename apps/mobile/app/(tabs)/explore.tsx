@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,7 +15,7 @@ import { useConnectivity } from '../../src/state/connectivity';
 import { useFeed } from '../../src/state/feed';
 import { useLibrary } from '../../src/state/library';
 import { useSettings, useT, useTheme } from '../../src/state/settings';
-import { Chip, EmptyState, Kicker, ScreenTitle } from '../../src/components/ui';
+import { Chip, EmptyState, Kicker, SafeThumb, ScreenTitle } from '../../src/components/ui';
 import { Column } from '../../src/components/Column';
 import { font, space, radius } from '../../src/theme/tokens';
 
@@ -37,7 +37,7 @@ const Row = memo(function Row({ story, onPress, rank }: { story: Story; onPress:
           {multi ? ` · ${t('sourcesN', { n: story.coverage.count })}` : ''}
         </Text>
       </View>
-      {story.image && !dataSaver ? <Image source={{ uri: story.image }} style={[styles.thumb, { backgroundColor: c.surfaceAlt }]} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+      {story.image && !dataSaver ? <SafeThumb uri={story.image} style={[styles.thumb, { backgroundColor: c.surfaceAlt }]} /> : null}
     </Pressable>
   );
 });

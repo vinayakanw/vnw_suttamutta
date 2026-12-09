@@ -1,9 +1,10 @@
 import React, { memo } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../state/settings';
 import { sourceColor, space } from '../theme/tokens';
 import { haptic } from '../lib/native';
 import { initials } from '../lib/text';
+import { SafeThumb } from './ui';
 
 export interface Ring { key: string; label: string; unseen: boolean; count: number; photo: string | null; monogram: string; onPress: () => void }
 
@@ -19,8 +20,10 @@ export const StoriesRail = memo(function StoriesRail({ rings }: { rings: Ring[] 
         <Pressable key={r.key} onPress={() => { haptic(); r.onPress(); }} accessibilityRole="button" accessibilityLabel={`${r.label}${r.unseen ? ', new' : ''}`} style={styles.item}>
           <View style={[styles.outer, { borderColor: r.unseen ? c.brand : c.border }]}>
             <View style={[styles.inner, { borderColor: r.unseen ? c.accent : 'transparent', backgroundColor: c.surfaceAlt }]}>
-              {r.photo ? <Image source={{ uri: r.photo }} style={styles.photo} resizeMode="cover" accessibilityIgnoresInvertColors />
-                : <View style={[styles.photo, { backgroundColor: sourceColor(r.monogram), alignItems: 'center', justifyContent: 'center' }]}><Text style={styles.mono}>{initials(r.monogram)}</Text></View>}
+              {(() => {
+                const mono = <View style={[styles.photo, { backgroundColor: sourceColor(r.monogram), alignItems: 'center', justifyContent: 'center' }]}><Text style={styles.mono}>{initials(r.monogram)}</Text></View>;
+                return r.photo ? <SafeThumb uri={r.photo} style={styles.photo} resizeMode="cover" fallback={mono} /> : mono;
+              })()}
             </View>
             {r.unseen && r.count > 0 ? (
               <View style={[styles.count, { backgroundColor: c.brand, borderColor: c.bg }]}><Text style={styles.countText}>{r.count > 99 ? '99+' : r.count}</Text></View>

@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { Story } from '../types';
 import { findAlert } from '../lib/insights';
@@ -10,6 +10,7 @@ import { useSettings, useT, useTheme } from '../state/settings';
 import { districtName, getDistrict } from '../data/regions';
 import { font, radius, space } from '../theme/tokens';
 import { StoryCover } from './StoryCover';
+import { SafeThumb } from './ui';
 
 /** "Must-know today": the biggest stories of the last 24 hours. One lead with its photo, then compact rows. Just headline, source and time. */
 export const Briefing = memo(function Briefing({ stories, onOpen }: { stories: Story[]; onOpen: (s: Story) => void }) {
@@ -45,7 +46,7 @@ export const Briefing = memo(function Briefing({ stories, onOpen }: { stories: S
             <Text style={{ color: c.text, fontSize: 15.5, lineHeight: 21, fontWeight: '700', fontFamily: serif(s) }} numberOfLines={3}>{s.title}</Text>
             <Text style={{ color: c.textMuted, fontSize: 12, marginTop: 4 }}>{s.source.name} · {timeAgo(s.publishedAt, language)}</Text>
           </View>
-          {s.image && !dataSaver ? <Image source={{ uri: s.image }} style={styles.thumb} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+          {s.image && !dataSaver ? <SafeThumb uri={s.image} style={[styles.thumb, { backgroundColor: c.surfaceAlt }]} /> : null}
         </Pressable>
       ))}
     </View>

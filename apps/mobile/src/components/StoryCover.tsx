@@ -35,10 +35,11 @@ export const StoryCover = memo(function StoryCover({ story, style, big = false }
   if (story.image && !failed && !dataSaver) {
     return (
       <View style={[styles.fill, { backgroundColor: bg }, style, !big && ratio != null && { aspectRatio: ratio }]}>
+        {big ? <Gradient from={sourceColor(story.source.name)} to="#111111" /> : null}
         <Image
           source={{ uri: story.image }}
           style={big ? styles.bigImg : styles.img}
-          resizeMode={big ? 'cover' : 'contain'}
+          resizeMode="contain"
           onLoad={(e) => {
             if (big || !story.image) return;
             const src = e.nativeEvent?.source;

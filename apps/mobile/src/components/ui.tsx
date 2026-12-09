@@ -1,5 +1,5 @@
-import React, { memo, type ReactNode } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import React, { memo, useEffect, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Text, View, type ImageStyle, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSettings, useT, useTheme } from '../state/settings';
@@ -16,6 +16,16 @@ export const Avatar = memo(function Avatar({ name, size = 34 }: { name: string; 
       <Text style={{ color: '#fff', fontWeight: '800', fontSize: size * 0.36 }}>{initials(name)}</Text>
     </View>
   );
+});
+
+/** Safe thumbnail image that falls back cleanly (never renders a broken image box) and avoids cropping by default. */
+export const SafeThumb = memo(function SafeThumb({ uri, style, resizeMode = 'contain', fallback = null }: {
+  uri: string; style?: StyleProp<ImageStyle>; resizeMode?: 'contain' | 'cover'; fallback?: ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [uri]);
+  if (failed) return <>{fallback}</>;
+  return <Image source={{ uri }} style={style} resizeMode={resizeMode} onError={() => setFailed(true)} accessibilityIgnoresInvertColors />;
 });
 
 /** Small uppercase label ("kicker"). */
