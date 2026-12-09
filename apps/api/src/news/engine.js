@@ -32,6 +32,7 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
   const ttlFor = (kind) => config.poolTtlMs ?? POOL_TTL[kind];
   const poolCache = new SwrCache({ ttlMs: 90_000, staleMs: 20 * 60_000, hardMaxMs: 24 * 3_600_000, max: 300, now });
   const health = new Map();
+  const sourceItems = new Map();
   const loaders = new Map();
   const composeMemo = new Map();
 
@@ -52,7 +53,9 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
       const entries = parseFeed(text);
       st.ok = true; st.lastOkAt = new Date(now()).toISOString(); st.consecutiveFailures = 0; st.nextTryAt = 0;
       st.lastItems = entries.length; st.lastLatencyMs = now() - t0; st.lastError = null;
-      return { items: entries.map((e) => toItem(e, src)).filter(Boolean), skipped: false };
+      const items = entries.map((e) => toItem(e, src)).filter(Boolean);
+      sourceItems.set(src.id, { items, at: now() });
+      return { items, skipped: false };
     } catch (err) {
       st.ok = false; st.lastErrorAt = new Date(now()).toISOString(); st.lastError = String(err.message || err).slice(0, 120);
       st.consecutiveFailures += 1; st.lastLatencyMs = now() - t0;
@@ -119,7 +122,12 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
     const ok = results.filter((r) => r.ok && !r.value.skipped);
     const failed = results.filter((r) => !r.ok).length;
     if (sources.length && ok.length === 0 && failed > 0) throw new Error(`all ${failed} sources failed for ${kind}:${districtId || '-'}:${lang}`);
-    const items = ok.flatMap((r) => r.value.items.map((it) => ({ ...it, pool: kind })));
+    const items = results.flatMap((r, idx) => {
+      if (r.ok && !r.value.skipped) return r.value.items.map((it) => ({ ...it, pool: kind }));
+      const cached = sourceItems.get(sources[idx].id);
+      if (cached && now() - cached.at < 6 * 3_600_000) return cached.items.map((it) => ({ ...it, pool: kind }));
+      return [];
+    });
     return { items, sourcesOk: ok.length, sourcesFailed: failed, total: sources.length };
   }
 

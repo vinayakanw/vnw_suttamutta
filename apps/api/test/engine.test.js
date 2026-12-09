@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startUpstream, makeEngine, standardHandler } from './helpers.js';
+import http from 'node:http';
+import { startUpstream, makeEngine, standardHandler, gItem, rss, region } from './helpers.js';
 
 test('district feed returns only stories that really mention the district', async () => {
   const up = await startUpstream(standardHandler);
@@ -121,4 +122,34 @@ test('circuit breaker: a failing source is skipped after repeated failures', asy
     assert.equal(h.ok, false);
     assert.ok(h.consecutiveFailures >= 3);
   } finally { await up.close(); }
+});
+
+test('partial failure keeps recent stories from a failing or skipped source while marking degraded', async () => {
+  const clock = { t: Date.now() };
+  let failTowns = false;
+  const { createFetcher } = await import('../src/lib/http.js');
+  const { createEngine } = await import('../src/news/engine.js');
+  const server = http.createServer((req, res) => {
+    const q = new URL(req.url, 'http://127.0.0.1').searchParams.get('q') || '';
+    if (failTowns && q.includes('Gokak')) { res.statusCode = 503; return res.end('busy'); }
+    res.setHeader('content-type', 'application/rss+xml; charset=utf-8');
+    if (q.includes('Gokak')) {
+      return res.end(rss([gItem({ title: 'Gokak dam water level rises after rainfall', source: 'Belagavi Today', minutesAgo: 2 })]));
+    }
+    return res.end(rss([gItem({ title: 'Belagavi road repair begins this week', source: 'Deccan Herald', minutesAgo: 2 })]));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const engine = createEngine({ region, fetcher: createFetcher({ userAgent: 'test', timeoutMs: 2000 }), config: { googleNewsBase: base, directFeeds: false, poolTtlMs: 30_000 }, now: () => clock.t });
+    const first = await engine.query({ district: 'belagavi', scope: 'district', lang: 'en' });
+    assert.equal(first.status, 'ok');
+    assert.ok(first.items.some((i) => i.title.includes('Gokak dam')));
+
+    failTowns = true;
+    clock.t += 21 * 60_000; // past stale window -> awaits loadPool
+    const degraded = await engine.query({ district: 'belagavi', scope: 'district', lang: 'en' });
+    assert.equal(degraded.status, 'degraded');
+    assert.ok(degraded.items.some((i) => i.title.includes('Gokak dam')), 'retains cached items from failing source');
+  } finally { await new Promise((r) => server.close(r)); }
 });
