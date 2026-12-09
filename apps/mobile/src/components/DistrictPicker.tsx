@@ -20,7 +20,11 @@ export function DistrictList({ selected, onSelect }: { selected: string | null; 
     const needle = q.trim().toLowerCase();
     const out: Row[] = [];
     for (const g of districtsByDivision()) {
-      const list = g.districts.filter((d) => !needle || [d.name, d.nameKn, d.headquarters.name, d.id.replace(/-/g, ' ')].some((x) => x.toLowerCase().includes(needle)) || (needle === 'ramanagara' && d.id === 'bengaluru-south'));
+      const list = g.districts.filter((d) =>
+        !needle ||
+        [d.name, d.nameKn, d.headquarters.name, d.headquarters.nameKn, d.id.replace(/-/g, ' ')].some((x) => x.toLowerCase().includes(needle)) ||
+        (('ramanagara'.includes(needle) || 'ರಾಮನಗರ'.includes(needle)) && d.id === 'bengaluru-south'),
+      );
       if (!list.length) continue;
       out.push({ type: 'head', id: g.division.id, label: language === 'kn' ? g.division.nameKn : g.division.name });
       for (const d of list) out.push({ type: 'district', id: d.id, label: language === 'kn' ? d.nameKn : d.name, sub: language === 'kn' ? d.name : d.nameKn });
@@ -33,6 +37,7 @@ export function DistrictList({ selected, onSelect }: { selected: string | null; 
       <View style={[styles.search, { backgroundColor: c.surface, borderColor: c.border }]}>
         <Ionicons name="search" size={18} color={c.textMuted} />
         <TextInput value={q} onChangeText={setQ} placeholder={t('searchDistrict')} placeholderTextColor={c.textFaint} style={{ flex: 1, color: c.text, fontSize: 15, paddingVertical: 10 }} autoCorrect={false} accessibilityLabel={t('searchDistrict')} />
+        {q ? <Pressable onPress={() => setQ('')} hitSlop={10} accessibilityLabel={t('close')}><Ionicons name="close" size={18} color={c.textMuted} /></Pressable> : null}
       </View>
       <FlatList
         data={rows} keyExtractor={(r) => r.type + r.id} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
