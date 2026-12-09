@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   flag: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
   flagTop: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   flagBottom: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  flagLead: { color: '#7A0000', fontSize: 22, fontWeight: '900', textAlign: 'center', textShadowColor: 'rgba(255,255,255,0.45)', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
+  flagLead: { color: '#6E0000', fontSize: 24, lineHeight: 36, paddingVertical: 4, fontWeight: '700', textAlign: 'center' },
   flagQuote: { color: '#fff', fontSize: 14.5, fontWeight: '800', textAlign: 'center', ...SHADOW },
   flagSub: { color: 'rgba(255,255,255,0.95)', fontSize: 12.5, fontWeight: '700', textAlign: 'center', marginTop: 4, ...SHADOW },
   word: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', marginTop: 26 },
