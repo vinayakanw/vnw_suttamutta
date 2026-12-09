@@ -26,23 +26,22 @@ function Rail({ icon, label: text, onPress, active, tint }: { icon: IconName; la
   );
 }
 
-interface Props { story: Story; height: number; active: boolean; onOpen: (s: Story) => void; onSources: (s: Story) => void }
+interface Props { story: Story; height: number; active: boolean; preload?: boolean; topInset?: number; onOpen: (s: Story) => void }
 
 /** One full-screen reel. Compact type so the story stays visible; plays the publisher's video when there is one and the reel is on screen. */
-export const ReelCard = memo(function ReelCard({ story, height, active, onOpen, onSources }: Props) {
+export const ReelCard = memo(function ReelCard({ story, height, active, preload = false, topInset = 0, onOpen }: Props) {
   const t = useT();
   const fs = useFs();
   const { language, dataSaver } = useSettings();
   const lib = useLibrary();
   const heart = useRef<HeartBurstHandle>(null);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const liked = lib.isLiked(story.id);
   const saved = lib.isSaved(story.id);
   const district = getDistrict(story.geo.districtIds[0]);
-  const multi = story.coverage.count > 1;
   const serif = story.language === 'kn' ? undefined : font.serif;
   const video = isPlayable(story.video) ? story.video : null;
-  const playing = !!video && active && !dataSaver; // only the visible reel plays; data saver never auto-plays
+  const mountVideo = !!video && (active || preload) && !dataSaver; // preload next reel while keeping data saver off
 
   const like = useCallback(() => { if (!lib.isLiked(story.id)) { haptic('success'); lib.toggleLike(story.id); } heart.current?.play(); }, [lib, story.id]);
   const tap = useDoubleTap(() => onOpen(story), like);
@@ -50,9 +49,9 @@ export const ReelCard = memo(function ReelCard({ story, height, active, onOpen, 
   return (
     <View style={{ height, backgroundColor: '#000' }}>
       <StoryCover story={story} big style={StyleSheet.absoluteFill as any} />
-      {playing && video ? <ReelVideo video={video} muted={muted} /> : null}
-      <Scrim position="bottom" height={0.62} max={0.9} />
-      <Scrim position="top" height={0.2} max={0.5} />
+      {mountVideo && video ? <ReelVideo video={video} muted={muted} active={active} topInset={topInset} bottomInset={video ? 142 : 0} /> : null}
+      <Scrim position="bottom" height={video ? 0.42 : 0.56} max={0.88} />
+      <Scrim position="top" height={0.2} max={0.55} />
       <Pressable style={StyleSheet.absoluteFill} onPress={tap} accessibilityLabel={story.title} accessibilityRole="button" />
       <HeartBurst ref={heart} size={110} />
 
@@ -60,7 +59,6 @@ export const ReelCard = memo(function ReelCard({ story, height, active, onOpen, 
         <Rail icon={liked ? 'heart' : 'heart-outline'} label={t('like')} onPress={like} active={liked} tint="#FF4D5E" />
         <Rail icon={saved ? 'bookmark' : 'bookmark-outline'} label={saved ? t('saved') : t('save')} onPress={() => lib.toggleSave(story)} active={saved} tint="#FFFFFF" />
         <Rail icon="share-outline" label={t('share')} onPress={() => shareStory(story)} />
-        <Rail icon="layers-outline" label={language === 'kn' ? `${story.coverage.count} ಮೂಲ` : story.coverage.count > 1 ? `${story.coverage.count} sources` : '1 source'} onPress={() => onSources(story)} active={multi} tint="#FFFFFF" />
         {video ? <Rail icon={muted ? 'volume-mute-outline' : 'volume-high-outline'} label={muted ? t('soundOff') : t('soundOn')} onPress={() => setMuted((m) => !m)} /> : null}
       </View>
 
@@ -70,31 +68,34 @@ export const ReelCard = memo(function ReelCard({ story, height, active, onOpen, 
           <View style={styles.pill}><Text style={styles.pillText}>{categoryLabel(story.category, language)}</Text></View>
           {district ? <View style={[styles.pill, { backgroundColor: 'rgba(214,40,57,0.9)' }]}><Text style={styles.pillText}>{language === 'kn' ? district.nameKn : district.name}</Text></View> : null}
         </View>
-        <Text style={[styles.headline, { fontFamily: serif, fontSize: fs(20), lineHeight: fs(26) }]} numberOfLines={4}>{story.title}</Text>
-        {story.summary ? <Text style={[styles.summary, { fontFamily: serif, fontSize: fs(13.5), lineHeight: fs(19) }]} numberOfLines={2}>{story.summary}</Text> : null}
-        <Text style={styles.byline} numberOfLines={1}>
-          <Text style={{ fontWeight: '800', color: '#fff' }}>{story.source.name}</Text>{'  ·  '}{timeAgo(story.publishedAt, language)}{multi ? `  ·  ${t('sourcesN', { n: story.coverage.count })}` : ''}
-        </Text>
-        <Pressable onPress={() => openOriginal(story.url)} accessibilityRole="link" style={styles.cta}>
-          <Text style={{ color: '#111', fontSize: 12.5, fontWeight: '800' }}>{t('openAt', { source: story.source.name })}</Text>
-          <Ionicons name="arrow-forward" size={13} color="#111" />
-        </Pressable>
+        <Text style={[styles.headline, { fontFamily: serif, fontSize: fs(15.5), lineHeight: fs(21) }]} numberOfLines={2}>{story.title}</Text>
+        {!video && story.summary ? <Text style={[styles.summary, { fontFamily: serif, fontSize: fs(12.5), lineHeight: fs(17) }]} numberOfLines={2}>{story.summary}</Text> : null}
+        <View style={styles.metaRow}>
+          <Text style={styles.byline} numberOfLines={1}>
+            <Text style={{ fontWeight: '800', color: '#fff' }}>{story.source.name}</Text>{' · '}{timeAgo(story.publishedAt, language)}
+          </Text>
+          <Pressable onPress={() => openOriginal(story.url)} accessibilityRole="link" style={styles.cta}>
+            <Text style={{ color: '#111', fontSize: 11.5, fontWeight: '800' }} numberOfLines={1}>{t('openAt', { source: story.source.name })}</Text>
+            <Ionicons name="arrow-forward" size={12} color="#111" />
+          </Pressable>
+        </View>
       </View>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  rails: { position: 'absolute', right: 6, bottom: 34, alignItems: 'center', gap: 12 },
-  rail: { alignItems: 'center', width: 60, gap: 2 },
-  railIcon: { width: 42, height: 42, borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.38)', alignItems: 'center', justifyContent: 'center' },
-  railLabel: { color: '#fff', fontSize: 10.5, fontWeight: '700' },
-  bottom: { position: 'absolute', left: 14, right: 70, bottom: 26 },
-  kickerRow: { flexDirection: 'row', gap: 6, marginBottom: 8, flexWrap: 'wrap' },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.sm },
-  pillText: { color: '#fff', fontSize: 10.5, fontWeight: '800' },
+  rails: { position: 'absolute', right: 6, bottom: 26, alignItems: 'center', gap: 10 },
+  rail: { alignItems: 'center', width: 58, gap: 2 },
+  railIcon: { width: 38, height: 38, borderRadius: radius.md, backgroundColor: 'rgba(0,0,0,0.42)', alignItems: 'center', justifyContent: 'center' },
+  railLabel: { color: '#fff', fontSize: 10, fontWeight: '700' },
+  bottom: { position: 'absolute', left: 14, right: 70, bottom: 18 },
+  kickerRow: { flexDirection: 'row', gap: 5, marginBottom: 6, flexWrap: 'wrap' },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 7, paddingVertical: 2.5, borderRadius: radius.sm },
+  pillText: { color: '#fff', fontSize: 9.5, fontWeight: '800' },
   headline: { color: '#fff', fontWeight: '800', letterSpacing: -0.2 },
-  summary: { color: 'rgba(255,255,255,0.85)', marginTop: 6 },
-  byline: { color: 'rgba(255,255,255,0.8)', fontSize: 12, marginTop: 10 },
-  cta: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 10, paddingHorizontal: 12, paddingVertical: 9, backgroundColor: '#fff', borderRadius: radius.md },
+  summary: { color: 'rgba(255,255,255,0.85)', marginTop: 4 },
+  metaRow: { marginTop: 6, gap: 6 },
+  byline: { color: 'rgba(255,255,255,0.8)', fontSize: 11 },
+  cta: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 6, backgroundColor: '#fff', borderRadius: radius.md },
 });

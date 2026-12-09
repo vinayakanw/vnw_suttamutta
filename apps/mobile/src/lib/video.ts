@@ -13,7 +13,7 @@ export function isPlayable(v: StoryVideo | null | undefined): v is StoryVideo {
 }
 
 export const youtubeEmbedUrl = (id: string, muted: boolean): string =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${id}&controls=0&playsinline=1&modestbranding=1&rel=0`;
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${id}&controls=0&playsinline=1&modestbranding=1&rel=0&enablejsapi=1`;
 
 export type VideoSource = { uri: string } | { html: string };
 

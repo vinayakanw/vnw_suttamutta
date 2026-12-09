@@ -9,7 +9,6 @@ import { DEFAULT_FILTERS, useSettings, useT } from '../../src/state/settings';
 import { ReelCard } from '../../src/components/ReelCard';
 import { NewPill, ScopeTabs } from '../../src/components/LiveBar';
 import { FilterSheet } from '../../src/components/FilterSheet';
-import { SourcesSheet } from '../../src/components/SourcesSheet';
 import { IconButton, PrimaryButton } from '../../src/components/ui';
 import { Column } from '../../src/components/Column';
 import { label } from '../../src/theme/tokens';
@@ -32,7 +31,6 @@ export default function ReelsScreen() {
   const listRef = useRef<FlatList<Item>>(null);
   const [height, setHeight] = useState(0);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [sourcesFor, setSourcesFor] = useState<Story | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   // Which reel is on screen decides which video plays (stable refs: FlatList requires them).
   const viewCfg = useRef({ itemVisiblePercentThreshold: 70 }).current;
@@ -40,7 +38,11 @@ export default function ReelsScreen() {
 
   const openStory = useCallback((s: Story) => router.push({ pathname: '/story/[id]', params: { id: s.id } }), [router]);
   const data: Item[] = [...stories, { id: '__end__', end: true }];
-  const activeStoryId = activeId && stories.some((s) => s.id === activeId) ? activeId : stories[0]?.id;
+  const activeIdx = activeId ? stories.findIndex((s) => s.id === activeId) : 0;
+  const safeIdx = activeIdx >= 0 ? activeIdx : 0;
+  const activeStoryId = stories[safeIdx]?.id;
+  const nextStoryId = stories[safeIdx + 1]?.id;
+  const topInset = insets.top + 82;
   const catLabel = activeCategory ? CATEGORY_LIST.find((c) => c.id === activeCategory)?.[language] : null;
   const dirty = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
@@ -63,7 +65,7 @@ export default function ReelsScreen() {
               {feed.lastSyncAt ? <Text style={[styles.endHint, { fontSize: 12.5 }]}>{t('updatedAgo', { t: timeAgo(new Date(feed.lastSyncAt).toISOString(), language) })}</Text> : null}
               <PrimaryButton label={t('refresh')} icon="refresh" onPress={() => { feed.refresh(); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }} />
             </View>
-          ) : <ReelCard story={item} height={height} active={item.id === activeStoryId} onOpen={openStory} onSources={setSourcesFor} />}
+          ) : <ReelCard story={item} height={height} active={item.id === activeStoryId} preload={item.id === nextStoryId} topInset={topInset} onOpen={openStory} />}
           pagingEnabled
           onViewableItemsChanged={onViewable}
           viewabilityConfig={viewCfg}
@@ -99,7 +101,6 @@ export default function ReelsScreen() {
       </View>
       </Column>
       <FilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} stories={feed.stories} resultCount={stories.length} />
-      <SourcesSheet story={sourcesFor} onClose={() => setSourcesFor(null)} />
     </View>
   );
 }
