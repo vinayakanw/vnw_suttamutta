@@ -32,7 +32,8 @@ const region = loadRegionFile(regionFile);
 const fetcher = createFetcher({ userAgent: config.userAgent, timeoutMs: config.fetchTimeoutMs });
 const engine = createEngine({ region, fetcher, config, log });
 const store = await createStore(config, { warn: (m) => log('warn', { message: m }) });
-const notifier = config.pushEnabled ? createNotifier({ engine, region, log }) : null;
+const notifier = config.pushEnabled ? createNotifier({ engine, region, store, log }) : null;
+await notifier?.hydrate?.();
 const { handler } = createApp({ config, engine, region, store, notifier, log });
 
 const server = http.createServer(handler);

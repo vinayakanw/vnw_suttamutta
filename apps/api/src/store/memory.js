@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 export function createMemoryStore() {
   const users = new Map();
   const byEmail = new Map();
+  const devices = new Map();
   return {
     kind: 'memory',
     async findByEmail(email) { const id = byEmail.get(email); return id ? { ...users.get(id) } : null; },
@@ -18,6 +19,14 @@ export function createMemoryStore() {
       const u = users.get(id); if (!u) return null;
       Object.assign(u, patch); return { ...u };
     },
+    async deleteById(id) {
+      const u = users.get(id); if (!u) return false;
+      users.delete(id); byEmail.delete(u.email);
+      return true;
+    },
+    async saveDevice(d) { devices.set(d.token, { ...d, prefs: { ...d.prefs } }); },
+    async removeDevice(token) { devices.delete(token); },
+    async listDevices() { return [...devices.values()].map((d) => ({ ...d, prefs: { ...d.prefs } })); },
     async close() {},
   };
 }

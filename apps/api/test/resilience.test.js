@@ -230,3 +230,24 @@ test('devices API validates tokens, districts and topics; capability flag reflec
     assert.equal(del.status, 204); assert.equal(notifier.size(), 0);
   } finally { await srv.close(); await up.close(); }
 });
+
+test('notifier persists device registrations to store and restores them on hydrate', async () => {
+  const up = await startUpstream(standardHandler);
+  const engine = makeEngine(up);
+  const store = createMemoryStore();
+  try {
+    const n1 = createNotifier({ engine, region, store });
+    const tok = 'ExponentPushToken[persist1234567890]';
+    n1.register({ token: tok, districtId: 'kalaburagi', language: 'kn', prefs: { breakingOnly: true } });
+    await new Promise((r) => setTimeout(r, 10));
+    const n2 = createNotifier({ engine, region, store });
+    await n2.hydrate();
+    assert.equal(n2.size(), 1);
+    assert.equal(n2._devices.get(tok).districtId, 'kalaburagi');
+    n2.unregister(tok);
+    await new Promise((r) => setTimeout(r, 10));
+    const n3 = createNotifier({ engine, region, store });
+    await n3.hydrate();
+    assert.equal(n3.size(), 0);
+  } finally { await up.close(); }
+});

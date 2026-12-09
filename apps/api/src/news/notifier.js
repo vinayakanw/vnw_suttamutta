@@ -11,19 +11,34 @@ import { importance, isImportant } from './importance.js';
 export const TOKEN_RE = /^Expo(?:nent)?PushToken\[[A-Za-z0-9_-]{10,}\]$/;
 const MIN = 60_000;
 
-export function createNotifier({ engine, region, fetchImpl = globalThis.fetch, pushUrl = 'https://exp.host/--/api/v2/push/send', now = () => Date.now(), log = () => {}, maxPerHour = 4, maxAgeMin = 90 }) {
+export function createNotifier({ engine, region, store = null, fetchImpl = globalThis.fetch, pushUrl = 'https://exp.host/--/api/v2/push/send', now = () => Date.now(), log = () => {}, maxPerHour = 4, maxAgeMin = 90 }) {
   const devices = new Map();   // token -> device
   const seen = new Map();      // scopeKey -> Set(story ids)
 
-  function register({ token, districtId = null, language = 'en', prefs }) {
+  function setDevice({ token, districtId = null, language = 'en', prefs }) {
     const prev = devices.get(token);
-    devices.set(token, {
+    const entry = {
       token, districtId, language,
       prefs: { categories: [], breakingOnly: false, quietHours: false, tzOffsetMin: 0, ...prefs },
       sentIds: prev?.sentIds ?? new Set(), sentLog: prev?.sentLog ?? [], registeredAt: prev?.registeredAt ?? now(),
-    });
+    };
+    devices.set(token, entry);
+    return entry;
   }
-  const unregister = (token) => devices.delete(token);
+
+  function register(d) {
+    const entry = setDevice(d);
+    store?.saveDevice?.({ token: entry.token, districtId: entry.districtId, language: entry.language, prefs: entry.prefs }).catch(() => {});
+  }
+  const unregister = (token) => {
+    devices.delete(token);
+    store?.removeDevice?.(token).catch(() => {});
+  };
+  async function hydrate() {
+    if (!store?.listDevices) return;
+    const rows = await store.listDevices().catch(() => []);
+    for (const r of rows) if (r?.token && !devices.has(r.token)) setDevice(r);
+  }
 
   function localHour(tzOffsetMin, t) { return new Date(t + tzOffsetMin * MIN).getUTCHours(); }
 
@@ -97,12 +112,12 @@ export function createNotifier({ engine, region, fetchImpl = globalThis.fetch, p
         chunk.forEach((m, idx) => {
           const ticket = json?.data?.[idx];
           if (ticket?.status === 'ok') { sent++; m.ids.forEach((id) => m.device.sentIds.add(id)); m.device.sentLog.push(t); }
-          else if (ticket?.details?.error === 'DeviceNotRegistered') { devices.delete(m.device.token); removed++; }
+          else if (ticket?.details?.error === 'DeviceNotRegistered') { devices.delete(m.device.token); store?.removeDevice?.(m.device.token).catch(() => {}); removed++; }
         });
       } catch (e) { log('push-failed', { error: String(e.message || e) }); }
     }
     return { sent, removed };
   }
 
-  return { register, unregister, tick, size: () => devices.size, _devices: devices };
+  return { register, unregister, hydrate, tick, size: () => devices.size, _devices: devices };
 }

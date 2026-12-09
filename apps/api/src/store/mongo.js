@@ -19,6 +19,14 @@ export async function createMongoStore(uri) {
     createdAt: { type: Date, default: Date.now },
   });
   const User = mongoose.models.User || mongoose.model('User', schema);
+  const deviceSchema = new mongoose.Schema({
+    token: { type: String, required: true, unique: true },
+    districtId: { type: String, default: null },
+    language: { type: String, default: 'en' },
+    prefs: { type: mongoose.Schema.Types.Mixed, default: {} },
+    updatedAt: { type: Date, default: Date.now },
+  });
+  const Device = mongoose.models.Device || mongoose.model('Device', deviceSchema);
 
   const toUser = (d) => d && ({
     id: String(d._id), name: d.name, email: d.email, passwordHash: d.passwordHash, salt: d.salt || null,
@@ -35,6 +43,19 @@ export async function createMongoStore(uri) {
       catch (e) { if (e?.code === 11000) return null; throw e; }
     },
     async update(id, patch) { return toUser(await User.findByIdAndUpdate(id, { $set: patch }, { new: true }).lean()); },
+    async deleteById(id) { return mongoose.isValidObjectId(id) ? !!(await User.findByIdAndDelete(id)) : false; },
+    async saveDevice(d) {
+      await Device.findOneAndUpdate(
+        { token: d.token },
+        { $set: { districtId: d.districtId ?? null, language: d.language || 'en', prefs: d.prefs || {}, updatedAt: new Date() } },
+        { upsert: true },
+      );
+    },
+    async removeDevice(token) { await Device.deleteOne({ token }); },
+    async listDevices() {
+      const rows = await Device.find({}).lean();
+      return rows.map((r) => ({ token: r.token, districtId: r.districtId ?? null, language: r.language || 'en', prefs: r.prefs || {} }));
+    },
     async close() { await mongoose.disconnect(); },
   };
 }
