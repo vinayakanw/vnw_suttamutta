@@ -1,6 +1,6 @@
 import React from 'react';
 import { Redirect, Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { FontAwesome, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, type ColorValue } from 'react-native';
 import { useSettings, useT, useTheme } from '../../src/state/settings';
@@ -42,7 +42,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={{ title: t('tabHome'), tabBarAccessibilityLabel: t('tabHome'), tabBarIcon: tab('home', 'home-outline') }} />
       <Tabs.Screen name="reels" options={{ tabBarStyle: { backgroundColor: '#000', borderTopColor: '#2A2A2A', borderTopWidth: 1, height: 58 + insets.bottom, paddingTop: 6 }, tabBarActiveTintColor: '#FFFFFF', title: t('tabReels'), tabBarAccessibilityLabel: t('tabReels'), tabBarIcon: ({ color, focused }) => <ReelsIcon color={color} focused={focused} /> }} />
       <Tabs.Screen name="explore" options={{ title: t('tabExplore'), tabBarAccessibilityLabel: t('tabExplore'), tabBarIcon: tab('compass', 'compass-outline') }} />
-      <Tabs.Screen name="saved" options={{ title: t('tabSaved'), tabBarAccessibilityLabel: t('tabSaved'), tabBarIcon: tab('bookmark', 'bookmark-outline') }} />
+      <Tabs.Screen name="saved" options={{ title: t('tabSaved'), tabBarAccessibilityLabel: t('tabSaved'), tabBarIcon: ({ color, focused }) => <FontAwesome name={focused ? 'bookmark' : 'bookmark-o'} size={22} style={{ color }} /> }} />
       <Tabs.Screen name="you" options={{ title: t('tabYou'), tabBarAccessibilityLabel: t('tabYou'), tabBarIcon: tab('person', 'person-outline') }} />
     </Tabs>
   );
