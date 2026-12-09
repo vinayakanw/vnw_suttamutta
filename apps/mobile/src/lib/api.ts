@@ -60,4 +60,6 @@ export const api = {
   me: (token: string) => request<{ user: User }>('/api/v1/me', { token }),
   patchMe: (token: string, patch: Partial<Pick<User, 'name' | 'districtId' | 'language'>>) => request<{ user: User }>('/api/v1/me', { method: 'PATCH', token, body: patch }),
   deleteMe: (token: string) => request<void>('/api/v1/me', { method: 'DELETE', token }),
+  reportProblem: (b: { type: 'bug' | 'story' | 'source' | 'feedback'; message: string; contact?: string; storyId?: string; storyTitle?: string; storySource?: string; districtId?: string | null; language?: Lang; appVersion?: string; platform?: string }) =>
+    request<{ id: string; createdAt: string }>('/api/v1/reports', { method: 'POST', body: b }),
 };

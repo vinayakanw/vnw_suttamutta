@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,7 +17,6 @@ import { timeAgo } from '../../src/lib/time';
 import { categoryLabel } from '../../src/lib/categories';
 import { districtName, getDistrict } from '../../src/data/regions';
 import { font, space, radius } from '../../src/theme/tokens';
-import { REPO_URL as REPO } from '../../src/lib/config';
 
 
 
@@ -61,7 +60,7 @@ export default function StoryScreen() {
   const hasPlace = story.geo.districtIds.length > 0;
   const liked = lib.isLiked(story.id), saved = lib.isSaved(story.id);
   const serif = story.language === 'kn' ? undefined : font.serif;
-  const report = () => Linking.openURL(`${REPO}/issues/new?template=bug_report.yml&title=${encodeURIComponent('Story problem: ' + story.title.slice(0, 60))}&body=${encodeURIComponent(`Story id: ${story.id}\nHeadline: ${story.title}\nSource: ${story.source.name}\nLink: ${story.url}\n\nWhat is wrong (district, category, or other)?`)}`);
+  const report = () => router.push({ pathname: '/report', params: { type: 'story', storyId: story.id, storyTitle: story.title, storySource: story.source.name } });
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>

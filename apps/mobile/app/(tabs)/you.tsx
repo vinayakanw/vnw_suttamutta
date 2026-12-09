@@ -183,14 +183,17 @@ export default function YouScreen() {
           <SettingRow icon="cloud-download-outline" label={t('cachedStories', { n: cached })} onPress={clear} value={t('clearCache')} />
           <SettingRow icon="radio-outline" label={t('transparency')} value={t('transparencyHint')} onPress={openSources} />
 
-          <View style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, backgroundColor: c.brandSoft }}>
-            <Text style={{ color: c.brand, fontWeight: '900', fontSize: 15 }}>{t('accuracyTitle')}</Text>
-            <Text style={{ color: c.textMuted, fontSize: 14.5, lineHeight: 22, marginTop: 6 }}>{t('accuracyBody')}</Text>
+          <View style={{ marginTop: space.md, marginBottom: space.xs, padding: space.md, borderRadius: radius.md, backgroundColor: c.brandSoft, gap: 4 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Ionicons name="shield-checkmark" size={15} color={c.brand} />
+              <Text style={{ color: c.brand, fontWeight: '800', fontSize: 13.5 }}>{t('accuracyTitle')}</Text>
+            </View>
+            <Text style={{ color: c.textMuted, fontSize: 13, lineHeight: 19 }}>{t('accuracyBody')}</Text>
           </View>
 
           <SettingRow icon="shield-checkmark-outline" label={t('privacy')} onPress={() => openUrl(`${REPO}/blob/main/docs/privacy-policy.md`)} />
-          <SettingRow icon="logo-github" label={t('openSource')} onPress={() => openUrl(REPO)} />
-          <SettingRow icon="help-circle-outline" label={t('reportProblem')} onPress={() => openUrl(`${REPO}/issues/new/choose`)} />
+          <SettingRow icon="logo-github" label={t('openSource')} value={t('openSourceHint')} onPress={() => openUrl(REPO)} />
+          <SettingRow icon="help-circle-outline" label={t('reportProblem')} onPress={() => router.push('/report')} />
           <Text style={{ color: c.textFaint, textAlign: 'center', marginTop: space.lg, fontSize: 12 }}>Suttamutta · {t('version', { v: version })} · {online ? t('live') : t('offline')}</Text>
         </ScrollView>
       </Column>
