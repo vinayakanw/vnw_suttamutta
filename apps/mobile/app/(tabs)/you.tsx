@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, ScrollView, Switch, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import React, { useCallback, useState } from 'react';
+import { ActivityIndicator, Alert, Linking, Platform, ScrollView, Switch, Text, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 import type { SourceHealth, ThemeMode } from '../../src/types';
@@ -32,17 +32,38 @@ export default function YouScreen() {
   const [srcOpen, setSrcOpen] = useState(false);
   const [sources, setSources] = useState<SourceHealth[] | null>(null);
   const [cached, setCached] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
   const refreshCount = useCallback(() => { countCachedStories().then(setCached); }, []);
-  useEffect(refreshCount, [refreshCount]);
+  useFocusEffect(useCallback(() => { refreshCount(); }, [refreshCount]));
 
-  const openSources = async () => { setSrcOpen(true); try { setSources((await api.sources()).sources); } catch { setSources([]); } };
-  const clear = async () => { await removeKeys('feed:'); refreshCount(); Alert.alert(t('cleared')); };
+  const notify = (msg: string) => {
+    if (Platform.OS === 'web' && typeof window !== 'undefined') window.alert(msg);
+    else Alert.alert(msg);
+  };
+  const loadSources = async () => { setSources(null); try { setSources((await api.sources()).sources); } catch { setSources([]); } };
+  const openSources = () => { setSrcOpen(true); loadSources(); };
+  const clear = async () => { await removeKeys('feed:'); refreshCount(); notify(t('cleared')); };
+  const runDelete = async () => {
+    if (deleting) return;
+    setDeleting(true);
+    try { await auth.deleteAccount(); notify(t('deletedAccount')); }
+    catch { notify(t('errorTitle')); }
+    finally { setDeleting(false); }
+  };
   const confirmDelete = () => {
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      if (window.confirm(`${t('deleteAccount')}\n\n${t('deleteAccountConfirm')}`)) runDelete();
+      return;
+    }
     Alert.alert(t('deleteAccount'), t('deleteAccountConfirm'), [
       { text: t('cancel'), style: 'cancel' },
-      { text: t('deleteAccount'), style: 'destructive', onPress: async () => { try { await auth.deleteAccount(); Alert.alert(t('deletedAccount')); } catch { Alert.alert(t('errorTitle')); } } },
+      { text: t('deleteAccount'), style: 'destructive', onPress: runDelete },
     ]);
+  };
+  const openUrl = (url: string) => {
+    if (!REPO) return notify(t('errorTitle'));
+    Linking.openURL(url).catch(() => notify(t('errorTitle')));
   };
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const themes: [ThemeMode, 'themeSystem' | 'themeLight' | 'themeDark'][] = [['system', 'themeSystem'], ['light', 'themeLight'], ['dark', 'themeDark']];
@@ -65,8 +86,8 @@ export default function YouScreen() {
           <View style={{ flexDirection: 'row', gap: 10 }}>
             {auth.user ? (
               <>
-                <PrimaryButton label={t('signOut')} tone="neutral" onPress={auth.logout} style={{ flex: 1 }} />
-                <PrimaryButton label={t('deleteAccount')} tone="neutral" onPress={confirmDelete} style={{ flex: 1 }} />
+                <PrimaryButton label={t('signOut')} tone="neutral" onPress={auth.logout} disabled={deleting} style={{ flex: 1 }} />
+                <PrimaryButton label={t('deleteAccount')} tone="neutral" onPress={confirmDelete} loading={deleting} style={{ flex: 1 }} />
               </>
             ) : (
               <>
@@ -105,12 +126,12 @@ export default function YouScreen() {
               <Chip label="ಕನ್ನಡ" active={s.language === 'kn'} onPress={() => s.update({ language: 'kn' })} />
             </View>
             <Text style={{ color: c.text, fontSize: 16, fontWeight: '600', marginTop: 8 }}>{t('theme')}</Text>
-            <View style={{ flexDirection: 'row', gap: 8 }}>{themes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.theme === id} onPress={() => s.update({ theme: id })} />)}</View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{themes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.theme === id} onPress={() => s.update({ theme: id })} />)}</View>
             <Text style={{ color: c.text, fontSize: 16, fontWeight: '600', marginTop: 8 }}>{t('textSize')}</Text>
-            <View style={{ flexDirection: 'row', gap: 8 }}>{sizes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.textScale === id} onPress={() => s.update({ textScale: id })} />)}</View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{sizes.map(([id, k]) => <Chip key={id} label={t(k)} active={s.textScale === id} onPress={() => s.update({ textScale: id })} />)}</View>
           </View>
-          <SettingRow icon="cellular-outline" label={s.language === 'kn' ? 'ಡೇಟಾ ಉಳಿತಾಯ' : 'Data saver'} value={s.language === 'kn' ? 'ಫೋಟೋಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ' : 'Skip photos to save mobile data'} right={sw(s.dataSaver, (v) => s.update({ dataSaver: v }), 'Data saver')} />
-          {s.mutedSources.length ? <SettingRow icon="eye-off-outline" label={s.language === 'kn' ? 'ಮರೆಮಾಡಿದ ಮೂಲಗಳು' : 'Hidden sources'} value={s.mutedSources.join(', ')} onPress={() => s.update({ mutedSources: [] })} right={<Text style={{ color: c.brand, fontWeight: '800' }}>{t('reset')}</Text>} /> : null}
+          <SettingRow icon="cellular-outline" label={t('dataSaver')} value={t('dataSaverHint')} right={sw(s.dataSaver, (v) => s.update({ dataSaver: v }), t('dataSaver'))} />
+          {s.mutedSources.length ? <SettingRow icon="eye-off-outline" label={t('hiddenSources')} value={t('hiddenSourcesCount', { n: s.mutedSources.length })} onPress={() => s.update({ mutedSources: [] })} right={<Text style={{ color: c.brand, fontWeight: '800' }}>{t('reset')}</Text>} /> : null}
 
           <Kicker color={c.text} style={{ marginTop: space.xl }}>{t('offlineData')}</Kicker>
           <View style={{ height: 2, backgroundColor: c.border, marginTop: 4 }} />
@@ -122,24 +143,36 @@ export default function YouScreen() {
             <Text style={{ color: c.textMuted, fontSize: 14.5, lineHeight: 22, marginTop: 6 }}>{t('accuracyBody')}</Text>
           </View>
 
-          <SettingRow icon="shield-checkmark-outline" label={t('privacy')} onPress={() => Linking.openURL(`${REPO}/blob/main/docs/privacy-policy.md`)} />
-          <SettingRow icon="logo-github" label={t('openSource')} onPress={() => Linking.openURL(REPO)} />
-          <SettingRow icon="help-circle-outline" label={t('reportProblem')} onPress={() => Linking.openURL(`${REPO}/issues/new/choose`)} />
+          <SettingRow icon="shield-checkmark-outline" label={t('privacy')} onPress={() => openUrl(`${REPO}/blob/main/docs/privacy-policy.md`)} />
+          <SettingRow icon="logo-github" label={t('openSource')} onPress={() => openUrl(REPO)} />
+          <SettingRow icon="help-circle-outline" label={t('reportProblem')} onPress={() => openUrl(`${REPO}/issues/new/choose`)} />
           <Text style={{ color: c.textFaint, textAlign: 'center', marginTop: space.lg, fontSize: 12 }}>Suttamutta · {t('version', { v: version })} · {online ? t('live') : t('offline')}</Text>
         </ScrollView>
       </Column>
 
-      <DistrictSheet visible={districtOpen} onClose={() => setDistrictOpen(false)} selected={s.district} onSelect={(id) => { s.update({ district: id, scope: 'district' }); }} />
+      <DistrictSheet visible={districtOpen} onClose={() => setDistrictOpen(false)} selected={s.district} onSelect={(id) => { s.update({ district: id }); }} />
       <Sheet visible={srcOpen} onClose={() => setSrcOpen(false)} title={t('transparency')} tall>
-        <ScrollView>
-          {sources === null ? <Text style={{ color: c.textMuted, padding: space.lg }}>{t('loading')}</Text> : null}
-          {sources?.length === 0 ? <Text style={{ color: c.textMuted, padding: space.lg }}>{t('errorTitle')}</Text> : null}
+        <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ paddingBottom: space.md }}>
+          {sources === null ? (
+            <View style={{ padding: space.xl, alignItems: 'center', gap: 10 }}>
+              <ActivityIndicator color={c.brand} />
+              <Text style={{ color: c.textMuted }}>{t('loading')}</Text>
+            </View>
+          ) : null}
+          {sources?.length === 0 ? (
+            <View style={{ padding: space.lg, gap: 12, alignItems: 'center' }}>
+              <Text style={{ color: c.textMuted, textAlign: 'center' }}>{t('errorTitle')}</Text>
+              <PrimaryButton label={t('retry')} icon="refresh" onPress={loadSources} />
+            </View>
+          ) : null}
           {sources?.map((x) => (
             <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11, borderBottomWidth: 1, borderColor: c.border }}>
               <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: x.ok === true ? c.live : x.ok === false ? c.danger : c.textFaint }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: c.text, fontWeight: '700', fontSize: 14 }}>{x.name} · {x.lang === 'kn' ? 'ಕನ್ನಡ' : 'English'}</Text>
-                <Text style={{ color: c.textMuted, fontSize: 12 }}>{x.ok === true ? `${t('statusOk')} · ${x.lastItems}` : x.ok === false ? t('statusDown') : t('statusUnknown')}</Text>
+                <Text style={{ color: c.textMuted, fontSize: 12 }}>
+                  {x.ok === true ? `${t('statusOk')} · ${x.lastItems}` : x.ok === false ? `${t('statusDown')}${x.lastError ? ` · ${x.lastError}` : ''}` : t('statusUnknown')}
+                </Text>
               </View>
             </View>
           ))}
