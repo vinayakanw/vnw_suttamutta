@@ -8,7 +8,7 @@ import { useAlerts } from './alerts';
 import { useConnectivity } from './connectivity';
 import { useSettings } from './settings';
 
-const POLL_MS = 15_000;
+const POLL_MS = 30_000;
 
 type Status = 'loading' | 'ready' | 'error';
 interface Ctx {

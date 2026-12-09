@@ -13,7 +13,7 @@ import { clusterItems } from '../lib/cluster.js';
 import { classify, CATEGORY_IDS } from './classify.js';
 import { sourcesFor } from './sources.js';
 
-const POOL_TTL = { district: 30_000, state: 45_000, india: 90_000 }; // freshness of each pool; override all with FEED_TTL_SEC
+const POOL_TTL = { district: 90_000, state: 90_000, india: 180_000 }; // freshness of each pool (avoids Google News 429s); override with FEED_TTL_SEC
 const BREAKER = { threshold: 3, baseMs: 5 * 60_000, maxMs: 30 * 60_000 };
 const MAX_AGE_HOURS = 24 * 7;
 
@@ -56,7 +56,9 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
     } catch (err) {
       st.ok = false; st.lastErrorAt = new Date(now()).toISOString(); st.lastError = String(err.message || err).slice(0, 120);
       st.consecutiveFailures += 1; st.lastLatencyMs = now() - t0;
-      if (st.consecutiveFailures >= BREAKER.threshold) {
+      if (err.status === 429) {
+        st.nextTryAt = now() + 10 * 60_000; // back off immediately on rate-limit so we do not extend the block
+      } else if (st.consecutiveFailures >= BREAKER.threshold) {
         const backoff = Math.min(BREAKER.maxMs, BREAKER.baseMs * 2 ** (st.consecutiveFailures - BREAKER.threshold));
         st.nextTryAt = now() + backoff;
       }
@@ -113,7 +115,7 @@ export function createEngine({ region, fetcher, config, now = () => Date.now(), 
   // ---------- pools ----------
   async function loadPool(kind, districtId, lang) {
     const sources = sourcesFor({ kind, lang, districtId, region, googleBase: config.googleNewsBase, directEnabled: config.directFeeds });
-    const results = await mapLimit(sources, 10, fetchSource);
+    const results = await mapLimit(sources, 6, fetchSource);
     const ok = results.filter((r) => r.ok && !r.value.skipped);
     const failed = results.filter((r) => !r.ok).length;
     if (sources.length && ok.length === 0 && failed > 0) throw new Error(`all ${failed} sources failed for ${kind}:${districtId || '-'}:${lang}`);
