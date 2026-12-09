@@ -44,6 +44,7 @@ export const ReelCard = memo(function ReelCard({ story, height, active, preload 
   const mountVideo = !!video && (active || preload) && !dataSaver; // preload next reel while keeping data saver off
 
   const like = useCallback(() => { if (!lib.isLiked(story.id)) { haptic('success'); lib.toggleLike(story.id); } heart.current?.play(); }, [lib, story.id]);
+  const toggleLikeBtn = useCallback(() => { if (!lib.isLiked(story.id)) { haptic('success'); heart.current?.play(); } else haptic(); lib.toggleLike(story.id); }, [lib, story.id]);
   const tap = useDoubleTap(() => onOpen(story), like);
 
   return (
@@ -56,7 +57,7 @@ export const ReelCard = memo(function ReelCard({ story, height, active, preload 
       <HeartBurst ref={heart} size={110} />
 
       <View style={styles.rails} pointerEvents="box-none">
-        <Rail icon={liked ? 'heart' : 'heart-outline'} label={t('like')} onPress={like} active={liked} tint="#FF4D5E" />
+        <Rail icon={liked ? 'heart' : 'heart-outline'} label={t('like')} onPress={toggleLikeBtn} active={liked} tint="#FF4D5E" />
         <Rail icon={saved ? 'bookmark' : 'bookmark-outline'} label={saved ? t('saved') : t('save')} onPress={() => lib.toggleSave(story)} active={saved} tint="#FFFFFF" />
         <Rail icon="share-outline" label={t('share')} onPress={() => shareStory(story)} />
         {video ? <Rail icon={muted ? 'volume-mute-outline' : 'volume-high-outline'} label={muted ? t('soundOff') : t('soundOn')} onPress={() => setMuted((m) => !m)} /> : null}

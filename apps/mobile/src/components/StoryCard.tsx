@@ -32,6 +32,7 @@ export const StoryCard = memo(function StoryCard({ story, onOpen, lead = false }
   const serif = story.language === 'kn' ? undefined : font.serif;
 
   const like = useCallback(() => { if (!lib.isLiked(story.id)) { haptic('success'); lib.toggleLike(story.id); } heart.current?.play(); }, [lib, story.id]);
+  const toggleLikeBtn = useCallback(() => { if (!lib.isLiked(story.id)) { haptic('success'); heart.current?.play(); } else haptic(); lib.toggleLike(story.id); }, [lib, story.id]);
   const coverTap = useDoubleTap(() => onOpen(story), like);
 
   return (
@@ -61,7 +62,7 @@ export const StoryCard = memo(function StoryCard({ story, onOpen, lead = false }
       ) : null}
 
       <View style={styles.actions}>
-        <IconButton icon={liked ? 'heart' : 'heart-outline'} color={liked ? c.brand : c.text} label={t('like')} onPress={like} size={25} />
+        <IconButton icon={liked ? 'heart' : 'heart-outline'} color={liked ? c.brand : c.text} label={t('like')} onPress={toggleLikeBtn} size={25} />
         <IconButton icon="paper-plane-outline" label={t('share')} onPress={() => shareStory(story)} size={24} />
         <View style={{ flex: 1 }} />
         <IconButton icon={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? c.accent : c.text} label={saved ? t('saved') : t('save')} onPress={() => lib.toggleSave(story)} size={24} />
